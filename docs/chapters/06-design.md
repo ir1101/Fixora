@@ -80,7 +80,7 @@ Wireframes for five key screens (Member 5, WBS 4.2):
 | 6.12 | Component | `diagrams/06-component-diagram.puml` |
 | 6.13 | Deployment | `diagrams/06-deployment-diagram.puml` |
 
-The prototype runs on a lab PC or a member's laptop.
+The prototype runs on a lab PC or a member's laptop. It is built in Python with Flask and SQLite.
 
 ## 6.8 Design review
 

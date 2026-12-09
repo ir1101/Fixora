@@ -15,11 +15,12 @@
 Known so far:
 
 - The system is a three-layer web application: browser client, application server and database.
-- Free tools cover the work: PlantUML or draw.io, GitHub, VS Code, MySQL Community Edition or SQLite.
+- Free tools cover the work: PlantUML or draw.io, Git and GitHub, VS Code, Python, Flask and SQLite.
 - The web system runs in a phone browser, so no native app is needed.
-- Risk R6: the prototype stack may be new to the team. Response: use a stack the team already knows.
+- Risk R6: the prototype stack may be new to the team. Response: the team uses Python, Flask and SQLite, which it already knows.
+- RAD needs fast tools and ready-made components. Flask, its template engine and SQLite meet this need.
 
-To do: confirm the team's language and the shop's hardware (PC, printer for receipts, internet connection).
+To do: confirm the shop's hardware (PC, printer for receipts, internet connection).
 
 ## 3.3 Economic feasibility
 
@@ -38,6 +39,7 @@ To do after the interviews:
 - Will front desk staff use the system at intake? (NFR2 target: a job card in under 3 minutes after 15 minutes of training.)
 - How do the shops track jobs and parts today?
 - Who will run the daily backup (NFR3)?
+- Can the shop owner give 30 minutes a week from Week 5 for prototype reviews, as RAD requires (risk R5)?
 
 ## 3.5 Schedule feasibility
 
@@ -45,7 +47,7 @@ To do after the interviews:
 | --- | --- |
 | Effort needed for the full system | 15.75 person-months |
 | Effort available | 2.84 person-months (18%) |
-| Decision | Design all three increments; build only the three Increment 1 flows |
+| Decision | Design all three timeboxes; build only the three Timebox 1 flows |
 
 The full system is not feasible in 12 weeks. The reduced scope is.
 

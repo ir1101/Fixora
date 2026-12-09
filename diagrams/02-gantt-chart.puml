@@ -1,9 +1,15 @@
 @startgantt
 ' Figure 2.2: Gantt chart. Source: docs/project-plan.md (WBS 1.2)
 ' Week 1 is assumed to start on Monday 2026-12-07. Change the dates if the team's Week 1 differs.
-title RSMS 12-week schedule
+title RSMS 12-week schedule (RAD)
 printscale weekly
 Project starts 2026-12-07
+
+-- RAD phases --
+[Requirements planning] starts 2026-12-07 and lasts 28 days
+[User design] starts 2026-12-21 and lasts 35 days
+[Construction] starts 2027-01-25 and lasts 21 days
+[Cutover] starts 2027-02-15 and lasts 14 days
 
 -- 1 Project management --
 [1 Project management] starts 2026-12-07 and lasts 84 days
@@ -35,11 +41,11 @@ Project starts 2026-12-07
 [M3 Design frozen] happens at [4.4 Design review]'s end
 
 -- 5 Prototype --
-[5 Prototype] starts 2027-01-25 and lasts 21 days
-[5.1 Environment set-up] starts 2027-01-25 and lasts 7 days
-[5.2 Increment 1 build] starts 2027-01-25 and lasts 14 days
+[5 Prototype] starts 2027-01-04 and lasts 42 days
+[5.1 Environment set-up] starts 2027-01-04 and lasts 7 days
+[5.2 Core prototype build] starts 2027-01-04 and lasts 35 days
 [5.3 Defect fixes] starts 2027-02-08 and lasts 7 days
-[M4 Prototype demo] happens at [5.2 Increment 1 build]'s end
+[M4 Prototype demo] happens at [5.2 Core prototype build]'s end
 
 -- 6 Testing --
 [6 Testing] starts 2026-12-28 and lasts 49 days

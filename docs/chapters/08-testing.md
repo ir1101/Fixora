@@ -6,7 +6,7 @@
 
 ## 8.1 Test approach
 
-Test cases are written beside each requirement, an idea borrowed from the V-model.
+Test cases are written beside each requirement, an idea borrowed from the V-model. Under RAD, each weekly prototype iteration in Weeks 5 to 7 is also reviewed with the shop owner, and the findings are logged as informal acceptance feedback.
 
 | Level or technique | What it covers | WBS |
 | --- | --- | --- |
@@ -14,15 +14,16 @@ Test cases are written beside each requirement, an idea borrowed from the V-mode
 | Black-box: equivalence partitioning | Valid and invalid input classes for the three prototype flows | 6.2 |
 | Black-box: boundary value analysis | Edges of each input, such as dates and field lengths | 6.2 |
 | White-box: basis path testing | One module, with a control flow graph and cyclomatic complexity | 6.3 |
+| Prototype reviews | Shop owner feedback on each weekly prototype iteration | 5.2 |
 | Automated tests | The three prototype flows | 5.2 |
 
 ## 8.2 Test plan
 
 | Item | Detail |
 | --- | --- |
-| Items under test | Increment 1 prototype: create a job card, update its status, search jobs |
+| Items under test | Timebox 1 prototype: create a job card, update its status, search jobs |
 | Requirements covered | FR2, FR3, FR4, FR6, and NFR1, NFR2, NFR5 where measurable |
-| Not tested | Increments 2 and 3, which are design only |
+| Not tested | Timeboxes 2 and 3, which are design only |
 | Environment | Lab PC or member's laptop, desktop and phone browser |
 | Entry criteria | Prototype build complete (M4) |
 | Exit criteria | All Must test cases run; no open high-severity defect |

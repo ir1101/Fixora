@@ -45,7 +45,7 @@ Report --> DAO
 DAO --> DB : SQL
 
 note right of Job
-  Increment 1 prototype builds
+  The Timebox 1 prototype builds
   Routes, Auth, Job, Search
   and Data access only.
 end note

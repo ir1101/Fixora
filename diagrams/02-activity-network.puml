@@ -1,7 +1,7 @@
 @startuml
 ' Figure 2.3: Activity network (activity on node). Source: docs/project-plan.md (WBS 1.2)
 ' Durations in weeks. To refine in Week 8 with earliest and latest start times and the critical path.
-title RSMS activity network (durations in weeks)
+title RSMS activity network, RAD schedule (durations in weeks)
 left to right direction
 skinparam rectangle {
   BackgroundColor White
@@ -23,7 +23,7 @@ rectangle "4.3 Component and\ndeployment\n1 week" as A43
 rectangle "4.4 Design review\n1 week" as A44
 rectangle "1.2 Estimation\nand risk\n1 week" as A12
 rectangle "5.1 Environment\nset-up\n1 week" as A51
-rectangle "5.2 Increment 1\nbuild\n2 weeks" as A52
+rectangle "5.2 Core prototype\nbuild (iterations\nand Timebox 1)\n5 weeks" as A52
 rectangle "6.2 Test plan and\nblack-box cases\n1 week" as A62
 rectangle "6.3 White-box tests\nand execution\n1 week" as A63
 rectangle "5.3 Defect fixes\n1 week" as A53
@@ -47,7 +47,8 @@ A41 --> A43
 A42 --> A44
 A43 --> A44
 A44 --> A12
-A44 --> A51
+A23 --> A51
+A44 --> A52
 A51 --> A52
 A61 --> A62
 A52 --> A62

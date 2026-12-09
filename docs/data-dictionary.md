@@ -19,9 +19,9 @@ Key: PK primary key, FK foreign key, M mandatory, O optional.
 
 ## Entities
 
-The 13 entities come from the ER diagram list in the plan. Increment shows when each entity is first built.
+The 13 entities come from the ER diagram list in the plan. Timebox shows when each entity is first built.
 
-| Entity | Meaning | Increment |
+| Entity | Meaning | Timebox |
 | --- | --- | --- |
 | Customer | A person who brings a device to the shop | 1 |
 | Device | A phone or laptop owned by a customer | 1 |

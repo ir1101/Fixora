@@ -46,44 +46,67 @@ The Repair Shop Management System (RSMS) replaces paper job slips in a small pho
 | Parts supplier (external) | Receives reorder lists outside the system and delivers parts |
 | Notification service (external) | Sends status messages; simulated in the prototype |
 
-## Life cycle model: Incremental
+## Life cycle model: Rapid Application Development (RAD)
 
-Use the Incremental model: analyse and design the whole system up front, then build and test it in three increments, core features first.
+Changed from Incremental to RAD on 9 December 2026 at the team's request (change log C1).
+
+Use RAD: plan the requirements quickly with the shop owner, design the system with working prototypes the owner reviews every week, build in fixed timeboxes, then cut over. The whole system is still analysed and designed on paper, because the documentation carries the marks.
 
 **Why it fits**
 
-- The core of a repair shop (intake, tracking, billing) is well understood. Parts and report details will firm up once the owner sees Increment 1.
-- Each increment ends with something usable. If time runs short, Increment 3 is dropped and a working core is still submitted, so scope bends and the deadline holds.
-- Increments split naturally between sub-teams in a part-time student team.
-- It borrows two ideas from other models. A Week 3 paper prototype of the main screens comes from prototyping, and test cases written beside each requirement come from the V-model.
+- The deadline is fixed at 12 weeks. RAD fixes time in timeboxes and cuts scope instead of letting dates slip.
+- The shop owner sees working screens from Week 5, not Week 9, so mistakes in the job card and search flows show up while they are still cheap to fix.
+- The system splits into modules (job cards, customers, login, parts, billing, reports) that pairs can build in parallel.
+- Free tools with ready-made parts (Python, Flask, its template engine and SQLite) make fast construction possible.
+- It keeps two ideas from other models: the Week 3 paper prototype, and test cases written beside each requirement, from the V-model.
 
-**Increments**
+**RAD phases**
 
-| Increment | Features | Build plan |
+| Phase | Weeks | Work | Milestones |
+| --- | --- | --- | --- |
+| Requirements planning | 1 to 4 | Plan, feasibility study, requirements workshop with the shop owner, use cases, SRS | M1 plan agreed, M2 SRS frozen |
+| User design | 3 to 7 | Paper prototype in Week 3; analysis and design models; working prototype of the core flows from Week 5, reviewed with the shop owner each week | M3 design frozen |
+| Construction | 8 to 10 | Timebox 1 finishes the core flows; Timebox 2 only if the team is ahead; testing and defect fixes | M4 prototype demo |
+| Cutover | 11 to 12 | Final tests, user manual, quality and maintenance chapters, final document and demo | M5 final upload |
+
+**Timeboxes**
+
+| Timebox | Features | Build plan |
 | --- | --- | --- |
-| 1: Core | Login and roles, customers and devices, job cards, status tracking, technician assignment, search, receipt | Prototype built in Weeks 8 to 9 |
+| 1: Core | Login and roles, customers and devices, job cards, status tracking, technician assignment, search, receipt | Prototype iterations in Weeks 5 to 7 (user design), completed in Weeks 8 to 9 (construction) |
 | 2: Parts and money | Quotes and approval, parts stock, part reservation, reorder list, billing with GST | Designed in full; built in Week 10 only if the team is ahead |
 | 3: Service extras | Warranty, status alerts, price-change flags on open quotes, owner reports | Designed and documented only |
+
+**How RAD's weak points are handled**
+
+RAD was first rated poor for this project. The team chose it anyway, so each weak point has a response.
+
+| Weak point | Response in this project |
+| --- | --- |
+| Needs users available full time | A 30-minute prototype review with the shop owner each week from Week 5; a teammate role-plays the owner as a fallback (risk R5) |
+| Needs reusable components and strong tools | Python, Flask, its template engine and SQLite; free diagram tools |
+| Speed can weaken documentation and design | The full analysis and design are still documented, the design is frozen at M3, and every name comes from the data dictionary (risk R8) |
+| Suits only systems that split into modules | The size table already splits RSMS into nine modules |
 
 **How the seven process models compare for this project**
 
 | Model | Fit | Reason |
 | --- | --- | --- |
-| Incremental | Chosen | Core first, extras later; scope can be cut without missing the deadline |
+| RAD | Chosen | Fixed timeboxes protect the deadline; weekly prototype reviews with the shop owner settle the screens early |
+| Incremental | Partial | Core first with a fallback, but the owner sees nothing working until Week 9, too late to change the design |
 | Waterfall | Partial | Clear phases suit a document-led project, but one delivery at the end leaves no fallback if time runs out |
 | V-model | Partial | Strong test planning, borrowed here, but built for safety-critical systems with fixed requirements |
-| Prototyping | Partial | Good for settling screens, used in Week 3, but costly as a whole life cycle because prototypes are thrown away |
-| Agile (Scrum) | Partial | Workable, but needs frequent customer contact and sprint meetings that a busy shop owner and a part-time team cannot keep up |
+| Prototyping | Partial | Good for settling screens, and RAD's user design phase uses it, but on its own it gives no timeboxes or cutover |
+| Agile (Scrum) | Partial | Workable, but needs sprint meetings and a product owner that a busy shop owner and a part-time team cannot keep up |
 | Spiral | Poor | Formal risk analysis on every loop suits large, high-risk projects, not a 12-week student project |
-| RAD | Poor | Needs reusable components, strong tools and users available full time |
 
 ## Project parameters: size, budget and duration
 
-The full system is about 6.0 KLOC, which Basic COCOMO puts at 15.75 person-months over about 7 months, or ₹10.7 lakh at professional rates. The team has 2.84 person-months in 12 weeks, so the whole system is designed but only the main Increment 1 flows are built.
+The full system is about 6.0 KLOC, which Basic COCOMO puts at 15.75 person-months over about 7 months, or ₹10.7 lakh at professional rates. The team has 2.84 person-months in 12 weeks, so the whole system is designed but only the main Timebox 1 flows are built.
 
 **Size**
 
-| Module | Estimated KLOC | Increment |
+| Module | Estimated KLOC | Timebox |
 | --- | --- | --- |
 | Job cards and status tracking | 1.4 | 1 |
 | Customers and devices | 0.6 | 1 |
@@ -122,7 +145,7 @@ The student project itself spends no cash:
 | --- | --- | --- |
 | Team effort | 0 | 6 members × 12 weeks × 6 hours = 432 hours, or 2.84 person-months at 152 hours each; worth ₹1.76 lakh at the same rate |
 | Hardware | 0 | Members' own laptops and lab PCs |
-| Software | 0 | Free tools: PlantUML or draw.io, GitHub, VS Code, MySQL Community Edition or SQLite |
+| Software | 0 | Free tools: PlantUML or draw.io, Git, VS Code, Python, Flask and SQLite |
 | Demo hosting | 0 | Run on a lab PC or a member's laptop |
 | Field visits | Small | Two trips to local repair shops |
 
@@ -132,7 +155,7 @@ The student project itself spends no cash:
 
 **Scope reality check**
 
-The team's 2.84 person-months is 18% of the 15.75 the full system needs. Even Increment 1 alone (2.5 KLOC) comes to 6.3 person-months. So the plan designs all three increments on paper and builds a prototype of three flows only: create a job card, update its status and search.
+The team's 2.84 person-months is 18% of the 15.75 the full system needs. Even Timebox 1 alone (2.5 KLOC) comes to 6.3 person-months. So the plan designs all three timeboxes on paper and builds a prototype of three flows only: create a job card, update its status and search.
 
 Six members still cover less than a fifth of the full effort, so the prototype stays at three flows. Record this decision in the project plan chapter: it shows the scope and time constraints being managed, not ignored.
 
@@ -146,10 +169,10 @@ Six members split the work six ways. Each person leads one area, owns at least o
 | 2 | Requirements analyst | Feasibility study, SRS, user manual | Shop interviews, use case diagram, activity diagram, traceability matrix | 2 to 4, 6, 11 |
 | 3 | Analysis and data modeller | Analysis models, database design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary, normalised schema, function point count | 5, 7, 8 |
 | 4 | System designer | Design: architecture and UML | Class diagram, state diagram, sequence diagrams for the quote and billing flows, architecture diagram, maintenance plan section | 6, 7, 11 |
-| 5 | UI designer and developer | User interface and prototype | Paper prototype, wireframes for five screens, sequence diagram for creating a job card, component and deployment diagrams, Increment 1 prototype, presentation slides | 3, 7 to 10 |
+| 5 | UI designer and developer | User interface and prototype | Paper prototype, wireframes for five screens, sequence diagram for creating a job card, component and deployment diagrams, core prototype, presentation slides | 3, 5 to 10 |
 | 6 | Tester and quality lead | Testing; quality, maintenance and configuration management | Test plan, black-box test cases, control flow graph for basis path testing, defect log, test report, quality metrics | 9 to 11 |
 
-Outside their busiest weeks, members help whoever is busiest. The data modeller sets up the prototype database in Week 8, the designer helps fix defects in Week 10, and everyone presents their own part in Week 12.
+Outside their busiest weeks, members help whoever is busiest. The data modeller sets up the prototype database in Week 5, the designer helps fix defects in Week 10, and everyone presents their own part in Week 12.
 
 **Review pairs**
 
@@ -185,9 +208,9 @@ Each area maps to one or two chapters of the final document, so a finished area 
 | 4.2 | Database schema and wireframes | Normalised schema, wireframes for five screens | Data modeller, UI developer | 7 |
 | 4.3 | Component and deployment | Component and deployment diagrams | UI developer | 7 |
 | 4.4 | Design review | Design v1.0 (M3) | Designer, all | 7 |
-| **5** | **Prototype** | Implementation section and demo | UI developer | 8 to 10 |
-| 5.1 | Environment set-up | Code repository, database, coding standard | Data modeller, UI developer | 8 |
-| 5.2 | Increment 1 build | Create job card, update status and search flows (M4 demo) | UI developer | 8 to 9 |
+| **5** | **Prototype** | Implementation section and demo | UI developer | 5 to 10 |
+| 5.1 | Environment set-up | Code repository, database, coding standard | Data modeller, UI developer | 5 |
+| 5.2 | Core prototype build | Create job card, update status and search flows: weekly iterations reviewed with the shop owner in Weeks 5 to 7, finished in Timebox 1 (M4 demo) | UI developer | 5 to 9 |
 | 5.3 | Defect fixes | Corrected build | UI developer, designer | 10 |
 | **6** | **Testing** | Testing chapter | Tester | 4 to 10 |
 | 6.1 | Acceptance criteria | Acceptance criteria for each requirement in the SRS | Tester | 4 |
@@ -206,7 +229,7 @@ Each area maps to one or two chapters of the final document, so a finished area 
 
 ## 12-week schedule
 
-The plan runs 12 weeks with five milestones. Design is frozen at the end of Week 7, so the last five weeks go to the prototype, testing and the final document.
+The plan runs 12 weeks in four RAD phases with five milestones. The prototype starts in Week 5 so the shop owner can review it weekly during user design. Design is frozen at the end of Week 7, and construction runs in timeboxes from Week 8.
 
 The Gantt chart image (RSMS Gantt chart.png) goes in `diagrams/png/`. Dark bars span each WBS area, light bars show its work packages and diamonds mark the milestones. Week 11 is kept light so slipped work can catch up before the final week.
 
@@ -216,13 +239,13 @@ The Gantt chart image (RSMS Gantt chart.png) goes in `diagrams/png/`. Dark bars 
 | 2 | Feasibility study (technical, economic, operational, schedule); interview two repair shops and watch how they take in devices | Feasibility report, interview notes | Analyst, tester | Not started |
 | 3 | Use cases and user stories; paper prototype of five key screens; check them with one shop owner | Use case list, screen sketches | Analyst, UI developer | Not started |
 | 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Analyst, tester | Not started |
-| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Data modeller | Not started |
-| 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Designer, analyst, UI developer | Not started |
-| 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Data modeller, designer, UI developer | Not started |
-| 8 | Refine size with function points and COCOMO; Gantt chart and activity network; risk register; start the prototype | Project management chapter | Lead, data modeller, UI developer | Not started |
-| 9 | Finish the Increment 1 prototype; test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | UI developer, tester | Not started |
-| 10 | Run tests, log and fix defects, white-box test one module (basis path); Increment 2 only if ahead | Test report | Tester, UI developer | Not started |
-| 11 | Quality metrics, maintenance plan, configuration management, user manual; catch up on slipped work | Quality and maintenance chapter | Tester, designer, analyst, lead | Not started |
+| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; set up the prototype environment; prototype iteration 1 (create a job card) reviewed with the shop owner | Analysis chapter, prototype iteration 1 | Data modeller, UI developer | Not started |
+| 6 | Architecture; use case, class, sequence, activity and state diagrams; prototype iteration 2 (update status) reviewed with the shop owner | Design chapter draft, prototype iteration 2 | Designer, analyst, UI developer | Not started |
+| 7 | Database schema, UI wireframes, component and deployment diagrams; prototype iteration 3 (search) reviewed with the shop owner; design review | Design chapter v1.0 (M3: design frozen) | Data modeller, designer, UI developer | Not started |
+| 8 | Construction Timebox 1 starts: finish the core flows against the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Lead, data modeller, UI developer | Not started |
+| 9 | Finish Timebox 1 (core prototype); test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | UI developer, tester | Not started |
+| 10 | Run tests, log and fix defects, white-box test one module (basis path); Timebox 2 only if ahead | Test report | Tester, UI developer | Not started |
+| 11 | Cutover: quality metrics, maintenance plan, configuration management, user manual; catch up on slipped work | Quality and maintenance chapter | Tester, designer, analyst, lead | Not started |
 | 12 | Merge everything into the template, check names and references, rehearse the presentation, upload | Final document (M5: final upload) | Lead, all | Not started |
 
 ## Constraint plan: scope, time, cost, staff, resources
@@ -231,8 +254,8 @@ Each of the five constraints has one main threat in this project and a rule that
 
 | Constraint | Main threat | How the plan protects it | Evidence in the document |
 | --- | --- | --- | --- |
-| Scope | The shop owner keeps adding features, and the full system is too big for 12 weeks | MoSCoW priorities, SRS frozen at Week 4, changes logged and agreed by the team, prototype limited to Increment 1 | SRS, change log |
-| Time | Exams and other subject deadlines eat into weeks; late work loses value, as late oxygen did in the COVID example | Five milestones, Week 11 kept light as a buffer, weekly check-ins, Increment 3 dropped before any date slips | Gantt chart, meeting log |
+| Scope | The shop owner keeps adding features, and the full system is too big for 12 weeks | MoSCoW priorities, SRS frozen at Week 4, changes logged and agreed by the team, prototype limited to Timebox 1 | SRS, change log |
+| Time | Exams and other subject deadlines eat into weeks; late work loses value, as late oxygen did in the COVID example | Fixed RAD timeboxes, five milestones, Week 11 kept light as a buffer, weekly check-ins, Timebox 2 dropped before any date slips | Gantt chart, meeting log |
 | Cost | No cash budget | Free tools only; the full-system cost is estimated on paper with COCOMO | Project parameters |
 | Staff | Uneven skills and availability | Roles matched to strengths, an owner and a reviewer for every chapter, pairs on the harder diagrams | Team roles, contribution table |
 | Resources | Limited lab hours, laptops and shop-owner time | An agenda before each lab session, two booked shop visits, diagrams reused across chapters instead of redrawn | Meeting log, feasibility study |
@@ -253,7 +276,7 @@ These 23 requirements give the SRS a head start; confirm or change them after th
 
 **Functional requirements**
 
-| ID | Requirement | Priority | Increment |
+| ID | Requirement | Priority | Timebox |
 | --- | --- | --- | --- |
 | FR1 | Staff log in with a role: owner, front desk or technician | Must | 1 |
 | FR2 | Front desk registers a customer and a device (brand, model, serial or IMEI number, condition notes) | Must | 1 |
@@ -330,7 +353,7 @@ Nine states, two early exits and one rework loop. These states are the statuses 
 
 ## Risk register
 
-Seven risks need watching. The two most likely are a member dropping out during exams and diagrams that use different names for the same thing.
+Eight risks need watching. The most likely are a member dropping out during exams, diagrams that use different names for the same thing, and the shop owner missing the weekly prototype reviews that RAD depends on.
 
 | ID | Risk | Likelihood | Impact | Response |
 | --- | --- | --- | --- | --- |
@@ -338,9 +361,10 @@ Seven risks need watching. The two most likely are a member dropping out during 
 | R2 | Names in the DFD, ER diagram, class diagram and database do not match | High | Medium | One shared data dictionary sets every name; design review in Week 7 |
 | R3 | Scope creep from the shop owner's wish list | Medium | High | SRS frozen at Week 4; every change goes through the change log and a team vote |
 | R4 | Work is lost or versions get mixed up | Medium | High | One shared repository with version history; only the integrator edits the master file |
-| R5 | The shop owner is not available to validate requirements | Medium | Medium | Line up two shops in Week 1; a teammate role-plays the owner as a fallback |
+| R5 | The shop owner is not available for requirements and the weekly prototype reviews that RAD depends on | High | High | Line up two shops in Week 1; book review slots in advance; a teammate role-plays the owner as a fallback |
 | R6 | The prototype stack is new to the team | Medium | Medium | Use a stack the team already knows; keep the prototype to three flows |
 | R7 | Members upload different versions of the final document | Low | High | Freeze the final file, share it once in the team group and confirm every upload matches |
+| R8 | Rapid prototyping runs ahead of the design, so code and documents drift apart | Medium | Medium | Design frozen at M3; prototype changes after Week 7 go through the change log; names come from the data dictionary |
 
 ## Working on one common document
 

@@ -6,7 +6,7 @@
 
 ## 7.1 Size estimate
 
-| Module | Estimated KLOC | Increment |
+| Module | Estimated KLOC | Timebox |
 | --- | --- | --- |
 | Job cards and status tracking | 1.4 | 1 |
 | Customers and devices | 0.6 | 1 |
@@ -49,7 +49,7 @@ The rate is the 2026 average base salary for an early-career software engineer i
 | --- | --- | --- |
 | Team effort | 0 | 432 hours, or 2.84 person-months at 152 hours each; worth ₹1.76 lakh at the same rate |
 | Hardware | 0 | Members' own laptops and lab PCs |
-| Software | 0 | PlantUML or draw.io, GitHub, VS Code, MySQL Community Edition or SQLite |
+| Software | 0 | PlantUML or draw.io, Git, VS Code, Python, Flask and SQLite |
 | Demo hosting | 0 | Lab PC or a member's laptop |
 | Field visits | Small | Two trips to local repair shops |
 
@@ -58,7 +58,7 @@ The rate is the 2026 average base salary for an early-career software engineer i
 | Item | Person-months |
 | --- | --- |
 | Full system | 15.75 |
-| Increment 1 alone (2.5 KLOC) | 6.3 |
+| Timebox 1 alone (2.5 KLOC) | 6.3 |
 | Team capacity | 2.84 (18% of the full system) |
 
 ## 7.5 Risk register
@@ -69,9 +69,10 @@ The rate is the 2026 average base salary for an early-career software engineer i
 | R2 | Names in the DFD, ER diagram, class diagram and database do not match | High | Medium | One shared data dictionary sets every name; design review in Week 7 |
 | R3 | Scope creep from the shop owner's wish list | Medium | High | SRS frozen at Week 4; every change goes through the change log and a team vote |
 | R4 | Work is lost or versions get mixed up | Medium | High | One shared repository with version history; only the integrator edits the master file |
-| R5 | The shop owner is not available to validate requirements | Medium | Medium | Line up two shops in Week 1; a teammate role-plays the owner as a fallback |
+| R5 | The shop owner is not available for requirements and the weekly prototype reviews that RAD depends on | High | High | Line up two shops in Week 1; book review slots in advance; a teammate role-plays the owner as a fallback |
 | R6 | The prototype stack is new to the team | Medium | Medium | Use a stack the team already knows; keep the prototype to three flows |
 | R7 | Members upload different versions of the final document | Low | High | Freeze the final file, share it once in the team group and confirm every upload matches |
+| R8 | Rapid prototyping runs ahead of the design, so code and documents drift apart | Medium | Medium | Design frozen at M3; prototype changes after Week 7 go through the change log; names come from the data dictionary |
 
 ## 7.6 Risk monitoring
 

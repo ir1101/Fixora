@@ -10,10 +10,11 @@ The marks go to documentation, design and analysis. The code is a small prototyp
 
 | Item | Decision |
 | --- | --- |
-| Life cycle model | Incremental, three increments |
-| Increment 1 (core) | Prototype built in Weeks 8 to 9 |
-| Increment 2 (quotes, parts, billing) | Designed in full; built only if the team is ahead |
-| Increment 3 (warranty, alerts, price-change flags, reports) | Designed and documented only |
+| Life cycle model | RAD: requirements planning, user design, construction, cutover |
+| Timebox 1 (core) | Prototype iterations in Weeks 5 to 7, reviewed weekly with the shop owner; finished in Weeks 8 to 9 |
+| Timebox 2 (quotes, parts, billing) | Designed in full; built only if the team is ahead |
+| Timebox 3 (warranty, alerts, price-change flags, reports) | Designed and documented only |
+| Prototype stack | Python, Flask and SQLite |
 | Size | About 6.0 KLOC |
 | Effort (Basic COCOMO, organic) | 15.75 person-months over 7.13 months, about 2.2 people |
 | Commercial budget | About ₹10.7 lakh |
@@ -41,7 +42,7 @@ docs/
 diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document
-prototype/                 Increment 1 code and its README
+prototype/                 Timebox 1 code and its README
 README.md
 ```
 
