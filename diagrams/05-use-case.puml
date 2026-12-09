@@ -1,0 +1,61 @@
+@startuml
+' Figure 5.4: Use case diagram. Owner: Member 2. WBS 3.3
+' Six actors, about 12 use cases. Create job card includes print receipt.
+title RSMS use case diagram
+left to right direction
+
+actor "Customer" as Customer
+actor "Front desk" as FrontDesk
+actor "Technician" as Technician
+actor "Owner" as Owner
+actor "Parts supplier" as Supplier
+actor "Notification service" as Notify
+
+rectangle "Repair Shop Management System" {
+  usecase "UC1 Log in" as UC1
+  usecase "UC2 Register customer and device" as UC2
+  usecase "UC3 Create job card" as UC3
+  usecase "UC4 Print receipt" as UC4
+  usecase "UC5 Assign technician" as UC5
+  usecase "UC6 Update job status" as UC6
+  usecase "UC7 Search jobs" as UC7
+  usecase "UC8 Prepare quote" as UC8
+  usecase "UC9 Record quote decision" as UC9
+  usecase "UC10 Manage parts stock" as UC10
+  usecase "UC11 Produce reorder list" as UC11
+  usecase "UC12 Generate bill" as UC12
+  usecase "UC13 Record warranty return" as UC13
+  usecase "UC14 Send status alert" as UC14
+  usecase "UC15 View owner reports" as UC15
+}
+
+FrontDesk --> UC1
+Technician --> UC1
+Owner --> UC1
+
+FrontDesk --> UC2
+FrontDesk --> UC3
+Customer --> UC3
+FrontDesk --> UC5
+Owner --> UC5
+Technician --> UC6
+FrontDesk --> UC6
+FrontDesk --> UC7
+Technician --> UC7
+Technician --> UC8
+FrontDesk --> UC9
+Customer --> UC9
+Owner --> UC10
+Owner --> UC11
+UC11 --> Supplier
+FrontDesk --> UC12
+Customer --> UC12
+FrontDesk --> UC13
+UC14 --> Notify
+Owner --> UC15
+
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC2 : <<include>>
+UC6 <.. UC14 : <<extend>>
+UC3 <.. UC13 : <<extend>>
+@enduml

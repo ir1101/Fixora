@@ -1,0 +1,23 @@
+@startsalt
+' Figure 6.11: Wireframe: bill screen (FR11). Owner: Member 5. WBS 4.2
+title Bill
+{+
+  <b>RSMS | Job board | <b>Bill | Log out
+  ---
+  Invoice INV-2027-0001 | Job RS-2027-0001 | Customer A. Kumar
+  ---
+  {#
+    <b>Item | <b>Amount (Rs)
+    Galaxy A54 screen x 1 | 4,200.00
+    Labour | 800.00
+    Subtotal | 5,000.00
+    GST at 18% | 900.00
+    <b>Total | <b>5,900.00
+  }
+  ---
+  { Payment mode | ^Cash^UPI^Card^ | Amount received | "5,900.00" }
+  { Warranty | "90 days" }
+  ---
+  { [Cancel] | [Record payment and print bill] }
+}
+@endsalt

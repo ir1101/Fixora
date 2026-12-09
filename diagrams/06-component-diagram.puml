@@ -1,0 +1,52 @@
+@startuml
+' Figure 6.12: Component diagram. Owner: Member 5. WBS 4.3
+title RSMS component diagram
+
+package "Browser client" {
+  [Web pages] as Pages
+}
+
+package "Application server" {
+  [Routes] as Routes
+  package "Services" {
+    [Auth service] as Auth
+    [Job service] as Job
+    [Search service] as Search
+    [Quote service] as Quote
+    [Parts service] as Parts
+    [Billing service] as Billing
+    [Notification service adapter] as NotifyAdapter
+    [Report service] as Report
+  }
+  [Data access] as DAO
+}
+
+database "Database" as DB
+[Notification service\n(simulated)] as Notify
+
+Pages --> Routes : HTTP
+Routes --> Auth
+Routes --> Job
+Routes --> Search
+Routes --> Quote
+Routes --> Parts
+Routes --> Billing
+Routes --> Report
+Quote --> Parts : reserve and release
+Job --> NotifyAdapter : status alert
+NotifyAdapter --> Notify
+Auth --> DAO
+Job --> DAO
+Search --> DAO
+Quote --> DAO
+Parts --> DAO
+Billing --> DAO
+Report --> DAO
+DAO --> DB : SQL
+
+note right of Job
+  Increment 1 prototype builds
+  Routes, Auth, Job, Search
+  and Data access only.
+end note
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+' Figure 6.4: Sequence diagram: prepare and approve a quote with part reservation (FR7, FR9). Owner: Member 4. WBS 4.1
+title Prepare and approve a quote with part reservation
+autonumber
+
+actor "Technician" as T
+actor "Front desk" as FD
+actor "Customer" as Cust
+boundary "Quote page" as UI
+control "QuoteService" as QS
+entity "Quote" as Q
+entity "Part" as P
+entity "JobCard" as J
+participant "Notification service" as N
+
+T -> UI : select parts, enter labour_charge
+UI -> QS : prepareQuote(job_id, parts, labour_charge)
+loop for each part
+  QS -> P : get unit_price, freeStock()
+  P --> QS : price and free stock
+end
+QS -> Q : new Quote(job_id, items, labour_charge, valid_until)
+Q -> Q : calculateTotal()
+QS -> Q : send()
+loop for each QuoteItem
+  QS -> P : reserve(quantity)
+  P --> QS : reserved or not enough stock
+end
+QS -> J : changeStatus(Quote sent)
+QS -> N : status alert (simulated)
+QS --> UI : quote shown
+
+FD -> Cust : explain quote
+Cust --> FD : decision
+FD -> UI : record decision
+UI -> QS : recordDecision(quote_id, decision)
+alt approved
+  QS -> Q : approve()
+  alt all parts reserved
+    QS -> J : changeStatus(In repair)
+  else parts missing
+    QS -> J : changeStatus(Awaiting parts)
+  end
+else rejected
+  QS -> Q : reject()
+  loop for each QuoteItem
+    QS -> P : release(quantity)
+  end
+  QS -> J : changeStatus(Returned unrepaired)
+end
+QS --> UI : updated job status
+@enduml

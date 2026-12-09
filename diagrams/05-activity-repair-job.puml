@@ -1,0 +1,51 @@
+@startuml
+' Figure 5.5: Activity diagram with swimlanes. Owner: Member 2. WBS 3.3
+title Repair job from intake to collection
+|Customer|
+start
+:Bring device and describe fault;
+|Front desk|
+:Register customer and device;
+:Create job card;
+:Print receipt with job number;
+|Owner|
+:Assign technician;
+|Technician|
+:Diagnose fault;
+if (Can it be repaired?) then (yes)
+  :Prepare quote from parts and labour;
+  |Customer|
+  if (Approve quote?) then (yes)
+    |Technician|
+    if (Parts in stock?) then (yes)
+    else (no)
+      |Owner|
+      :Add parts to reorder list;
+      :Receive parts from supplier;
+    endif
+    |Technician|
+    repeat
+      :Repair device;
+      :Test device;
+    repeat while (Test passes?) is (no) not (yes)
+    |Front desk|
+    :Mark ready for pickup;
+    :Generate bill with GST;
+    |Customer|
+    :Pay and collect device;
+  else (no)
+    |Front desk|
+    :Mark returned unrepaired;
+    |Customer|
+    :Collect device;
+  endif
+else (no)
+  |Front desk|
+  :Mark returned unrepaired;
+  |Customer|
+  :Collect device;
+endif
+|Front desk|
+:Close job card;
+stop
+@enduml

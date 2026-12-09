@@ -1,0 +1,39 @@
+@startuml
+' Figure 6.5: Sequence diagram: bill and deliver (FR4, FR11, FR12). Owner: Member 4. WBS 4.1
+title Bill and deliver
+autonumber
+
+actor "Front desk" as FD
+actor "Customer" as Cust
+boundary "Bill page" as UI
+control "BillingService" as BS
+entity "JobCard" as J
+entity "Quote" as Q
+entity "Invoice" as I
+entity "Payment" as Pay
+entity "Warranty" as W
+participant "Notification service" as N
+
+note over J : status is Ready for pickup
+BS -> N : ready for pickup alert (simulated)
+Cust -> FD : arrives to collect device
+FD -> UI : open job by job_number
+UI -> BS : generateBill(job_id)
+BS -> J : get job
+BS -> Q : get approved quote
+Q --> BS : total_amount
+BS -> I : new Invoice(job_id, subtotal, gst_rate)
+I -> I : calculateGst()
+BS --> UI : bill with GST
+UI --> FD : show bill
+FD -> Cust : present bill
+Cust -> FD : pays
+FD -> UI : record payment_mode and amount
+UI -> BS : recordPayment(invoice_id, amount, payment_mode)
+BS -> Pay : new Payment(invoice_id, amount, payment_mode)
+BS -> W : new Warranty(job_id, start_date, end_date)
+BS -> J : changeStatus(Closed)
+BS --> UI : payment recorded
+UI --> FD : print bill
+FD -> Cust : hand over device and bill
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+' Figure 6.6: State diagram for the job card (FR4). Owner: Member 4. WBS 4.1
+' State names must match the job status values in docs/data-dictionary.md
+title Job card states
+hide empty description
+
+state "Received" as Received
+state "Diagnosing" as Diagnosing
+state "Quote sent" as QuoteSent
+state "Awaiting parts" as AwaitingParts
+state "In repair" as InRepair
+state "Testing" as Testing
+state "Ready for pickup" as ReadyForPickup
+state "Returned unrepaired" as ReturnedUnrepaired
+state "Closed" as Closed
+
+[*] --> Received : Job card created
+Received --> Diagnosing : Assigned to a technician
+Diagnosing --> QuoteSent : Fault found, quote prepared
+Diagnosing --> ReturnedUnrepaired : Cannot be repaired
+QuoteSent --> InRepair : Approved, parts in stock
+QuoteSent --> AwaitingParts : Approved, parts not in stock
+QuoteSent --> ReturnedUnrepaired : Customer rejects
+AwaitingParts --> InRepair : Parts arrive
+InRepair --> Testing : Repair done
+Testing --> InRepair : Test fails
+Testing --> ReadyForPickup : Test passes
+ReadyForPickup --> Closed : Paid and collected
+ReturnedUnrepaired --> Closed : Device collected
+Closed --> [*]
+@enduml

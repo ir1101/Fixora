@@ -1,0 +1,168 @@
+@startuml
+' Figure 5.6: ER diagram. Owner: Member 3. WBS 3.2
+' Entity and attribute names must match docs/data-dictionary.md exactly
+title RSMS entity relationship diagram
+hide circle
+skinparam linetype ortho
+
+entity Customer {
+  * customer_id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  * phone : TEXT
+  email : TEXT
+  * created_at : DATETIME
+}
+
+entity Device {
+  * device_id : INTEGER <<PK>>
+  --
+  * customer_id : INTEGER <<FK>>
+  * device_type : TEXT
+  * brand : TEXT
+  * model : TEXT
+  serial_or_imei : TEXT
+  condition_notes : TEXT
+}
+
+entity JobCard {
+  * job_id : INTEGER <<PK>>
+  --
+  * job_number : TEXT <<unique>>
+  * device_id : INTEGER <<FK>>
+  * received_by : INTEGER <<FK>>
+  assigned_technician_id : INTEGER <<FK>>
+  * fault_description : TEXT
+  * promised_date : DATE
+  * status : TEXT
+  original_job_id : INTEGER <<FK>>
+  * created_at : DATETIME
+  closed_at : DATETIME
+}
+
+entity Staff {
+  * staff_id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  * username : TEXT <<unique>>
+  * password_hash : TEXT
+  * role : TEXT
+  skills : TEXT
+  * is_active : BOOLEAN
+}
+
+entity StatusLog {
+  * status_log_id : INTEGER <<PK>>
+  --
+  * job_id : INTEGER <<FK>>
+  from_status : TEXT
+  * to_status : TEXT
+  * changed_by : INTEGER <<FK>>
+  * changed_at : DATETIME
+  note : TEXT
+}
+
+entity Quote {
+  * quote_id : INTEGER <<PK>>
+  --
+  * job_id : INTEGER <<FK>>
+  * prepared_by : INTEGER <<FK>>
+  * labour_charge : DECIMAL
+  * parts_total : DECIMAL
+  * total_amount : DECIMAL
+  * valid_until : DATE
+  * quote_status : TEXT
+  * price_change_flag : BOOLEAN
+  * created_at : DATETIME
+  decided_at : DATETIME
+}
+
+entity QuoteItem {
+  * quote_item_id : INTEGER <<PK>>
+  --
+  * quote_id : INTEGER <<FK>>
+  * part_id : INTEGER <<FK>>
+  * quantity : INTEGER
+  * unit_price : DECIMAL
+  * is_reserved : BOOLEAN
+}
+
+entity Part {
+  * part_id : INTEGER <<PK>>
+  --
+  * part_name : TEXT
+  * supplier_id : INTEGER <<FK>>
+  * unit_price : DECIMAL
+  * stock_quantity : INTEGER
+  * reserved_quantity : INTEGER
+  * reorder_level : INTEGER
+  price_changed_at : DATETIME
+}
+
+entity Supplier {
+  * supplier_id : INTEGER <<PK>>
+  --
+  * supplier_name : TEXT
+  * phone : TEXT
+  email : TEXT
+}
+
+entity PurchaseOrder {
+  * purchase_order_id : INTEGER <<PK>>
+  --
+  * supplier_id : INTEGER <<FK>>
+  * created_by : INTEGER <<FK>>
+  * created_at : DATETIME
+  * order_status : TEXT
+}
+
+entity Invoice {
+  * invoice_id : INTEGER <<PK>>
+  --
+  * invoice_number : TEXT <<unique>>
+  * job_id : INTEGER <<FK>>
+  * issued_by : INTEGER <<FK>>
+  * subtotal : DECIMAL
+  * gst_rate : DECIMAL
+  * gst_amount : DECIMAL
+  * total_amount : DECIMAL
+  * issued_at : DATETIME
+}
+
+entity Payment {
+  * payment_id : INTEGER <<PK>>
+  --
+  * invoice_id : INTEGER <<FK>>
+  * amount : DECIMAL
+  * payment_mode : TEXT
+  * received_by : INTEGER <<FK>>
+  * paid_at : DATETIME
+}
+
+entity Warranty {
+  * warranty_id : INTEGER <<PK>>
+  --
+  * job_id : INTEGER <<FK>>
+  * start_date : DATE
+  * end_date : DATE
+  terms : TEXT
+}
+
+Customer ||--o{ Device : owns
+Device ||--o{ JobCard : has
+Staff ||--o{ JobCard : receives
+Staff |o--o{ JobCard : "is assigned"
+JobCard ||--|{ StatusLog : records
+Staff ||--o{ StatusLog : changes
+JobCard ||--o{ Quote : has
+Staff ||--o{ Quote : prepares
+Quote ||--|{ QuoteItem : contains
+Part ||--o{ QuoteItem : "appears in"
+Supplier ||--o{ Part : supplies
+Supplier ||--o{ PurchaseOrder : receives
+Staff ||--o{ PurchaseOrder : creates
+JobCard ||--o| Invoice : "billed by"
+Invoice ||--o{ Payment : "paid by"
+JobCard ||--o| Warranty : "covered by"
+JobCard |o--o{ JobCard : "warranty return of"
+@enduml

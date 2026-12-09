@@ -1,0 +1,39 @@
+@startuml
+' Figure 6.3: Sequence diagram: create a job card (FR2, FR3). Owner: Member 5. WBS 4.1
+' This is prototype flow 1.
+title Create a job card
+autonumber
+
+actor "Front desk" as FD
+boundary "New job page" as UI
+control "JobService" as JS
+entity "Customer" as C
+entity "Device" as D
+entity "JobCard" as J
+entity "StatusLog" as L
+database "Database" as DB
+
+FD -> UI : enter customer, device, fault, promised_date
+UI -> JS : createJob(details)
+JS -> JS : validate mandatory fields
+alt invalid input
+  JS --> UI : error messages
+  UI --> FD : show errors
+else valid input
+  JS -> DB : find Customer by phone
+  alt customer not found
+    JS -> C : new Customer(name, phone, email)
+    C -> DB : insert Customer
+  end
+  JS -> D : new Device(customer_id, device_type, brand, model, serial_or_imei, condition_notes)
+  D -> DB : insert Device
+  JS -> J : new JobCard(device_id, fault_description, promised_date)
+  J -> J : generate job_number, status = Received
+  J -> DB : insert JobCard
+  JS -> L : new StatusLog(job_id, to_status = Received, changed_by)
+  L -> DB : insert StatusLog
+  JS --> UI : job_number
+  UI --> FD : show receipt with job_number
+  FD -> UI : print receipt
+end
+@enduml

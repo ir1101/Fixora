@@ -1,0 +1,27 @@
+@startuml
+' Figure 6.13: Deployment diagram. Owner: Member 5. WBS 4.3
+title RSMS deployment diagram
+
+node "Front desk PC" <<device>> {
+  artifact "Web browser" as B1
+}
+node "Staff phone" <<device>> {
+  artifact "Mobile browser" as B2
+}
+node "Receipt printer" <<device>> as Printer
+
+node "Shop server\n(lab PC or member's laptop for the prototype)" <<device>> {
+  node "Application server" <<execution environment>> {
+    artifact "RSMS application" as App
+  }
+  database "RSMS database" as DB
+}
+
+cloud "Notification service\n(simulated)" as Notify
+
+B1 --> App : HTTP over shop network
+B2 --> App : HTTP over shop network
+B1 --> Printer : USB
+App --> DB : local connection
+App ..> Notify : status alerts (logged only)
+@enduml

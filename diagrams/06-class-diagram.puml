@@ -1,0 +1,159 @@
+@startuml
+' Figure 6.2: Class diagram. Owner: Member 4. WBS 4.1
+' Class and attribute names must match docs/data-dictionary.md
+title RSMS class diagram
+hide circle
+skinparam classAttributeIconSize 0
+
+class Customer {
+  - customer_id : int
+  - name : String
+  - phone : String
+  - email : String
+  - created_at : DateTime
+  + register() : void
+  + updateContact(phone : String, email : String) : void
+}
+
+class Device {
+  - device_id : int
+  - device_type : String
+  - brand : String
+  - model : String
+  - serial_or_imei : String
+  - condition_notes : String
+}
+
+class JobCard {
+  - job_id : int
+  - job_number : String
+  - fault_description : String
+  - promised_date : Date
+  - status : String
+  - created_at : DateTime
+  - closed_at : DateTime
+  + create() : void
+  + assignTechnician(technician : Staff) : void
+  + changeStatus(to_status : String, changed_by : Staff) : void
+  + canMoveTo(to_status : String) : boolean
+  + printReceipt() : void
+}
+
+class Staff {
+  - staff_id : int
+  - name : String
+  - username : String
+  - password_hash : String
+  - role : String
+  - skills : String
+  - is_active : boolean
+  + logIn(password : String) : boolean
+  + hasRole(role : String) : boolean
+}
+
+class StatusLog {
+  - status_log_id : int
+  - from_status : String
+  - to_status : String
+  - changed_at : DateTime
+  - note : String
+}
+
+class Quote {
+  - quote_id : int
+  - labour_charge : Decimal
+  - parts_total : Decimal
+  - total_amount : Decimal
+  - valid_until : Date
+  - quote_status : String
+  - price_change_flag : boolean
+  - created_at : DateTime
+  - decided_at : DateTime
+  + calculateTotal() : Decimal
+  + send() : void
+  + approve() : void
+  + reject() : void
+  + flagPriceChange() : void
+}
+
+class QuoteItem {
+  - quote_item_id : int
+  - quantity : int
+  - unit_price : Decimal
+  - is_reserved : boolean
+  + lineTotal() : Decimal
+}
+
+class Part {
+  - part_id : int
+  - part_name : String
+  - unit_price : Decimal
+  - stock_quantity : int
+  - reserved_quantity : int
+  - reorder_level : int
+  - price_changed_at : DateTime
+  + freeStock() : int
+  + reserve(quantity : int) : boolean
+  + release(quantity : int) : void
+  + needsReorder() : boolean
+  + changePrice(new_price : Decimal) : void
+}
+
+class Supplier {
+  - supplier_id : int
+  - supplier_name : String
+  - phone : String
+  - email : String
+}
+
+class PurchaseOrder {
+  - purchase_order_id : int
+  - created_at : DateTime
+  - order_status : String
+  + markSent() : void
+  + markReceived() : void
+}
+
+class Invoice {
+  - invoice_id : int
+  - invoice_number : String
+  - subtotal : Decimal
+  - gst_rate : Decimal
+  - gst_amount : Decimal
+  - total_amount : Decimal
+  - issued_at : DateTime
+  + calculateGst() : Decimal
+  + balanceDue() : Decimal
+}
+
+class Payment {
+  - payment_id : int
+  - amount : Decimal
+  - payment_mode : String
+  - paid_at : DateTime
+}
+
+class Warranty {
+  - warranty_id : int
+  - start_date : Date
+  - end_date : Date
+  - terms : String
+  + isValidOn(date : Date) : boolean
+}
+
+Customer "1" -- "1..*" Device : owns
+Device "1" -- "0..*" JobCard : has
+Staff "1" -- "0..*" JobCard : receives
+Staff "0..1" -- "0..*" JobCard : is assigned
+JobCard "1" *-- "1..*" StatusLog : records
+Staff "1" -- "0..*" StatusLog : changes
+JobCard "1" -- "0..*" Quote : has
+Quote "1" *-- "1..*" QuoteItem : contains
+QuoteItem "0..*" -- "1" Part : for
+Supplier "1" -- "0..*" Part : supplies
+Supplier "1" -- "0..*" PurchaseOrder : receives
+JobCard "1" -- "0..1" Invoice : billed by
+Invoice "1" *-- "0..*" Payment : paid by
+JobCard "1" -- "0..1" Warranty : covered by
+JobCard "0..*" -- "0..1" JobCard : warranty return of
+@enduml

@@ -1,0 +1,82 @@
+# 7. Estimation and risk management
+
+| Owner | Reviewer | WBS | Due | Status |
+| --- | --- | --- | --- | --- |
+| Member 1 (project lead), with Member 3 | Member 5 | 1.2 | Week 8 | Starter |
+
+## 7.1 Size estimate
+
+| Module | Estimated KLOC | Increment |
+| --- | --- | --- |
+| Job cards and status tracking | 1.4 | 1 |
+| Customers and devices | 0.6 | 1 |
+| User login and roles | 0.5 | 1 |
+| Parts stock and supplier reorders | 1.2 | 2 |
+| Billing with GST | 0.6 | 2 |
+| Quotes and approvals | 0.5 | 2 |
+| Owner reports | 0.5 | 3 |
+| Status alerts | 0.4 | 3 |
+| Warranty and returns | 0.3 | 3 |
+| Total | 6.0 | |
+
+To do in Week 8: check the size against the function point count in section 5.8.
+
+## 7.2 Effort and duration: Basic COCOMO, organic mode
+
+Organic mode fits a small team working on a familiar kind of problem with flexible requirements (Boehm, 1981).
+
+| Quantity | Formula | Result |
+| --- | --- | --- |
+| Effort | E = 2.4 × 6.0^1.05 | 15.75 person-months |
+| Duration | D = 2.5 × 15.75^0.38 | 7.13 months |
+| Average staffing | E ÷ D | 2.2 people |
+
+These are rough guides, since COCOMO was calibrated on professional teams.
+
+## 7.3 Budget
+
+| Item | Amount (₹) | Basis |
+| --- | --- | --- |
+| Staff cost | 9,76,500 | 15.75 person-months × ₹62,000 per month |
+| Contingency (10%) | 97,650 | Hosting, messaging gateway, test devices and estimating error |
+| Total, full system | 10,74,150 | About ₹10.7 lakh |
+
+The rate is the 2026 average base salary for an early-career software engineer in India, ₹7,44,413 a year (PayScale, 2026), divided by 12 and rounded. It covers salary only, so a company quote with overheads would be higher.
+
+### 7.3.1 Student project cost
+
+| Item | Cash cost (₹) | Note |
+| --- | --- | --- |
+| Team effort | 0 | 432 hours, or 2.84 person-months at 152 hours each; worth ₹1.76 lakh at the same rate |
+| Hardware | 0 | Members' own laptops and lab PCs |
+| Software | 0 | PlantUML or draw.io, GitHub, VS Code, MySQL Community Edition or SQLite |
+| Demo hosting | 0 | Lab PC or a member's laptop |
+| Field visits | Small | Two trips to local repair shops |
+
+## 7.4 Effort against capacity
+
+| Item | Person-months |
+| --- | --- |
+| Full system | 15.75 |
+| Increment 1 alone (2.5 KLOC) | 6.3 |
+| Team capacity | 2.84 (18% of the full system) |
+
+## 7.5 Risk register
+
+| ID | Risk | Likelihood | Impact | Response |
+| --- | --- | --- | --- | --- |
+| R1 | A member is unavailable during exams or through illness | High | Medium | Every chapter has a named reviewer who can take over; Week 11 is a buffer |
+| R2 | Names in the DFD, ER diagram, class diagram and database do not match | High | Medium | One shared data dictionary sets every name; design review in Week 7 |
+| R3 | Scope creep from the shop owner's wish list | Medium | High | SRS frozen at Week 4; every change goes through the change log and a team vote |
+| R4 | Work is lost or versions get mixed up | Medium | High | One shared repository with version history; only the integrator edits the master file |
+| R5 | The shop owner is not available to validate requirements | Medium | Medium | Line up two shops in Week 1; a teammate role-plays the owner as a fallback |
+| R6 | The prototype stack is new to the team | Medium | Medium | Use a stack the team already knows; keep the prototype to three flows |
+| R7 | Members upload different versions of the final document | Low | High | Freeze the final file, share it once in the team group and confirm every upload matches |
+
+## 7.6 Risk monitoring
+
+To do: record each week whether any risk occurred or changed, with the meeting log as evidence.
+
+| Week | Risk | What happened | Action taken |
+| --- | --- | --- | --- |
+| | | | |

@@ -1,0 +1,22 @@
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Python (default prototype stack)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local databases and secrets
+*.sqlite
+*.db
+.env
+
+# PlantUML tool
+plantuml.jar

@@ -1,0 +1,43 @@
+@startuml
+' Figure 5.3: DFD level 2 for process 2.0 Diagnose and quote. Owner: Member 3. WBS 3.1
+' Flows must balance with process 2.0 in 05-dfd-level-1.puml
+title DFD level 2: 2.0 Diagnose and quote
+left to right direction
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+
+rectangle "Technician" as Technician
+rectangle "Customer" as Customer
+rectangle "Notification service" as Notify
+
+usecase "2.1\nRecord diagnosis" as P21
+usecase "2.2\nCheck part prices\nand stock" as P22
+usecase "2.3\nPrepare quote" as P23
+usecase "2.4\nReserve parts" as P24
+usecase "2.5\nRecord quote decision" as P25
+
+database "D2 Jobs" as D2
+database "D3 Parts" as D3
+
+Technician --> P21 : diagnosis
+D2 --> P21 : JobCard
+P21 --> D2 : status Diagnosing or\nReturned unrepaired
+
+Technician --> P22 : parts needed
+D3 --> P22 : unit_price, stock_quantity,\nreserved_quantity
+P22 --> P23 : priced part list
+
+Technician --> P23 : labour_charge
+P23 --> D2 : Quote, QuoteItem,\nstatus Quote sent
+P23 --> P24 : quote items
+P23 --> Notify : quote sent alert
+
+P24 --> D3 : reserved_quantity increased
+P24 --> D2 : is_reserved set
+
+Customer --> P25 : approve or reject
+P25 --> D2 : quote_status, status
+P25 --> D3 : reservation released if rejected
+@enduml

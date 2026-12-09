@@ -1,0 +1,35 @@
+@startuml
+' Figure 5.1: Context diagram (DFD level 0). Owner: Member 3. WBS 3.1
+' Names follow docs/data-dictionary.md
+title RSMS context diagram (DFD level 0)
+left to right direction
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+
+rectangle "Customer" as Customer
+rectangle "Front desk" as FrontDesk
+rectangle "Technician" as Technician
+rectangle "Owner" as Owner
+rectangle "Parts supplier" as Supplier
+rectangle "Notification service" as Notify
+usecase "0\nRepair Shop\nManagement System" as RSMS
+
+Customer --> RSMS : device details, fault,\nquote decision, payment
+RSMS --> Customer : receipt, quote, bill
+
+FrontDesk --> RSMS : customer and device details,\njob card, technician assignment, payment
+RSMS --> FrontDesk : receipt, job list, bill
+
+Technician --> RSMS : diagnosis, quote items,\nstatus updates
+RSMS --> Technician : assigned jobs, part availability
+
+Owner --> RSMS : staff, part prices,\nreorder levels, suppliers
+RSMS --> Owner : owner reports, reorder list
+
+RSMS --> Supplier : purchase order (reorder list)
+Supplier --> RSMS : parts delivered
+
+RSMS --> Notify : status alert
+@enduml

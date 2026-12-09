@@ -1,0 +1,25 @@
+@startuml
+' Figure 6.1: Three-layer architecture. Owner: Member 4. WBS 4.1
+title RSMS architecture
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+
+rectangle "Browser client\n(desktop and phone browsers)" as Client {
+  rectangle "Job pages" as Pages
+}
+
+rectangle "Application server" as Server {
+  rectangle "Routes\n(requests, role checks)" as Routes
+  rectangle "Services\n(job, status, search, quote,\nparts, billing rules)" as Services
+  rectangle "Data access\n(read and write tables)" as DataAccess
+}
+
+database "Database\n(tables from the\nnormalised schema)" as DB
+
+Pages --> Routes : HTTP requests
+Routes --> Services
+Services --> DataAccess
+DataAccess --> DB : SQL
+@enduml

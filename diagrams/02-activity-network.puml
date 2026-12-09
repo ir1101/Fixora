@@ -1,0 +1,62 @@
+@startuml
+' Figure 2.3: Activity network (activity on node). Source: docs/project-plan.md (WBS 1.2)
+' Durations in weeks. To refine in Week 8 with earliest and latest start times and the critical path.
+title RSMS activity network (durations in weeks)
+left to right direction
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+
+rectangle "Start" as S
+rectangle "1.1 Project plan\n1 week" as A11
+rectangle "2.1 Feasibility\n1 week" as A21
+rectangle "2.2 Use cases and\npaper prototype\n1 week" as A22
+rectangle "2.3 SRS\n1 week" as A23
+rectangle "6.1 Acceptance\ncriteria\n1 week" as A61
+rectangle "3.1 DFDs\n1 week" as A31
+rectangle "3.2 ER diagram and\ndata dictionary\n1 week" as A32
+rectangle "3.3 Use case and\nactivity diagrams\n1 week" as A33
+rectangle "4.1 Architecture\nand UML\n1 week" as A41
+rectangle "4.2 Schema and\nwireframes\n1 week" as A42
+rectangle "4.3 Component and\ndeployment\n1 week" as A43
+rectangle "4.4 Design review\n1 week" as A44
+rectangle "1.2 Estimation\nand risk\n1 week" as A12
+rectangle "5.1 Environment\nset-up\n1 week" as A51
+rectangle "5.2 Increment 1\nbuild\n2 weeks" as A52
+rectangle "6.2 Test plan and\nblack-box cases\n1 week" as A62
+rectangle "6.3 White-box tests\nand execution\n1 week" as A63
+rectangle "5.3 Defect fixes\n1 week" as A53
+rectangle "6.4 Defect log and\ntest report\n1 week" as A64
+rectangle "7 Quality and\nmaintenance\n1 week" as A7
+rectangle "8 Integration and\nsubmission\n1 week" as A8
+rectangle "Finish" as F
+
+S --> A11
+A11 --> A21
+A21 --> A22
+A22 --> A23
+A23 --> A61
+A23 --> A31
+A23 --> A32
+A31 --> A33
+A32 --> A33
+A33 --> A41
+A41 --> A42
+A41 --> A43
+A42 --> A44
+A43 --> A44
+A44 --> A12
+A44 --> A51
+A51 --> A52
+A61 --> A62
+A52 --> A62
+A62 --> A63
+A52 --> A53
+A63 --> A64
+A53 --> A64
+A12 --> A7
+A64 --> A7
+A7 --> A8
+A8 --> F
+@enduml
