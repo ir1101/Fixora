@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, status_badge %}
+{% block title %}{{ job['job_number'] }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ job['job_number'] }} {{ status_badge(job['status']) }}</h1>
+  <a href="{{ url_for('jobs.receipt', job_id=job['job_id']) }}">Receipt</a>
+</div>
+<div class="two-col">
+  <section class="card">
+    <h2>Job</h2>
+    <dl>
+      <dt>Customer</dt><dd>{{ job['customer_name'] }}, {{ job['phone'] }}{% if job['email'] %}, {{ job['email'] }}{% endif %}</dd>
+      <dt>Device</dt><dd>{{ job['device_type'] }}: {{ job['brand'] }} {{ job['model'] }}{% if job['serial_or_imei'] %} ({{ job['serial_or_imei'] }}){% endif %}</dd>
+      {% if job['condition_notes'] %}<dt>Condition</dt><dd>{{ job['condition_notes'] }}</dd>{% endif %}
+      <dt>Fault</dt><dd>{{ job['fault_description'] }}</dd>
+      <dt>Technician</dt><dd>{{ job['technician_name'] or 'Not assigned' }}</dd>
+      <dt>Promised date</dt><dd>{{ job['promised_date'] }}</dd>
+      <dt>Received</dt><dd>{{ job['created_at'][:16] }} by {{ job['received_by_name'] }}</dd>
+      {% if job['closed_at'] %}<dt>Closed</dt><dd>{{ job['closed_at'][:16] }}</dd>{% endif %}
+    </dl>
+  </section>
+  <section class="card">
+    <h2>Update status</h2>
+    {% if next_statuses %}
+    <form method="post" action="{{ url_for('jobs.update_status', job_id=job['job_id']) }}">
+      <label for="to_status">New status</label>
+      <select id="to_status" name="to_status" required>
+        {% for to, trigger in next_statuses %}
+          <option value="{{ to }}" {% if form.get('to_status') == to %}selected{% endif %}>{{ to }} ({{ trigger }})</option>
+        {% endfor %}
+      </select>
+      {{ field_error(errors, 'to_status') }}
+      {% if job['status'] == 'Received' %}
+      <label for="technician_id">Technician{% if not job['assigned_technician_id'] %} *{% endif %}</label>
+      <select id="technician_id" name="technician_id">
+        <option value="">{{ 'Keep ' ~ job['technician_name'] if job['technician_name'] else 'Choose a technician' }}</option>
+        {% for t in technicians %}<option value="{{ t['staff_id'] }}">{{ t['name'] }}</option>{% endfor %}
+      </select>
+      {{ field_error(errors, 'technician_id') }}
+      {% endif %}
+      <label for="note">Note</label>
+      <input id="note" name="note" maxlength="300" value="{{ form.get('note', '') }}" placeholder="Optional, for example which test failed">
+      {{ field_error(errors, 'note') }}
+      <button type="submit">Save status</button>
+    </form>
+    {% else %}
+    <p class="muted">This job is closed. No further status changes.</p>
+    {% endif %}
+  </section>
+</div>
+<section class="card">
+  <h2>Status history</h2>
+  <ol class="history">
+    {% for h in history %}
+      <li><strong>{{ h['to_status'] }}</strong>{% if h['from_status'] %} <span class="muted">from {{ h['from_status'] }}</span>{% endif %}
+        <span class="muted">{{ h['changed_at'][:16] }} by {{ h['changed_by_name'] }}</span>
+        {% if h['note'] %}<br>{{ h['note'] }}{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

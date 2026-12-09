@@ -1,6 +1,6 @@
 # Core prototype (Timebox 1)
 
-Owner: Member 5 (UI designer and developer), with Member 3 for the database. WBS 5.1 to 5.3. RAD schedule: weekly iterations reviewed with the shop owner in Weeks 5 to 7 (user design), finished in Weeks 8 to 9 (construction Timebox 1, M4 demo in Week 9).
+Owner: Member 5 (UI designer and developer), with Member 3 for the database. WBS 5.1 to 5.3. Construction started early, in Week 1, at the team's request (change log C3). The shop owner reviews it weekly from Week 5, and it is finished for the M4 demo in Week 9.
 
 ## Scope
 
@@ -18,6 +18,39 @@ Everything else stays in the design documents.
 
 Python, Flask and SQLite, the stack the team already knows (risk R6, change log C2).
 
+## Run it
+
+Needs Python 3.10 or later.
+
+```
+cd prototype
+python -m venv .venv
+.venv\Scripts\activate          (Windows)   or   source .venv/bin/activate   (macOS, Linux)
+pip install -r requirements.txt
+flask --app rsms init-db        creates instance/rsms.sqlite (also done on first start)
+flask --app rsms seed-demo      optional: four sample jobs for a demo
+flask --app rsms run            then open http://127.0.0.1:5000
+```
+
+To use it from a phone on the same Wi-Fi, run `flask --app rsms run --host 0.0.0.0` and open the PC's address on port 5000. Set `RSMS_SECRET_KEY` to any long random string so sessions survive a restart.
+
+## What each flow does
+
+| Flow | Page | Rules |
+| --- | --- | --- |
+| Create a job card (FR2, FR3) | New job | Customer found by phone number or created; device recorded; job number RS-YYYY-NNNN; status Received; first StatusLog row; printable receipt |
+| Update its status (FR4) | Job page | Only the transitions in the state diagram are offered and accepted; Received to Diagnosing needs a technician; every change writes a StatusLog row with who and when; Closed sets closed_at |
+| Search jobs (FR6) | Job board | Job number (any case), all or part of a phone number (4 digits or more), or status; closed jobs hidden unless asked for |
+
+## Prototype simplifications
+
+| Item | In the prototype | In the full design |
+| --- | --- | --- |
+| Login (FR1) | Staff pick their name from a list ("working as") so status changes record who made them. Seed accounts get random, unusable password hashes | Username and hashed password login with role checks (NFR4) |
+| Technician assignment (FR5) | A technician can be chosen at intake or when a job moves to Diagnosing, because that transition's trigger is "Assigned to a technician" | A separate assignment screen for the owner and front desk |
+| Quote sent and later states | Recorded as statuses only, with a note | Driven by the quote, parts and billing modules (Timebox 2) |
+| Alerts (FR13) | None | Simulated SMS or email on status change (Timebox 3) |
+
 ## Structure
 
 Layered, matching the architecture in chapter 6 and NFR7:
@@ -27,6 +60,20 @@ Layered, matching the architecture in chapter 6 and NFR7:
 | Routes | Receive requests from the browser and return pages |
 | Services | Business rules, such as the allowed status transitions |
 | Data access | Read and write the database tables named in `docs/data-dictionary.md` |
+
+```
+prototype/
+  run.py                    start with python run.py
+  requirements.txt
+  rsms/
+    __init__.py             app factory
+    routes/                 routes layer: jobs.py, staff.py
+    services/               service layer: job_service.py, status_service.py, search_service.py
+    data_access/            data access layer: schema.sql, db.py, one *_dao.py per table
+    templates/              Jinja pages: job board, new job, receipt, job detail
+    static/style.css        desktop and phone layout
+  tests/                    one test module per flow
+```
 
 ## Coding standard
 
@@ -44,4 +91,15 @@ Layered, matching the architecture in chapter 6 and NFR7:
 
 ## Tests
 
-Automated tests for the three flows. Their results feed `docs/chapters/08-testing.md`.
+```
+cd prototype
+python -m pytest
+```
+
+| Module | Flow | Tests | Techniques |
+| --- | --- | --- | --- |
+| `tests/test_create_job_card.py` | Create a job card | 35 | Equivalence partitions (valid and invalid phone, missing fields, device type, email, technician role) and boundary values (text lengths, promised date from today to 90 days) |
+| `tests/test_update_status.py` | Update its status | 92 | Every allowed transition (12), every disallowed transition (69 pairs plus an unknown status), rework loop, technician rule, note length boundary |
+| `tests/test_search_jobs.py` | Search jobs | 13 | Job number, phone and status partitions, invalid queries, closed jobs, and NFR1 timing with 10,000 jobs |
+
+Result on 9 December 2026: 140 passed, 0 failed. These results feed `docs/chapters/08-testing.md`.

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | RSMS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="{{ url_for('jobs.board') }}">RSMS</a>
+    {% if g.staff %}
+    <nav>
+      <a href="{{ url_for('jobs.board') }}" {% if request.endpoint == 'jobs.board' %}aria-current="page"{% endif %}>Job board</a>
+      <a href="{{ url_for('jobs.new_job') }}" {% if request.endpoint == 'jobs.new_job' %}aria-current="page"{% endif %}>New job</a>
+    </nav>
+    <div class="who">{{ g.staff['name'] }}{% if g.staff['role']|lower not in g.staff['name']|lower %} <span class="role">{{ g.staff['role'] }}</span>{% endif %}
+      <a href="{{ url_for('staff.switch') }}">Switch</a></div>
+    {% endif %}
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash flash-{{ category }} no-print" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

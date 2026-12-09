@@ -8,7 +8,7 @@ Source: `docs/project-plan.md`. Change the plan first, then this chapter.
 
 ## 2.1 Life cycle model: Rapid Application Development (RAD)
 
-Changed from Incremental to RAD on 9 December 2026 at the team's request (change log C1).
+Changed from Incremental to RAD on 9 December 2026 at the team's request (change log C1). Prototype construction started early, in Week 1 (change log C3); the weekly shop owner reviews from Week 5 refine the working build.
 
 The team uses RAD: it plans the requirements quickly with the shop owner, designs the system with working prototypes the owner reviews every week, builds in fixed timeboxes, then cuts over. The whole system is still analysed and designed on paper, because the documentation carries the marks.
 

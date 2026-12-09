@@ -48,7 +48,7 @@ The Repair Shop Management System (RSMS) replaces paper job slips in a small pho
 
 ## Life cycle model: Rapid Application Development (RAD)
 
-Changed from Incremental to RAD on 9 December 2026 at the team's request (change log C1).
+Changed from Incremental to RAD on 9 December 2026 at the team's request (change log C1). Prototype construction started early, in Week 1 (change log C3); the weekly shop owner reviews from Week 5 refine the working build.
 
 Use RAD: plan the requirements quickly with the shop owner, design the system with working prototypes the owner reviews every week, build in fixed timeboxes, then cut over. The whole system is still analysed and designed on paper, because the documentation carries the marks.
 

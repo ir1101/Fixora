@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error %}
+{% block title %}New job{% endblock %}
+{% block content %}
+<h1>New job</h1>
+{% if errors %}<p class="flash flash-error" role="alert">Please fix the highlighted fields.</p>{% endif %}
+<form method="post" class="card form-grid" novalidate>
+  <fieldset>
+    <legend>Customer</legend>
+    <label for="phone">Phone number *</label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" value="{{ form.get('phone', '') }}" required maxlength="15">
+    {{ field_error(errors, 'phone') }}
+    <label for="name">Name *</label>
+    <input id="name" name="name" value="{{ form.get('name', '') }}" required maxlength="100">
+    {{ field_error(errors, 'name') }}
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ form.get('email', '') }}" maxlength="100">
+    {{ field_error(errors, 'email') }}
+    <p class="hint">If the phone number is already registered, the existing customer is reused.</p>
+  </fieldset>
+  <fieldset>
+    <legend>Device</legend>
+    <label for="device_type">Device type *</label>
+    <select id="device_type" name="device_type" required>
+      {% for d in device_types %}<option {% if form.get('device_type') == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+    </select>
+    {{ field_error(errors, 'device_type') }}
+    <label for="brand">Brand *</label>
+    <input id="brand" name="brand" value="{{ form.get('brand', '') }}" required maxlength="50">
+    {{ field_error(errors, 'brand') }}
+    <label for="model">Model *</label>
+    <input id="model" name="model" value="{{ form.get('model', '') }}" required maxlength="50">
+    {{ field_error(errors, 'model') }}
+    <label for="serial_or_imei">Serial or IMEI number</label>
+    <input id="serial_or_imei" name="serial_or_imei" value="{{ form.get('serial_or_imei', '') }}" maxlength="30">
+    {{ field_error(errors, 'serial_or_imei') }}
+    <label for="condition_notes">Condition notes</label>
+    <textarea id="condition_notes" name="condition_notes" rows="2" maxlength="500" placeholder="Scratches, cracks, accessories left">{{ form.get('condition_notes', '') }}</textarea>
+    {{ field_error(errors, 'condition_notes') }}
+  </fieldset>
+  <fieldset>
+    <legend>Job</legend>
+    <label for="fault_description">Fault description *</label>
+    <textarea id="fault_description" name="fault_description" rows="3" required maxlength="500">{{ form.get('fault_description', '') }}</textarea>
+    {{ field_error(errors, 'fault_description') }}
+    <label for="promised_date">Promised date *</label>
+    <input id="promised_date" name="promised_date" type="date" value="{{ form.get('promised_date', '') }}" required>
+    {{ field_error(errors, 'promised_date') }}
+    <label for="assigned_technician_id">Technician</label>
+    <select id="assigned_technician_id" name="assigned_technician_id">
+      <option value="">Not assigned yet</option>
+      {% for t in technicians %}<option value="{{ t['staff_id'] }}" {% if form.get('assigned_technician_id') == t['staff_id']|string %}selected{% endif %}>{{ t['name'] }}</option>{% endfor %}
+    </select>
+    {{ field_error(errors, 'assigned_technician_id') }}
+  </fieldset>
+  <div class="actions">
+    <a href="{{ url_for('jobs.board') }}">Cancel</a>
+    <button type="submit">Save and print receipt</button>
+  </div>
+</form>
+{% endblock %}

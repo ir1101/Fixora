@@ -53,6 +53,24 @@ Module: to choose (the status transition check is a good candidate, since it has
 | --- | --- | --- | --- | --- | --- |
 | D01 | | | | | |
 
-## 8.6 Test report
+## 8.6 Automated test results
 
-To write in Week 10: cases run, passed, failed, defects found and fixed, and results of the automated tests.
+The prototype has an automated `pytest` suite, one module per flow (`prototype/tests/`).
+
+| Module | Flow | Requirements | Tests | Passed | Failed |
+| --- | --- | --- | --- | --- | --- |
+| test_create_job_card.py | Create a job card | FR2, FR3 | 35 | 35 | 0 |
+| test_update_status.py | Update its status | FR4, NFR5 | 92 | 92 | 0 |
+| test_search_jobs.py | Search jobs | FR6, NFR1 | 13 | 13 | 0 |
+| Total | | | 140 | 140 | 0 |
+
+Run on 9 December 2026 with Python 3.13 and Flask 3.1. Highlights:
+
+- Equivalence partitions for the new job form: valid and invalid phone numbers (empty, 9 digits, 11 digits, starting with 5, letters), missing mandatory fields, invalid device type and email, non-technician assignment.
+- Boundary values: each text field at its data dictionary limit and one over; promised date at yesterday, today, today plus 90 days and today plus 91 days; status note at 300 and 301 characters.
+- State diagram coverage: all 12 allowed transitions pass, and all 69 disallowed status pairs are rejected with nothing logged.
+- NFR1: searches by job number, phone and status each return in under 2 seconds with 10,000 jobs stored.
+
+## 8.7 Test report
+
+To write in Week 10: cases run, passed, failed, defects found and fixed, including the automated results above.

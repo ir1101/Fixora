@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, status_badge %}
+{% block title %}Job board{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Job board</h1>
+  <a class="button" href="{{ url_for('jobs.new_job') }}">New job</a>
+</div>
+<form class="search card" method="get" role="search">
+  <div class="field grow">
+    <label for="q">Job number or phone</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="RS-2026-0001 or 98765" autocomplete="off">
+    {{ field_error(errors, 'q') }}
+  </div>
+  <div class="field">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="">All open</option>
+      {% for s in statuses %}<option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+    {{ field_error(errors, 'status') }}
+  </div>
+  <label class="check"><input type="checkbox" name="show_closed" value="1" {% if show_closed %}checked{% endif %}> Show closed</label>
+  <button type="submit">Search</button>
+  {% if q or status or show_closed %}<a href="{{ url_for('jobs.board') }}">Clear</a>{% endif %}
+</form>
+
+{% if jobs %}
+<p class="muted">{{ jobs|length }} job{{ '' if jobs|length == 1 else 's' }}</p>
+<div class="table-wrap">
+<table class="jobs">
+  <thead><tr><th>Job number</th><th>Customer</th><th>Device</th><th>Status</th><th>Technician</th><th>Promised</th></tr></thead>
+  <tbody>
+  {% for j in jobs %}
+    <tr>
+      <td data-label="Job number"><a href="{{ url_for('jobs.detail', job_id=j['job_id']) }}">{{ j['job_number'] }}</a></td>
+      <td data-label="Customer"><span>{{ j['customer_name'] }}<br><span class="muted">{{ j['phone'] }}</span></span></td>
+      <td data-label="Device">{{ j['brand'] }} {{ j['model'] }}</td>
+      <td data-label="Status">{{ status_badge(j['status']) }}</td>
+      <td data-label="Technician">{{ j['technician_name'] or 'Not assigned' }}</td>
+      <td data-label="Promised">{{ j['promised_date'] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% elif not errors %}
+<p class="empty card">{% if q or status %}No jobs match this search.{% else %}No open jobs. Create one with New job.{% endif %}</p>
+{% endif %}
+{% endblock %}

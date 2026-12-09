@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Receipt {{ job['job_number'] }}{% endblock %}
+{% block content %}
+<div class="actions no-print">
+  <a href="{{ url_for('jobs.detail', job_id=job['job_id']) }}">Open job</a>
+  <button type="button" onclick="window.print()">Print receipt</button>
+</div>
+<article class="receipt card">
+  <h1>{{ config['SHOP_NAME'] }}</h1>
+  <p class="muted">Repair intake receipt</p>
+  <p class="job-number">{{ job['job_number'] }}</p>
+  <dl>
+    <dt>Customer</dt><dd>{{ job['customer_name'] }}, {{ job['phone'] }}</dd>
+    <dt>Device</dt><dd>{{ job['device_type'] }}: {{ job['brand'] }} {{ job['model'] }}{% if job['serial_or_imei'] %} ({{ job['serial_or_imei'] }}){% endif %}</dd>
+    {% if job['condition_notes'] %}<dt>Condition</dt><dd>{{ job['condition_notes'] }}</dd>{% endif %}
+    <dt>Fault</dt><dd>{{ job['fault_description'] }}</dd>
+    <dt>Received</dt><dd>{{ job['created_at'][:16] }} by {{ job['received_by_name'] }}</dd>
+    <dt>Promised date</dt><dd>{{ job['promised_date'] }}</dd>
+  </dl>
+  <p class="small">Bring this receipt when you collect your device. Quote the job number when you call for an update.</p>
+</article>
+{% endblock %}
