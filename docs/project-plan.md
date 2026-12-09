@@ -184,7 +184,7 @@ Outside their busiest weeks, members help whoever is busiest. The data modeller 
 
 ## Work breakdown structure
 
-The project breaks into 8 areas and 28 work packages. Each area has a lead role, and each work package has an owner, a deliverable and weeks matching the Gantt chart. The WBS chart image (RSMS WBS.png) goes in `diagrams/png/`.
+The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. Each area has a lead role, and each work package has an owner, a deliverable and weeks matching the Gantt chart. The WBS chart image is `diagrams/png/02-wbs.png`.
 
 Each area maps to one or two chapters of the final document, so a finished area means a chapter ready for review.
 
@@ -211,6 +211,9 @@ Each area maps to one or two chapters of the final document, so a finished area 
 | **5** | **Prototype** | Implementation section and demo | UI developer | 5 to 10 |
 | 5.1 | Environment set-up | Code repository, database, coding standard | Data modeller, UI developer | 5 |
 | 5.2 | Core prototype build | Create job card, update status and search flows: weekly iterations reviewed with the shop owner in Weeks 5 to 7, finished in Timebox 1 (M4 demo) | UI developer | 5 to 9 |
+| 5.2.1 | Build create job card flow | Working flow, reviewed with the shop owner | UI developer | 5 |
+| 5.2.2 | Build update status flow | Working flow, reviewed with the shop owner | UI developer | 6 |
+| 5.2.3 | Build search jobs flow | Working flow, reviewed with the shop owner and finished for the demo | UI developer | 7 to 9 |
 | 5.3 | Defect fixes | Corrected build | UI developer, designer | 10 |
 | **6** | **Testing** | Testing chapter | Tester | 4 to 10 |
 | 6.1 | Acceptance criteria | Acceptance criteria for each requirement in the SRS | Tester | 4 |

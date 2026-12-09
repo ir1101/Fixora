@@ -23,6 +23,9 @@ title RSMS work breakdown structure
 ** 5 Prototype
 *** 5.1 Environment set-up
 *** 5.2 Core prototype build
+**** 5.2.1 Build create job card flow
+**** 5.2.2 Build update status flow
+**** 5.2.3 Build search jobs flow
 *** 5.3 Defect fixes
 ** 6 Testing
 *** 6.1 Acceptance criteria

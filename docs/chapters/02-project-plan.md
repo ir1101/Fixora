@@ -103,9 +103,9 @@ This decision shows the scope and time constraints being managed, not ignored.
 
 ## 2.4 Work breakdown structure
 
-Figure 2.1: WBS chart (`diagrams/02-wbs.puml`).
+Figure 2.1: WBS chart (`diagrams/png/02-wbs.png`; PlantUML source `diagrams/02-wbs.puml`).
 
-The project breaks into 8 areas and 28 work packages. The full table with deliverables is in `docs/project-plan.md`.
+The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. The Phase One submission (`docs/phase-1/`) holds the WBS document with the WBS dictionary and the Gantt chart workbook. The full table with deliverables is in `docs/project-plan.md`.
 
 | WBS ID | Area | Lead | Weeks |
 | --- | --- | --- | --- |
