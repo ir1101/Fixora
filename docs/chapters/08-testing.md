@@ -6,7 +6,7 @@
 
 ## 8.1 Test approach
 
-Test cases are written beside each requirement, an idea borrowed from the V-model. Under RAD, each weekly prototype iteration in Weeks 5 to 7 is also reviewed with the shop owner, and the findings are logged as informal acceptance feedback.
+Test cases are written beside each requirement, an idea borrowed from the V-model. Under RAD, each weekly prototype iteration in Weeks 5 to 7 is also reviewed by a stand-in shop owner (a team member who did not build the screen) and checked against usability heuristics (Nielsen and Molich, 1990). The findings are logged as informal acceptance feedback.
 
 | Level or technique | What it covers | WBS |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Test cases are written beside each requirement, an idea borrowed from the V-mode
 | Black-box: equivalence partitioning | Valid and invalid input classes for the three prototype flows | 6.2 |
 | Black-box: boundary value analysis | Edges of each input, such as dates and field lengths | 6.2 |
 | White-box: basis path testing | One module, with a control flow graph and cyclomatic complexity | 6.3 |
-| Prototype reviews | Shop owner feedback on each weekly prototype iteration | 5.2 |
+| Prototype reviews | Stand-in shop owner walkthrough and heuristic review of each weekly prototype iteration | 5.2 |
 | Automated tests | The three prototype flows | 5.2 |
 
 ## 8.2 Test plan

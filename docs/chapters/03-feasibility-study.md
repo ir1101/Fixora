@@ -6,7 +6,7 @@
 
 This chapter decides whether RSMS is worth building and whether it can be built within the project's limits. It assesses five kinds of feasibility: technical, economic, operational, schedule and legal (Sommerville, 2016; Pressman and Maxim, 2020).
 
-The team decided not to visit repair shops (change log C4). The evidence therefore comes from a desk study, the working prototype and secondary research: published studies of repair in India and a comparison of three existing repair shop software products. The research notes are in Appendix A. Where no source settles a question, the finding is marked as an assumption.
+The project uses no field work: the team does not visit repair shops or work with a real shop owner (change log C4, C5). The evidence therefore comes from a desk study, the working prototype and secondary research: published studies of repair in India and a comparison of three existing repair shop software products. The research notes are in Appendix A. Where no source settles a question, the finding is marked as an assumption.
 
 ## 3.1 Method
 
@@ -162,7 +162,7 @@ Question: would shop staff use RSMS, and does it fit the way a shop works?
 | Billing | Bills with GST and the payment mode (FR11) | The Indian product prints GST invoices with HSN and SAC codes | Fits; field list to set in the SRS |
 | Equipment at the counter | A PC or phone at the counter during intake | None | Assumption |
 | Daily backup | Someone runs the backup every day (NFR3) | None | Assumption; the backup must be one simple step |
-| User reviews of prototypes | Weekly prototype reviews from Week 5 (risk R5) | No shop owner is available | The fallback in risk R5 applies: a teammate plays the owner |
+| User reviews of prototypes | Weekly prototype reviews from Week 5 (risk R5) | The project uses no field work, so no real shop owner takes part (change log C5) | A team member acts as the shop owner, with a persona drawn from this research |
 | Attitude to change | Staff see a gain, not extra work | Vendors report that shops juggle several separate tools (RepairDesk, 2026d) | One system in place of several is a gain; not tested with real staff |
 
 Known from the prototype:

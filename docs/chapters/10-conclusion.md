@@ -18,7 +18,7 @@ To write in Week 12: what was delivered against the five objectives, and how the
 
 ## 10.2 Lessons learned
 
-To write in Week 12. Include how well the RAD model worked: the weekly shop owner reviews and the fixed timeboxes.
+To write in Week 12. Include how well the RAD model worked: the weekly prototype reviews with a stand-in shop owner, and the fixed timeboxes.
 
 ## 10.3 Future scope
 
@@ -51,6 +51,8 @@ MeitY (Ministry of Electronics and Information Technology) (2025) *Digital Perso
 Message Central (2026) *A2P SMS pricing in India*. Available at: https://www.messagecentral.com/blog/a2p-sms-pricing-india (Accessed: 10 December 2026).
 
 The News Minute (2026) 'Why Hyderabad's IT, household repair shops have become bad at fixing your devices: study', *The News Minute*, 22 March. Available at: https://www.thenewsminute.com/telangana/why-hyderabads-it-household-repair-shops-have-become-bad-at-fixing-your-devices-study (Accessed: 10 December 2026).
+
+Nielsen, J. and Molich, R. (1990) 'Heuristic evaluation of user interfaces', in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '90)*. New York: ACM, pp. 249-256.
 
 PayScale (2026) *Average early-career software engineer salary in India*. Available at: https://www.payscale.com/research/IN/Job=Software_Engineer/Salary/3d540d01/Early-Career (Accessed: 8 December 2026).
 
