@@ -14,3 +14,11 @@ def insert(name, phone, email, created_at):
         (name, phone, email, created_at),
     )
     return cur.lastrowid
+
+
+def set_email_if_blank(customer_id, email):
+    """Store an email for a customer who has none yet."""
+    get_db().execute(
+        "UPDATE Customer SET email = ? WHERE customer_id = ? AND email IS NULL",
+        (email, customer_id),
+    )

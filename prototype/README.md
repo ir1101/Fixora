@@ -32,15 +32,15 @@ flask --app rsms seed-demo      optional: four sample jobs for a demo
 flask --app rsms run            then open http://127.0.0.1:5000
 ```
 
-To use it from a phone on the same Wi-Fi, run `flask --app rsms run --host 0.0.0.0` and open the PC's address on port 5000. Set `RSMS_SECRET_KEY` to any long random string so sessions survive a restart.
+To use it from a phone on the same Wi-Fi, run `flask --app rsms run --host 0.0.0.0` and open the PC's address on port 5000. Set `RSMS_SECRET_KEY` to any long random string so sessions survive a restart, and `RSMS_SHOP_NAME` to the name printed on the receipt. `python run.py` starts the app without the Flask debugger; set `RSMS_DEBUG=1` only on a PC that no phone can reach, because the debugger runs any code typed into it.
 
 ## What each flow does
 
 | Flow | Page | Rules |
 | --- | --- | --- |
-| Create a job card (FR2, FR3) | New job | Customer found by phone number or created; device recorded; job number RS-YYYY-NNNN; status Received; first StatusLog row; printable receipt |
-| Update its status (FR4) | Job page | Only the transitions in the state diagram are offered and accepted; Received to Diagnosing needs a technician; every change writes a StatusLog row with who and when; Closed sets closed_at |
-| Search jobs (FR6) | Job board | Job number (any case), all or part of a phone number (4 digits or more), or status; closed jobs hidden unless asked for |
+| Create a job card (FR2, FR3) | New job | Customer found by phone number or created; if the phone is already registered under another name, staff are told which customer the job went to, and a missing email is filled in; device recorded; job number RS-YYYY-NNNN; status Received; first StatusLog row; printable receipt with a privacy line |
+| Update its status (FR4) | Job page | Only the transitions in the state diagram are offered and accepted; Received to Diagnosing needs a technician; a change is refused if someone else changed the job first; every change writes a StatusLog row with who and when; Closed sets closed_at |
+| Search jobs (FR6) | Job board | Job number (any case), all or part of a phone number (4 digits or more), or status; closed jobs hidden unless asked for; at most 200 rows, with a message when the list is cut short |
 
 ## Prototype simplifications
 
@@ -50,6 +50,8 @@ To use it from a phone on the same Wi-Fi, run `flask --app rsms run --host 0.0.0
 | Technician assignment (FR5) | A technician can be chosen at intake or when a job moves to Diagnosing, because that transition's trigger is "Assigned to a technician" | A separate assignment screen for the owner and front desk |
 | Quote sent and later states | Recorded as statuses only, with a note | Driven by the quote, parts and billing modules (Timebox 2) |
 | Alerts (FR13) | None | Simulated SMS or email on status change (Timebox 3) |
+| Form security | No CSRF tokens, because there is no login yet | CSRF tokens on every form, added with login (NFR4) |
+| Job numbers | Four-digit sequence per year, so at most 9,999 jobs a year (`job_number` is Text (12)) | Enough for one shop: 10 jobs a day is about 3,100 a year |
 
 ## Structure
 
@@ -67,6 +69,7 @@ prototype/
   requirements.txt
   rsms/
     __init__.py             app factory
+    cli.py                  seed-demo command, which works through the services
     routes/                 routes layer: jobs.py, staff.py
     services/               service layer: job_service.py, status_service.py, search_service.py
     data_access/            data access layer: schema.sql, db.py, one *_dao.py per table
@@ -98,8 +101,8 @@ python -m pytest
 
 | Module | Flow | Tests | Techniques |
 | --- | --- | --- | --- |
-| `tests/test_create_job_card.py` | Create a job card | 35 | Equivalence partitions (valid and invalid phone, missing fields, device type, email, technician role) and boundary values (text lengths, promised date from today to 90 days) |
-| `tests/test_update_status.py` | Update its status | 92 | Every allowed transition (12), every disallowed transition (69 pairs plus an unknown status), rework loop, technician rule, note length boundary |
-| `tests/test_search_jobs.py` | Search jobs | 13 | Job number, phone and status partitions, invalid queries, closed jobs, and NFR1 timing with 10,000 jobs |
+| `tests/test_create_job_card.py` | Create a job card | 39 | Equivalence partitions (valid and invalid phone, missing fields, device type, email, technician role), boundary values (text lengths, promised date from today to 90 days), reused phone numbers and the staff picker's redirect check |
+| `tests/test_update_status.py` | Update its status | 93 | Every allowed transition (12), every disallowed status pair (69: 60 moves to another status plus 9 to the same status) and an unknown status, rework loop, technician rule, note length boundary, two staff changing one job at once |
+| `tests/test_search_jobs.py` | Search jobs | 14 | Job number, phone and status partitions, invalid queries, closed jobs, the 200-row limit, and NFR1 timing with 10,000 jobs |
 
-Result on 9 December 2026: 140 passed, 0 failed. These results feed `docs/chapters/08-testing.md`.
+Result on 11 December 2026 with Python 3.13 and Flask 3.1: 146 passed, 0 failed. These results feed `docs/chapters/08-testing.md`.
