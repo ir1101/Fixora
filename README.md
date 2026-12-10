@@ -75,4 +75,4 @@ Each `.puml` file in `diagrams/` renders with PlantUML, for example with the VS 
 java -jar plantuml.jar -tpng -o png diagrams/*.puml
 ```
 
-Commit the exported PNG files to `diagrams/png/`.
+Commit the exported PNG files to `diagrams/png/`
