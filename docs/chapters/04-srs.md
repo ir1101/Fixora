@@ -142,7 +142,7 @@ WBS 2.4, kept up to date from Week 4 to Week 10.
 | FR9 | | 06-sequence-prepare-and-approve-quote | |
 | FR10 | | | |
 | FR11 | | 06-sequence-bill-and-deliver | |
-| FR12 | | | |
+| FR12 | | 06-sequence-bill-and-deliver | |
 | FR13 | | | |
 | FR14 | | | |
 | FR15 | | | |
