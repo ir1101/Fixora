@@ -6,7 +6,7 @@ RSMS replaces paper job slips in a small phone and laptop repair shop with one w
 
 The marks go to documentation, design and analysis. The code is a small prototype of three flows only: create a job card, update its status and search jobs.
 
-## Key facts:
+## Key facts
 
 | Item | Decision |
 | --- | --- |
@@ -71,7 +71,7 @@ Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, an
 - Log agreed scope changes in `docs/change-log.md` and weekly check-ins in `docs/meeting-log.md`.
 - Writing style: British English, no em dashes, no contractions, Harvard referencing.
 - Keep the repository organised and ensure all documentation and diagrams remain up to date.
-  
+
 ## Rendering the diagrams
 
 Each `.puml` file in `diagrams/` renders with PlantUML, for example with the VS Code PlantUML extension or:
@@ -80,4 +80,4 @@ Each `.puml` file in `diagrams/` renders with PlantUML, for example with the VS 
 java -jar plantuml.jar -tpng -o png diagrams/*.puml
 ```
 
-Commit the exported PNG files to `diagrams/png/`
+Commit the exported PNG files to `diagrams/png/`.

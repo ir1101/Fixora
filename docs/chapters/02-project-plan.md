@@ -176,6 +176,6 @@ The rule that matters most: cut scope, never the deadline.
 
 ## To do
 
-- [ ] Add member names in the first lab session.
+- [x] Add member names in the first lab session.
 - [ ] Refine the Gantt chart and activity network in Week 8 (WBS 1.2).
 - [ ] Fill reviewers for chapters 3 and 10.
