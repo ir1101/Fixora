@@ -39,7 +39,7 @@ Why it fits:
 
 ### 2.1.3 How RAD's weak points are handled
 
-RAD was first rated poor for this project. The team chose it anyway, so each weak point has a response.
+RAD has four known weak points. Each one has a response in this project.
 
 | Weak point | Response in this project |
 | --- | --- |
@@ -107,7 +107,7 @@ Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, an
 
 Figure 2.1: WBS chart (`diagrams/png/02-wbs.png`; PlantUML source `diagrams/02-wbs.puml`).
 
-The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. The Phase One submission (`docs/phase-1/`) holds the WBS document with the WBS dictionary and the Gantt chart workbook. The full table with deliverables is in `docs/project-plan.md`.
+The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. The weeks are the agreed baseline; 5.1 and 5.2.1 to 5.2.3 started early, in Week 1 (change log C3), and their baseline weeks (5 to 9) are spent on shop owner reviews and refinement. The Phase One submission (`docs/phase-1/`) holds the WBS document with the WBS dictionary and the Gantt chart workbook. The full table with deliverables is in `docs/project-plan.md`.
 
 | WBS ID | Area | Lead | Weeks |
 | --- | --- | --- | --- |
@@ -122,13 +122,14 @@ The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (
 
 ## 2.5 Schedule
 
-Figure 2.2: Gantt chart (`diagrams/02-gantt-chart.puml`).
-Figure 2.3: Activity network (`diagrams/02-activity-network.puml`).
+Figure 2.2: Gantt chart (`diagrams/02-gantt-chart.puml`; image `diagrams/png/02-gantt-chart.png`).
+
+Figure 2.3: Activity network (`diagrams/02-activity-network.puml`). The critical path runs through 1.1, 2.1, 2.2, 2.3, 5.1, 5.2, 6.3, then 5.3 and 6.4, 7 and 8, and takes the full 12 weeks. Analysis and design finish in Week 7, which gives the test plan (6.2) one week of float.
 
 | Week | RAD phase | Work | Deliverable |
 | --- | --- | --- | --- |
 | 1 | Requirements planning | Form the team, agree topic and roles, choose the life cycle model, first-cut estimates | Project plan v0.1 (M1: plan agreed) |
-| 2 | Requirements planning | Feasibility study; requirements workshop with the shop owner; interview two repair shops | Feasibility report, interview notes |
+| 2 | Requirements planning | Feasibility study; interview two repair shops | Feasibility report, interview notes |
 | 3 | Requirements planning, user design | Use cases and user stories; paper prototype of five screens | Use case list, screen sketches |
 | 4 | Requirements planning | SRS in IEEE 830 structure with MoSCoW priorities; start traceability matrix | SRS v1.0 (M2: SRS frozen) |
 | 5 | User design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; prototype environment; prototype iteration 1 (create a job card) reviewed with the shop owner | Analysis chapter, prototype iteration 1 |
@@ -136,7 +137,7 @@ Figure 2.3: Activity network (`diagrams/02-activity-network.puml`).
 | 7 | User design | Database schema, wireframes, component and deployment diagrams; prototype iteration 3 (search) reviewed with the shop owner; design review | Design chapter v1.0 (M3: design frozen) |
 | 8 | Construction (Timebox 1) | Finish the core flows against the frozen design; function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter |
 | 9 | Construction (Timebox 1) | Finish the core prototype; test plan; black-box test cases | Prototype (M4: demo), test plan |
-| 10 | Construction (Timebox 2) | Run tests, fix defects, basis path testing; Timebox 2 features only if ahead | Test report |
+| 10 | Construction | Run tests, fix defects, basis path testing; Timebox 2 features only if ahead | Test report |
 | 11 | Cutover | Quality metrics, maintenance plan, configuration management, user manual; catch-up buffer | Quality and maintenance chapter |
 | 12 | Cutover | Merge into the template, check names and references, rehearse, upload | Final document (M5: final upload) |
 
@@ -176,6 +177,7 @@ The rule that matters most: cut scope, never the deadline.
 
 ## To do
 
-- [ ] Add member names in the first lab session.
+- [x] Add member names in the first lab session.
 - [ ] Refine the Gantt chart and activity network in Week 8 (WBS 1.2).
-- [ ] Fill reviewers for chapters 3 and 10.
+- [ ] Fill reviewers for chapters 3 and 10 (agenda item for the Week 1 check-in).
+- [ ] Export every diagram to `diagrams/png/` before M3 (Week 7).

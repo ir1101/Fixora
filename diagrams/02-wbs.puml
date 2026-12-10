@@ -1,7 +1,7 @@
 @startwbs
 ' Figure 2.1: Work breakdown structure. Source: docs/project-plan.md (WBS 1.1)
 title RSMS work breakdown structure
-* RSMS project
+* Fixora: Repair Shop Management System (RSMS)
 ** 1 Project management
 *** 1.1 Project plan and WBS
 *** 1.2 Estimation and risk register

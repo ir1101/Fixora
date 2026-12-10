@@ -24,7 +24,8 @@ def board():
     if len(jobs) == 1 and exact_number and not errors:
         return redirect(url_for("jobs.detail", job_id=jobs[0]["job_id"]))
     return render_template("job_board.html", jobs=jobs, q=q, status=status, show_closed=show_closed,
-                           statuses=status_service.STATUSES, errors=errors)
+                           statuses=status_service.STATUSES, errors=errors,
+                           capped=len(jobs) >= search_service.SEARCH_LIMIT)
 
 
 @bp.route("/jobs/new", methods=("GET", "POST"))
@@ -40,6 +41,10 @@ def new_job():
             errors = exc.errors
         else:
             flash(f"Job {job['job_number']} created.", "success")
+            if job_service.name_differs(form, job):
+                flash(f"Phone {job['phone']} is already registered to {job['customer_name']}, so the "
+                      "job was added to that customer. If this is a different person, use their "
+                      "own phone number.", "warning")
             return redirect(url_for("jobs.receipt", job_id=job["job_id"]))
     return render_template("new_job.html", form=form, errors=errors,
                            device_types=job_service.DEVICE_TYPES,

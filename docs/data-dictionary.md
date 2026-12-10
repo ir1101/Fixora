@@ -24,7 +24,7 @@ The 13 entities come from the ER diagram list in the plan. Timebox shows when ea
 | Entity | Meaning | Timebox |
 | --- | --- | --- |
 | Customer | A person who brings a device to the shop | 1 |
-| Device | A phone or laptop owned by a customer | 1 |
+| Device | A phone, laptop or tablet owned by a customer | 1 |
 | JobCard | One repair job for one device, from intake to closure | 1 |
 | Staff | A user of the system: owner, front desk or technician | 1 |
 | StatusLog | One recorded change of a job card's status | 1 |
@@ -43,7 +43,7 @@ The 13 entities come from the ER diagram list in the plan. Timebox shows when ea
 | --- | --- | --- | --- | --- |
 | customer_id | Integer | PK | M | Unique customer number |
 | name | Text (100) | | M | Customer's full name |
-| phone | Text (15) | | M | Mobile number, used to search jobs (FR6) |
+| phone | Text (15) | Unique | M | Mobile number, used to find the customer and to search jobs (FR6) |
 | email | Text (100) | | O | For simulated alerts (FR13) |
 | created_at | Date and time | | M | When the customer was registered |
 
@@ -172,7 +172,7 @@ Open question for the Week 7 design review: one purchase order lists many parts,
 | issued_by | Integer | FK (Staff) | M | Front desk user who generated the bill |
 | subtotal | Money | | M | Amount before GST |
 | gst_rate | Decimal | | M | GST rate applied, for example 18.00 |
-| gst_amount | Money | | M | subtotal multiplied by gst_rate |
+| gst_amount | Money | | M | subtotal × gst_rate ÷ 100 |
 | total_amount | Money | | M | subtotal plus gst_amount |
 | issued_at | Date and time | | M | When the bill was generated |
 
@@ -201,18 +201,23 @@ Open question for the Week 7 design review: one purchase order lists many parts,
 
 | Relationship | Cardinality |
 | --- | --- |
-| Customer owns Device | 1 to many |
+| Customer owns Device | 1 to many (at least one) |
 | Device has JobCard | 1 to many |
 | Staff (front desk) receives JobCard | 1 to many |
 | Staff (technician) is assigned JobCard | 1 to many, optional |
 | JobCard has StatusLog | 1 to many |
+| Staff changes StatusLog | 1 to many |
 | JobCard has Quote | 1 to many (a revised quote replaces the old one) |
+| Staff (technician) prepares Quote | 1 to many |
 | Quote contains QuoteItem | 1 to many |
 | Part appears in QuoteItem | 1 to many |
 | Supplier supplies Part | 1 to many |
 | Supplier receives PurchaseOrder | 1 to many |
+| Staff (owner) creates PurchaseOrder | 1 to many |
 | JobCard has Invoice | 1 to 0 or 1 |
+| Staff (front desk) issues Invoice | 1 to many |
 | Invoice has Payment | 1 to many |
+| Staff (front desk) receives Payment | 1 to many |
 | JobCard has Warranty | 1 to 0 or 1 |
 | JobCard is a warranty return of JobCard | many to 0 or 1 |
 

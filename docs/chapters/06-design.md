@@ -22,7 +22,7 @@ Three layers: browser client, application server and database. The application s
 
 ## 6.2 Class diagram
 
-Figure 6.2: `diagrams/06-class-diagram.puml`. Attributes, methods and multiplicities. One customer owns many devices; one device has many job cards.
+Figure 6.2: `diagrams/06-class-diagram.puml`. Attributes, methods and multiplicities. One customer owns one or more devices; one device has many job cards. Its associations match the relationships in the data dictionary and the ER diagram.
 
 ## 6.3 Sequence diagrams
 
@@ -30,7 +30,7 @@ Figure 6.2: `diagrams/06-class-diagram.puml`. Attributes, methods and multiplici
 | --- | --- | --- | --- |
 | 6.3 | Create a job card | `diagrams/06-sequence-create-job-card.puml` | FR2, FR3 |
 | 6.4 | Prepare and approve a quote with part reservation | `diagrams/06-sequence-prepare-and-approve-quote.puml` | FR7, FR9 |
-| 6.5 | Bill and deliver | `diagrams/06-sequence-bill-and-deliver.puml` | FR4, FR11 |
+| 6.5 | Bill and deliver | `diagrams/06-sequence-bill-and-deliver.puml` | FR4, FR11, FR12 |
 
 ## 6.4 State diagram for the job card
 

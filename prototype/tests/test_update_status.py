@@ -98,6 +98,25 @@ def test_unknown_job_raises_not_found():
         change_status(9999, "Diagnosing", staff_id("Technician"))
 
 
+def test_change_made_meanwhile_by_someone_else_is_rejected(monkeypatch):
+    """Two staff update the same job at once: the second save must not log a stale move."""
+    job = tech_job()
+    force_status(job["job_id"], "Diagnosing")          # the other person's change, already saved
+    real_get = status_service.job_card_dao.get_by_id
+    calls = []
+
+    def stale_first_read(job_id):
+        row = real_get(job_id)
+        calls.append(job_id)
+        return {**dict(row), "status": "Received"} if len(calls) == 1 else row
+
+    monkeypatch.setattr(status_service.job_card_dao, "get_by_id", stale_first_read)
+    with pytest.raises(ValidationError) as exc:
+        change_status(job["job_id"], "Diagnosing", staff_id("Technician"))
+    assert "just changed" in exc.value.errors["to_status"]
+    assert [h["to_status"] for h in status_log_dao.list_for_job(job["job_id"])] == ["Received"]
+
+
 def test_status_form_updates_job(client):
     job = tech_job()
     resp = client.post(f"/jobs/{job['job_id']}/status",

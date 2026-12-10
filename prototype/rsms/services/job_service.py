@@ -73,7 +73,7 @@ def validate_job_input(form, today=None):
 
     tech = clean["assigned_technician_id"]
     if tech:
-        staff = staff_dao.get_by_id(int(tech)) if tech.isdigit() else None
+        staff = staff_dao.get_by_id(int(tech)) if tech.isascii() and tech.isdigit() else None
         if staff is None or staff["role"] != "Technician":
             errors["assigned_technician_id"] = "Choose a technician from the list."
         clean["assigned_technician_id"] = int(tech) if staff else None
@@ -95,8 +95,9 @@ def make_job_number(year, sequence):
 def create_job(form, received_by):
     """Create a job card from the new job form and return the new job.
 
-    Reuses the customer if the phone number is already registered. The job starts in
-    Received, and the first StatusLog row records who received it (FR4, NFR5).
+    Reuses the customer if the phone number is already registered, keeping the registered
+    name and adding the email only if none is stored yet (see name_differs). The job starts
+    in Received, and the first StatusLog row records who received it (FR4, NFR5).
     """
     if staff_dao.get_by_id(received_by) is None:
         raise NotFoundError("Unknown staff member.")
@@ -109,6 +110,8 @@ def create_job(form, received_by):
             customer_id = customer_dao.insert(clean["name"], clean["phone"], clean["email"], stamp)
         else:
             customer_id = customer["customer_id"]
+            if clean["email"]:
+                customer_dao.set_email_if_blank(customer_id, clean["email"])
         device_id = device_dao.insert(
             customer_id, clean["device_type"], clean["brand"], clean["model"],
             clean["serial_or_imei"], clean["condition_notes"])
@@ -118,6 +121,16 @@ def create_job(form, received_by):
             clean["fault_description"], clean["promised_date"], "Received", stamp)
         status_log_dao.insert(job_id, None, "Received", received_by, stamp, "Job card created")
     return job_card_dao.get_by_id(job_id)
+
+
+def name_differs(form, job):
+    """Return True when the name typed on the form is not the registered customer's name.
+
+    This happens when the phone number already belongs to a customer, so staff can be told
+    which customer the job was added to.
+    """
+    typed = " ".join((form.get("name") or "").split()).casefold()
+    return bool(typed) and typed != " ".join(job["customer_name"].split()).casefold()
 
 
 def get_job(job_id):

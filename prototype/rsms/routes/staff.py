@@ -8,7 +8,9 @@ bp = Blueprint("staff", __name__)
 
 def _safe_next(target):
     """Only allow redirects to pages on this site."""
-    if target and target.startswith("/") and not target.startswith("//"):
+    # Browsers read a backslash as a slash, so "/\\example.com" would leave the site.
+    if (target and target.startswith("/") and not target.startswith("//")
+            and "\\" not in target and target.isprintable()):
         return target
     return url_for("jobs.board")
 

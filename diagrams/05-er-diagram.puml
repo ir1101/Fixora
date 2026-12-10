@@ -9,7 +9,7 @@ entity Customer {
   * customer_id : INTEGER <<PK>>
   --
   * name : TEXT
-  * phone : TEXT
+  * phone : TEXT <<unique>>
   email : TEXT
   * created_at : DATETIME
 }
@@ -148,7 +148,7 @@ entity Warranty {
   terms : TEXT
 }
 
-Customer ||--o{ Device : owns
+Customer ||--|{ Device : owns
 Device ||--o{ JobCard : has
 Staff ||--o{ JobCard : receives
 Staff |o--o{ JobCard : "is assigned"
@@ -162,7 +162,9 @@ Supplier ||--o{ Part : supplies
 Supplier ||--o{ PurchaseOrder : receives
 Staff ||--o{ PurchaseOrder : creates
 JobCard ||--o| Invoice : "billed by"
+Staff ||--o{ Invoice : issues
 Invoice ||--o{ Payment : "paid by"
+Staff ||--o{ Payment : receives
 JobCard ||--o| Warranty : "covered by"
 JobCard |o--o{ JobCard : "warranty return of"
 @enduml

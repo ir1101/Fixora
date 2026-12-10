@@ -59,17 +59,20 @@ The prototype has an automated `pytest` suite, one module per flow (`prototype/t
 
 | Module | Flow | Requirements | Tests | Passed | Failed |
 | --- | --- | --- | --- | --- | --- |
-| test_create_job_card.py | Create a job card | FR2, FR3 | 35 | 35 | 0 |
-| test_update_status.py | Update its status | FR4, NFR5 | 92 | 92 | 0 |
-| test_search_jobs.py | Search jobs | FR6, NFR1 | 13 | 13 | 0 |
-| Total | | | 140 | 140 | 0 |
+| test_create_job_card.py | Create a job card | FR2, FR3 | 39 | 39 | 0 |
+| test_update_status.py | Update its status | FR4, NFR5 | 93 | 93 | 0 |
+| test_search_jobs.py | Search jobs | FR6, NFR1 | 14 | 14 | 0 |
+| Total | | | 146 | 146 | 0 |
 
-Run on 9 December 2026 with Python 3.13 and Flask 3.1. Highlights:
+Run on 11 December 2026 with Python 3.13 and Flask 3.1. Highlights:
 
 - Equivalence partitions for the new job form: valid and invalid phone numbers (empty, 9 digits, 11 digits, starting with 5, letters), missing mandatory fields, invalid device type and email, non-technician assignment.
 - Boundary values: each text field at its data dictionary limit and one over; promised date at yesterday, today, today plus 90 days and today plus 91 days; status note at 300 and 301 characters.
-- State diagram coverage: all 12 allowed transitions pass, and all 69 disallowed status pairs are rejected with nothing logged.
+- State diagram coverage: all 12 allowed transitions pass, and all 69 disallowed status pairs (60 moves to another status and 9 to the same status) are rejected with nothing logged.
+- Concurrent use: a status change is refused when another staff member changed the job first, and a phone number already registered under another name is reported to the front desk.
 - NFR1: searches by job number, phone and status each return in under 2 seconds with 10,000 jobs stored.
+
+Known prototype limitations, by design: no login or role checks (FR1, NFR4; change log C3), so there are no CSRF tokens on forms yet; job numbers allow 9,999 jobs a year; status alerts are not built (FR13).
 
 ## 8.7 Test report
 

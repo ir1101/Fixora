@@ -67,7 +67,8 @@ def change_status(job_id, to_status, changed_by, note="", technician_id=None):
     assign_to = None
     if not errors and to_status == "Diagnosing":
         if technician_id:
-            tech = staff_dao.get_by_id(int(technician_id)) if str(technician_id).isdigit() else None
+            tid = str(technician_id)
+            tech = staff_dao.get_by_id(int(tid)) if tid.isascii() and tid.isdigit() else None
             if tech is None or tech["role"] != "Technician":
                 errors["technician_id"] = "Choose a technician from the list."
             else:
@@ -79,6 +80,10 @@ def change_status(job_id, to_status, changed_by, note="", technician_id=None):
 
     stamp = clock.now().isoformat(sep=" ")
     with transaction():
+        # Someone else may have moved the job since it was read above.
+        if job_card_dao.get_by_id(job_id)["status"] != from_status:
+            raise ValidationError({"to_status": "Another staff member has just changed this "
+                                                "job. Check its status and try again."})
         if assign_to:
             job_card_dao.assign_technician(job_id, assign_to)
         job_card_dao.update_status(job_id, to_status, stamp if to_status == "Closed" else None)

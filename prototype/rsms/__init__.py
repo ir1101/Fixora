@@ -10,7 +10,8 @@ def create_app(test_config=None):
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("RSMS_SECRET_KEY") or os.urandom(24),
         DATABASE=os.path.join(app.instance_path, "rsms.sqlite"),
-        SHOP_NAME="Fixora Repair Shop",
+        # Printed on the receipt; each shop sets its own name.
+        SHOP_NAME=os.environ.get("RSMS_SHOP_NAME") or "Repair shop",
         PASSWORD_HASH_METHOD="scrypt",
     )
     if test_config:
@@ -22,6 +23,9 @@ def create_app(test_config=None):
     with app.app_context():
         if not db.database_exists():
             db.init_db()
+
+    from . import cli
+    cli.init_app(app)
 
     from .routes import jobs, staff
     app.register_blueprint(staff.bp)

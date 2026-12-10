@@ -78,6 +78,13 @@ def test_board_lists_jobs_and_opens_exact_job_number(client, jobs):
     assert resp.headers["Location"].endswith(f"/jobs/{jobs[1]['job_id']}")
 
 
+def test_board_says_when_the_list_is_cut_short(client, jobs, monkeypatch):
+    from rsms.services import search_service
+    monkeypatch.setattr(search_service, "SEARCH_LIMIT", 2)
+    page = client.get("/").get_data(as_text=True)
+    assert "Showing the first 2 jobs" in page
+
+
 def test_board_shows_search_error(client, jobs):
     assert "at least 4 digits" in client.get("/?q=12").get_data(as_text=True)
 

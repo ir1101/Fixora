@@ -10,7 +10,7 @@ Every name in this chapter comes from `docs/data-dictionary.md`.
 
 Figure 5.1: `diagrams/05-context-diagram.puml`.
 
-RSMS is one process. The external entities are customer, front desk, technician, owner, parts supplier and notification service.
+RSMS is one process. The external entities are customer, front desk, technician, owner, parts supplier and notification service. Staff accounts and login (FR1) sit outside the six level 1 processes, so the context diagram shows no staff flow; every other flow balances with level 1.
 
 ## 5.2 DFD level 1
 
@@ -37,7 +37,9 @@ Figure 5.2: `diagrams/05-dfd-level-1.puml`.
 
 Figure 5.3: `diagrams/05-dfd-level-2-diagnose-and-quote.puml`.
 
-To do: describe each sub-process and check that its flows balance with process 2 in level 1.
+Its flows balance with process 2.0 in level 1: JobCard in from D2, diagnosis, quote items and the quote decision in, and assigned jobs, part availability, the quote and the status alert out.
+
+To do: describe each sub-process.
 
 ## 5.4 Use case diagram
 

@@ -1,4 +1,4 @@
-# Repair Shop Management System (RSMS)
+# Fixora: Repair Shop Management System (RSMS)
 
 Team software engineering course project: 6 members, 12 weeks.
 
@@ -6,7 +6,7 @@ RSMS replaces paper job slips in a small phone and laptop repair shop with one w
 
 The marks go to documentation, design and analysis. The code is a small prototype of three flows only: create a job card, update its status and search jobs.
 
-## Key facts:
+## Key facts
 
 | Item | Decision |
 | --- | --- |
@@ -67,11 +67,11 @@ Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, an
 - Write your chapter in `docs/chapters/`. Only the integrator edits the master document.
 - Use names exactly as `docs/data-dictionary.md` defines them.
 - Keep requirement IDs (FR1 to FR15, NFR1 to NFR8) and WBS IDs (1.1 to 8.3) stable.
-- Start every commit message with its WBS ID, for example `2.3: draft functional requirements`.
+- Start every commit message with its WBS ID, for example `2.3: draft functional requirements`. Put the WBS ID in pull request titles too, so merge commits carry it.
 - Log agreed scope changes in `docs/change-log.md` and weekly check-ins in `docs/meeting-log.md`.
 - Writing style: British English, no em dashes, no contractions, Harvard referencing.
 - Keep the repository organised and ensure all documentation and diagrams remain up to date.
-  
+
 ## Rendering the diagrams
 
 Each `.puml` file in `diagrams/` renders with PlantUML, for example with the VS Code PlantUML extension or:
@@ -80,4 +80,4 @@ Each `.puml` file in `diagrams/` renders with PlantUML, for example with the VS 
 java -jar plantuml.jar -tpng -o png diagrams/*.puml
 ```
 
-Commit the exported PNG files to `diagrams/png/`
+Commit the exported PNG files to `diagrams/png/`.

@@ -1,6 +1,7 @@
 @startuml
 ' Figure 5.2: DFD level 1. Owner: Shravya Sinha. WBS 3.1
 ' Six processes and five data stores from docs/project-plan.md
+' Flows balance with the context diagram (05-context-diagram.puml)
 title RSMS DFD level 1
 left to right direction
 skinparam rectangle {
@@ -29,34 +30,43 @@ database "D4 Suppliers" as D4
 database "D5 Invoices" as D5
 
 Customer --> P1 : device details, fault
-FrontDesk --> P1 : job card details
+FrontDesk --> P1 : customer and device details,\njob card, technician assignment
 P1 --> D1 : Customer, Device
 P1 --> D2 : new JobCard, StatusLog
 P1 --> Customer : receipt
+P1 --> FrontDesk : receipt
 
 Technician --> P2 : diagnosis, quote items
+D2 --> P2 : JobCard
+P2 --> Technician : assigned jobs,\npart availability
+P2 --> Customer : quote
 D3 --> P2 : part prices, stock
 P2 --> D2 : Quote, QuoteItem, status
 P2 --> D3 : part reservation
 Customer --> P2 : quote decision
 P2 --> Notify : status alert
 
-Owner --> P3 : parts, prices, reorder levels
+Owner --> P3 : parts, prices,\nreorder levels, suppliers
+P3 --> D4 : Supplier
+P3 --> Owner : reorder list
 D4 --> P3 : supplier details
 P3 --> D3 : Part, PurchaseOrder
 P3 --> Supplier : reorder list
 Supplier --> P3 : parts delivered
 
-Technician --> P4 : repair and test results
+Technician --> P4 : status updates,\nrepair and test results
+P4 --> FrontDesk : job list
 D2 --> P4 : job and quote details
 P4 --> D2 : status updates
 P4 --> D3 : parts used
 
 D2 --> P5 : approved quote
 FrontDesk --> P5 : payment details
+Customer --> P5 : payment
 P5 --> D5 : Invoice, Payment
 P5 --> D2 : Closed status, Warranty
 P5 --> Customer : bill
+P5 --> FrontDesk : bill
 P5 --> Notify : ready for pickup alert
 
 D2 --> P6 : jobs and status history

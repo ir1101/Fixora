@@ -45,6 +45,19 @@ def test_existing_phone_reuses_customer_and_adds_device():
     assert count("Customer") == 1 and count("Device") == 2
 
 
+def test_existing_customer_gets_email_only_when_none_stored():
+    first = make_job(email="")
+    make_job(email="anita@example.com")
+    make_job(email="other@example.com")              # an email already stored is kept
+    assert job_service.get_job(first["job_id"])["email"] == "anita@example.com"
+
+
+def test_unicode_digit_technician_is_rejected_not_a_crash():
+    with pytest.raises(ValidationError) as exc:
+        make_job(assigned_technician_id="²")       # superscript two
+    assert "assigned_technician_id" in exc.value.errors
+
+
 @pytest.mark.parametrize("raw", ["+91 98765 43210", "098765 43210", "98765-43210", "919876543210"])
 def test_phone_formats_are_normalised(raw):
     assert make_job(phone=raw)["phone"] == "9876543210"
@@ -129,6 +142,22 @@ def test_new_job_form_creates_job_and_shows_receipt(client):
     assert resp.status_code == 200
     page = resp.get_data(as_text=True)
     assert "RS-2026-0001" in page and "Repair intake receipt" in page and "Anita Rao" in page
+    assert "Privacy:" in page and "already registered" not in page
+
+
+def test_reused_phone_with_another_name_is_reported(client):
+    client.post("/jobs/new", data=job_form())
+    resp = client.post("/jobs/new", data=job_form(name="Ravi Rao"), follow_redirects=True)
+    page = resp.get_data(as_text=True)
+    assert "already registered to Anita Rao" in page
+
+
+def test_staff_picker_refuses_off_site_next(app):
+    c = app.test_client()
+    with app.app_context():
+        sid = staff_id("Front desk")
+    resp = c.post("/staff", data={"staff_id": sid, "next": "/\\evil.example"})
+    assert resp.headers["Location"] == "/"
 
 
 def test_new_job_form_shows_errors_and_keeps_input(client):
