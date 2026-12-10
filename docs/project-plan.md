@@ -1,12 +1,12 @@
-# Repair Shop Management System: Project Plan
+# Fixora (Repair Shop Management System): Project Plan
 
 Repository copy of the team plan doc, 9 December 2026. Team of 6, 12 weeks.
 
 ## How to use this plan
 
-The team has chosen the Repair Shop Management System. Start the 12-week plan below in your first lab session.
+The team chose the Repair Shop Management System in its first lab session, and the 12-week plan below starts there.
 
-The figures rest on these assumptions. If yours differ, adjust the schedule and budget to match.
+The figures rest on these assumptions. If one changes, the schedule and budget are adjusted to match.
 
 - Team of 6 members; two pairs share roles (see Team roles)
 - 12 weeks from topic approval to final upload
@@ -14,11 +14,11 @@ The figures rest on these assumptions. If yours differ, adjust the schedule and 
 - Documentation, design and analysis carry the marks, so the code is a small prototype only
 - The final write-up goes into the circulated template, one common document per team
 
-The topic has neither NLP nor security at its core, so it should not overlap with projects in your other subjects.
+The topic has neither NLP nor security at its core, so it does not overlap with the team's projects in other subjects.
 
 ## Project topic: Repair Shop Management System
 
-The Repair Shop Management System (RSMS) replaces paper job slips in a small phone and laptop repair shop with one web system that tracks every device from intake to delivery.
+The Repair Shop Management System (RSMS), product name Fixora, replaces paper job slips in a small phone and laptop repair shop with one web system that tracks every device from intake to delivery.
 
 **Problem.** Small repair shops track jobs on paper slips, WhatsApp messages and memory. Devices get misplaced, customers phone repeatedly for updates and technicians wait for parts nobody ordered. Quotes also go stale when supplier prices rise, as they did during the chip shortage.
 
@@ -79,7 +79,7 @@ Use RAD: plan the requirements quickly with the shop owner, design the system wi
 
 **How RAD's weak points are handled**
 
-RAD was first rated poor for this project. The team chose it anyway, so each weak point has a response.
+RAD has four known weak points. Each one has a response in this project.
 
 | Weak point | Response in this project |
 | --- | --- |
@@ -157,7 +157,7 @@ The student project itself spends no cash:
 
 The team's 2.84 person-months is 18% of the 15.75 the full system needs. Even Timebox 1 alone (2.5 KLOC) comes to 6.3 person-months. So the plan designs all three timeboxes on paper and builds a prototype of three flows only: create a job card, update its status and search.
 
-Six members still cover less than a fifth of the full effort, so the prototype stays at three flows. Record this decision in the project plan chapter: it shows the scope and time constraints being managed, not ignored.
+Six members still cover less than a fifth of the full effort, so the prototype stays at three flows. Chapter 2 records this decision: it shows the scope and time constraints being managed, not ignored.
 
 ## Team roles
 
@@ -230,11 +230,13 @@ Each area maps to one or two chapters of the final document, so a finished area 
 | 8.2 | Consistency check | Names, figures and references checked across chapters | All | 12 |
 | 8.3 | Presentation and final upload | Slides, rehearsal, identical upload by every member (M5) | Ishu Raj with all members | 12 |
 
+The weeks above are the agreed baseline. WBS 5.1 and 5.2.1 to 5.2.3 started early: the environment and all three flows were built in Week 1 (change log C3). In their baseline weeks (5 to 9) each flow is reviewed with the shop owner and refined, and the M4 demo stays in Week 9.
+
 ## 12-week schedule
 
-The plan runs 12 weeks in four RAD phases with five milestones. The prototype starts in Week 5 so the shop owner can review it weekly during user design. Design is frozen at the end of Week 7, and construction runs in timeboxes from Week 8.
+The plan runs 12 weeks in four RAD phases with five milestones. The prototype was planned to start in Week 5 so the shop owner can review it weekly during user design; it was built early, in Week 1 (change log C3), so Weeks 5 to 9 refine a working build. Design is frozen at the end of Week 7, and construction runs in timeboxes from Week 8.
 
-The Gantt chart image (RSMS Gantt chart.png) goes in `diagrams/png/`. Dark bars span each WBS area, light bars show its work packages and diamonds mark the milestones. Week 11 is kept light so slipped work can catch up before the final week.
+The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each WBS area, light bars show its work packages and diamonds mark the milestones. Week 11 is kept light so slipped work can catch up before the final week.
 
 | Week | Work | Deliverable | Owner | Status |
 | --- | --- | --- | --- | --- |
@@ -383,7 +385,7 @@ One person, the integrator, owns the master copy in the circulated template. Eve
 
 **Where each chapter comes from**
 
-Match these to the headings in the circulated template.
+The integrator matches these to the headings in the circulated template.
 
 1. Introduction: problem, objectives and scope (Project topic)
 2. Project plan: life cycle model, size, budget, duration, schedule and roles (Weeks 1 and 8)

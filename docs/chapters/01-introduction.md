@@ -12,7 +12,7 @@ Small phone and laptop repair shops track jobs on paper slips, WhatsApp messages
 
 Devices get misplaced, customers phone repeatedly for updates and technicians wait for parts nobody ordered. Quotes also go stale when supplier prices rise, as they did during the chip shortage.
 
-The Repair Shop Management System (RSMS) replaces paper job slips with one web system that tracks every device from intake to delivery.
+The Repair Shop Management System (RSMS), product name Fixora, replaces paper job slips with one web system that tracks every device from intake to delivery.
 
 ## 1.3 Objectives
 
