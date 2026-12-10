@@ -24,15 +24,18 @@ database "D3 Parts" as D3
 Technician --> P21 : diagnosis
 D2 --> P21 : JobCard
 P21 --> D2 : status Diagnosing or\nReturned unrepaired
+P21 --> Technician : assigned jobs
 
 Technician --> P22 : parts needed
 D3 --> P22 : unit_price, stock_quantity,\nreserved_quantity
 P22 --> P23 : priced part list
+P22 --> Technician : part availability
 
 Technician --> P23 : labour_charge
 P23 --> D2 : Quote, QuoteItem,\nstatus Quote sent
 P23 --> P24 : quote items
 P23 --> Notify : quote sent alert
+P23 --> Customer : quote
 
 P24 --> D3 : reserved_quantity increased
 P24 --> D2 : is_reserved set

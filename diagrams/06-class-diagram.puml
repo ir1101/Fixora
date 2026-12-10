@@ -148,12 +148,16 @@ Staff "0..1" -- "0..*" JobCard : is assigned
 JobCard "1" *-- "1..*" StatusLog : records
 Staff "1" -- "0..*" StatusLog : changes
 JobCard "1" -- "0..*" Quote : has
+Staff "1" -- "0..*" Quote : prepares
 Quote "1" *-- "1..*" QuoteItem : contains
 QuoteItem "0..*" -- "1" Part : for
 Supplier "1" -- "0..*" Part : supplies
 Supplier "1" -- "0..*" PurchaseOrder : receives
+Staff "1" -- "0..*" PurchaseOrder : creates
 JobCard "1" -- "0..1" Invoice : billed by
+Staff "1" -- "0..*" Invoice : issues
 Invoice "1" *-- "0..*" Payment : paid by
+Staff "1" -- "0..*" Payment : receives
 JobCard "1" -- "0..1" Warranty : covered by
 JobCard "0..*" -- "0..1" JobCard : warranty return of
 @enduml
