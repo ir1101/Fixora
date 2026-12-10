@@ -1,5 +1,5 @@
 @startuml
-' Figure 6.6: State diagram for the job card (FR4). Owner: Member 4. WBS 4.1
+' Figure 6.6: State diagram for the job card (FR4). Owner: Dheeraj Rao. WBS 4.1
 ' State names must match the job status values in docs/data-dictionary.md
 title Job card states
 hide empty description

@@ -1,5 +1,5 @@
 @startuml
-' Figure 6.3: Sequence diagram: create a job card (FR2, FR3). Owner: Member 5. WBS 4.1
+' Figure 6.3: Sequence diagram: create a job card (FR2, FR3). Owner: Ishu Raj. WBS 4.1
 ' This is prototype flow 1.
 title Create a job card
 autonumber

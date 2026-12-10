@@ -1,5 +1,5 @@
 @startuml
-' Figure 6.2: Class diagram. Owner: Member 4. WBS 4.1
+' Figure 6.2: Class diagram. Owner: Dheeraj Rao. WBS 4.1
 ' Class and attribute names must match docs/data-dictionary.md
 title RSMS class diagram
 hide circle

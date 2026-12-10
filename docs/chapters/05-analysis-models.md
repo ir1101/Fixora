@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 3 (data modeller), with Member 2 for 5.4 and 5.5 | Member 4 | 3.1, 3.2, 3.3 | Weeks 5 to 6 | Starter |
+| Shravya Sinha (data modeller), with Aruhi Sharma for 5.4 and 5.5 | Dheeraj Rao | 3.1, 3.2, 3.3 | Weeks 5 to 6 | Starter |
 
 Every name in this chapter comes from `docs/data-dictionary.md`.
 
@@ -59,7 +59,7 @@ The full data dictionary is in `docs/data-dictionary.md`. Copy it into this sect
 
 ## 5.8 Function point count
 
-Member 3 with Member 1 (WBS 1.2, Week 8). The result feeds chapter 7.
+Shravya Sinha with Parth Bagwe (WBS 1.2, Week 8). The result feeds chapter 7.
 
 | Function type | Count | Complexity | Weight | Total |
 | --- | --- | --- | --- | --- |

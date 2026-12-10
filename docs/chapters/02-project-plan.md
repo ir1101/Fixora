@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 1 (project lead) | Member 5 | 1.1, 1.3 | Week 1 (M1), refined Week 8 | Starter |
+| Parth Bagwe (project lead) | Ishu Raj | 1.1, 1.3 | Week 1 (M1), refined Week 8 | Starter |
 
 Source: `docs/project-plan.md`. Change the plan first, then this chapter.
 
@@ -82,24 +82,26 @@ This decision shows the scope and time constraints being managed, not ignored.
 
 ## 2.3 Team roles
 
-| Member | Name | Role | Chapters owned | Busiest weeks |
-| --- | --- | --- | --- | --- |
-| 1 | (to add) | Project lead and integrator | Introduction, project plan, estimation and risk, conclusion | 1, 8, 12 |
-| 2 | (to add) | Requirements analyst | Feasibility study, SRS, user manual | 2 to 4, 6, 11 |
-| 3 | (to add) | Analysis and data modeller | Analysis models, database design | 5, 7, 8 |
-| 4 | (to add) | System designer | Design: architecture and UML | 6, 7, 11 |
-| 5 | (to add) | UI designer and developer | User interface and prototype | 3, 5 to 10 |
-| 6 | (to add) | Tester and quality lead | Testing; quality, maintenance and configuration management | 9 to 11 |
+Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, and Aruhi Sharma and Samriddhi Shaw share the requirements analyst and tester roles. Within each pair, the member number shows who leads which chapters; the other backs them up.
+
+| Member | Name | Registration no. | Role | Chapters owned | Busiest weeks |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Parth Bagwe | 24BDS0284 | Project lead and data modeller | Introduction, project plan, estimation and risk, conclusion | 1, 8, 12 |
+| 2 | Aruhi Sharma | 24BCT0193 | Requirements analyst and tester | Feasibility study, SRS, user manual | 2 to 4, 6, 11 |
+| 3 | Shravya Sinha | 24BCE2077 | Project lead and data modeller | Analysis models, database design | 5, 7, 8 |
+| 4 | Dheeraj Rao | 24BCE0972 | System designer | Design: architecture and UML | 6, 7, 11 |
+| 5 | Ishu Raj | 24BDS0255 | UI designer and developer | User interface and prototype | 3, 5 to 10 |
+| 6 | Samriddhi Shaw | 24BCE0472 | Requirements analyst and tester | Testing; quality, maintenance and configuration management | 9 to 11 |
 
 ### 2.3.1 Review pairs
 
 | Reviewer | Reviews | Author |
 | --- | --- | --- |
-| Member 1 | Testing and quality chapters | Member 6 |
-| Member 6 | SRS, for testability | Member 2 |
-| Member 2 | UI and prototype, against the requirements | Member 5 |
-| Member 5 | Project plan and estimates | Member 1 |
-| Members 3 and 4 | Each other's analysis and design chapters | Members 3 and 4 |
+| Parth Bagwe | Testing and quality chapters | Samriddhi Shaw |
+| Samriddhi Shaw | SRS, for testability | Aruhi Sharma |
+| Aruhi Sharma | UI and prototype, against the requirements | Ishu Raj |
+| Ishu Raj | Project plan and estimates | Parth Bagwe |
+| Shravya Sinha and Dheeraj Rao | Each other's analysis and design chapters | Shravya Sinha and Dheeraj Rao |
 
 ## 2.4 Work breakdown structure
 
@@ -109,14 +111,14 @@ The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (
 
 | WBS ID | Area | Lead | Weeks |
 | --- | --- | --- | --- |
-| 1 | Project management | Lead | 1 to 12 |
-| 2 | Requirements | Analyst | 2 to 10 |
-| 3 | Analysis | Data modeller | 5 to 6 |
-| 4 | Design | Designer | 6 to 7 |
-| 5 | Prototype | UI developer | 5 to 10 |
-| 6 | Testing | Tester | 4 to 10 |
-| 7 | Quality and maintenance | Tester | 11 |
-| 8 | Integration and submission | Lead | 12 |
+| 1 | Project management | Parth Bagwe | 1 to 12 |
+| 2 | Requirements | Aruhi Sharma | 2 to 10 |
+| 3 | Analysis | Shravya Sinha | 5 to 6 |
+| 4 | Design | Dheeraj Rao | 6 to 7 |
+| 5 | Prototype | Ishu Raj | 5 to 10 |
+| 6 | Testing | Samriddhi Shaw | 4 to 10 |
+| 7 | Quality and maintenance | Samriddhi Shaw | 11 |
+| 8 | Integration and submission | Parth Bagwe | 12 |
 
 ## 2.5 Schedule
 
@@ -161,16 +163,16 @@ The rule that matters most: cut scope, never the deadline.
 
 | Chapter | Written by | Reviewed by |
 | --- | --- | --- |
-| 1 Introduction | Member 1 | Member 5 |
-| 2 Project plan | Member 1 | Member 5 |
-| 3 Feasibility study | Member 2 | |
-| 4 SRS | Member 2 | Member 6 |
-| 5 Analysis models | Member 3 | Member 4 |
-| 6 Design | Member 4, Member 5 | Member 3 |
-| 7 Estimation and risk | Member 1 | Member 5 |
-| 8 Testing | Member 6 | Member 1 |
-| 9 Quality and maintenance | Member 6, Member 4 | Member 1 |
-| 10 Conclusion | Member 1 | |
+| 1 Introduction | Parth Bagwe | Ishu Raj |
+| 2 Project plan | Parth Bagwe | Ishu Raj |
+| 3 Feasibility study | Aruhi Sharma | |
+| 4 SRS | Aruhi Sharma | Samriddhi Shaw |
+| 5 Analysis models | Shravya Sinha | Dheeraj Rao |
+| 6 Design | Dheeraj Rao, Ishu Raj | Shravya Sinha |
+| 7 Estimation and risk | Parth Bagwe | Ishu Raj |
+| 8 Testing | Samriddhi Shaw | Parth Bagwe |
+| 9 Quality and maintenance | Samriddhi Shaw, Dheeraj Rao | Parth Bagwe |
+| 10 Conclusion | Parth Bagwe | |
 
 ## To do
 

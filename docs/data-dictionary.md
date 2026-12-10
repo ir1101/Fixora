@@ -1,6 +1,6 @@
 # Data dictionary
 
-Owner: Member 3 (analysis and data modeller). WBS 3.2. Status: seed draft, to be reviewed by Member 4 in the Week 7 design review.
+Owner: Shravya Sinha (analysis and data modeller). WBS 3.2. Status: seed draft, to be reviewed by Dheeraj Rao in the Week 7 design review.
 
 This file decides every entity and attribute name. The DFDs, ER diagram, class diagram, database tables and prototype code all use these names exactly. Change a name here first, then in every diagram and chapter in the same commit.
 

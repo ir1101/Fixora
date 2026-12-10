@@ -1,5 +1,5 @@
 @startuml
-' Figure 5.1: Context diagram (DFD level 0). Owner: Member 3. WBS 3.1
+' Figure 5.1: Context diagram (DFD level 0). Owner: Shravya Sinha. WBS 3.1
 ' Names follow docs/data-dictionary.md
 title RSMS context diagram (DFD level 0)
 left to right direction

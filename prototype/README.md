@@ -1,6 +1,6 @@
 # Core prototype (Timebox 1)
 
-Owner: Member 5 (UI designer and developer), with Member 3 for the database. WBS 5.1 to 5.3. Construction started early, in Week 1, at the team's request (change log C3). The shop owner reviews it weekly from Week 5, and it is finished for the M4 demo in Week 9.
+Owner: Ishu Raj (UI designer and developer), with Shravya Sinha for the database. WBS 5.1 to 5.3. Construction started early, in Week 1, at the team's request (change log C3). The shop owner reviews it weekly from Week 5, and it is finished for the M4 demo in Week 9.
 
 ## Scope
 

@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 1 (project lead) | (to agree) | 8.1, 8.2 | Week 12 | Starter |
+| Parth Bagwe (project lead) | (to agree) | 8.1, 8.2 | Week 12 | Starter |
 
 ## 10.1 Conclusion
 

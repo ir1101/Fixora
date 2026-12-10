@@ -1,5 +1,5 @@
 @startuml
-' Figure 6.1: Three-layer architecture. Owner: Member 4. WBS 4.1
+' Figure 6.1: Three-layer architecture. Owner: Dheeraj Rao. WBS 4.1
 title RSMS architecture
 skinparam rectangle {
   BackgroundColor White

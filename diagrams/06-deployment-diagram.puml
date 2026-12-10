@@ -1,5 +1,5 @@
 @startuml
-' Figure 6.13: Deployment diagram. Owner: Member 5. WBS 4.3
+' Figure 6.13: Deployment diagram. Owner: Ishu Raj. WBS 4.3
 title RSMS deployment diagram
 
 node "Front desk PC" <<device>> {

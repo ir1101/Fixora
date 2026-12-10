@@ -1,5 +1,5 @@
 @startuml
-' Figure 5.4: Use case diagram. Owner: Member 2. WBS 3.3
+' Figure 5.4: Use case diagram. Owner: Aruhi Sharma. WBS 3.3
 ' Six actors, about 12 use cases. Create job card includes print receipt.
 title RSMS use case diagram
 left to right direction

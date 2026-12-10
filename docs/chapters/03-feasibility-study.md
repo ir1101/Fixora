@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 2 (requirements analyst), with Member 6 | (to agree) | 2.1 | Week 2 | Starter |
+| Aruhi Sharma (requirements analyst), with Samriddhi Shaw | (to agree) | 2.1 | Week 2 | Starter |
 
 ## 3.1 Method
 

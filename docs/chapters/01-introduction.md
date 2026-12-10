@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 1 (project lead) | Member 5 | 1.1 | Week 1 draft, Week 12 final | Starter |
+| Parth Bagwe (project lead) | Ishu Raj | 1.1 | Week 1 draft, Week 12 final | Starter |
 
 ## 1.1 Background
 

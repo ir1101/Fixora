@@ -1,5 +1,5 @@
 @startuml
-' Figure 5.3: DFD level 2 for process 2.0 Diagnose and quote. Owner: Member 3. WBS 3.1
+' Figure 5.3: DFD level 2 for process 2.0 Diagnose and quote. Owner: Shravya Sinha. WBS 3.1
 ' Flows must balance with process 2.0 in 05-dfd-level-1.puml
 title DFD level 2: 2.0 Diagnose and quote
 left to right direction

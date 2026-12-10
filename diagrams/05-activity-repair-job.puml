@@ -1,5 +1,5 @@
 @startuml
-' Figure 5.5: Activity diagram with swimlanes. Owner: Member 2. WBS 3.3
+' Figure 5.5: Activity diagram with swimlanes. Owner: Aruhi Sharma. WBS 3.3
 title Repair job from intake to collection
 |Customer|
 start

@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 4 (system designer), with Member 5 (UI) and Member 3 (database) | Member 3 | 4.1 to 4.4 | Week 7 (M3: design frozen) | Starter |
+| Dheeraj Rao (system designer), with Ishu Raj (UI) and Shravya Sinha (database) | Shravya Sinha | 4.1 to 4.4 | Week 7 (M3: design frozen) | Starter |
 
 Every name in this chapter comes from `docs/data-dictionary.md`.
 
@@ -57,13 +57,13 @@ Nine states, two early exits and one rework loop. These states are the statuses 
 
 ## 6.5 Database schema
 
-Member 3, Week 7 (WBS 4.2). Normalised to third normal form. Table and column names match the data dictionary.
+Shravya Sinha, Week 7 (WBS 4.2). Normalised to third normal form. Table and column names match the data dictionary.
 
 To do: one table per entity with keys and constraints, and a short note on each normal form step.
 
 ## 6.6 User interface
 
-Wireframes for five key screens (Member 5, WBS 4.2):
+Wireframes for five key screens (Ishu Raj, WBS 4.2):
 
 | Figure | Screen | File |
 | --- | --- | --- |

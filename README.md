@@ -48,14 +48,16 @@ README.md
 
 ## Team
 
-| Member | Name | Role | Owns |
-| --- | --- | --- | --- |
-| 1 | (to add) | Project lead and integrator | Introduction, project plan, estimation and risk, conclusion, final merge |
-| 2 | (to add) | Requirements analyst | Feasibility study, SRS, traceability matrix, user manual |
-| 3 | (to add) | Analysis and data modeller | DFDs, ER diagram, data dictionary, database schema |
-| 4 | (to add) | System designer | Architecture, class, sequence and state diagrams, maintenance plan |
-| 5 | (to add) | UI designer and developer | Wireframes, component and deployment diagrams, prototype |
-| 6 | (to add) | Tester and quality lead | Test plan, test cases, test report, quality metrics |
+Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, and Aruhi Sharma and Samriddhi Shaw share the requirements analyst and tester roles. Within each pair, the member number shows who leads which chapters; the other backs them up.
+
+| Member | Name | Registration no. | Role | Owns |
+| --- | --- | --- | --- | --- |
+| 1 | Parth Bagwe | 24BDS0284 | Project lead and data modeller | Introduction, project plan, estimation and risk, conclusion, final merge |
+| 2 | Aruhi Sharma | 24BCT0193 | Requirements analyst and tester | Feasibility study, SRS, traceability matrix, user manual |
+| 3 | Shravya Sinha | 24BCE2077 | Project lead and data modeller | DFDs, ER diagram, data dictionary, database schema |
+| 4 | Dheeraj Rao | 24BCE0972 | System designer | Architecture, class, sequence and state diagrams, maintenance plan |
+| 5 | Ishu Raj | 24BDS0255 | UI designer and developer | Wireframes, component and deployment diagrams, prototype |
+| 6 | Samriddhi Shaw | 24BCE0472 | Requirements analyst and tester | Test plan, test cases, test report, quality metrics |
 
 ## How we work
 

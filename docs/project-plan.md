@@ -8,7 +8,7 @@ The team has chosen the Repair Shop Management System. Start the 12-week plan be
 
 The figures rest on these assumptions. If yours differ, adjust the schedule and budget to match.
 
-- Team of 6 members, one role each (see Team roles)
+- Team of 6 members; two pairs share roles (see Team roles)
 - 12 weeks from topic approval to final upload
 - About 6 hours per member per week, lab sessions included
 - Documentation, design and analysis carry the marks, so the code is a small prototype only
@@ -161,26 +161,26 @@ Six members still cover less than a fifth of the full effort, so the prototype s
 
 ## Team roles
 
-Six members split the work six ways. Each person leads one area, owns at least one chapter, draws at least one diagram and reviews one chapter written by someone else. Put names against the member numbers in your first lab session.
+Six members split the work six ways. Each person leads one area, owns at least one chapter, draws at least one diagram and reviews one chapter written by someone else. Names were added on 10 December 2026. Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, and Aruhi Sharma and Samriddhi Shaw share the requirements analyst and tester roles. Within each pair, the member number shows who leads which chapters; the other backs them up.
 
-| Member | Role | Chapters owned | Main tasks and diagrams | Busiest weeks |
-| --- | --- | --- | --- | --- |
-| 1 | Project lead and integrator | Introduction, project plan, estimation and risk, conclusion | Gantt chart, activity network (PERT or CPM), COCOMO estimate, risk register, meeting log, version control set-up, configuration management section, final merge and upload | 1, 8, 12 |
-| 2 | Requirements analyst | Feasibility study, SRS, user manual | Shop interviews, use case diagram, activity diagram, traceability matrix | 2 to 4, 6, 11 |
-| 3 | Analysis and data modeller | Analysis models, database design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary, normalised schema, function point count | 5, 7, 8 |
-| 4 | System designer | Design: architecture and UML | Class diagram, state diagram, sequence diagrams for the quote and billing flows, architecture diagram, maintenance plan section | 6, 7, 11 |
-| 5 | UI designer and developer | User interface and prototype | Paper prototype, wireframes for five screens, sequence diagram for creating a job card, component and deployment diagrams, core prototype, presentation slides | 3, 5 to 10 |
-| 6 | Tester and quality lead | Testing; quality, maintenance and configuration management | Test plan, black-box test cases, control flow graph for basis path testing, defect log, test report, quality metrics | 9 to 11 |
+| Member | Name | Role | Chapters owned | Main tasks and diagrams | Busiest weeks |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Parth Bagwe | Project lead and data modeller | Introduction, project plan, estimation and risk, conclusion | Gantt chart, activity network (PERT or CPM), COCOMO estimate, risk register, meeting log, version control set-up, configuration management section, final merge and upload | 1, 8, 12 |
+| 2 | Aruhi Sharma | Requirements analyst and tester | Feasibility study, SRS, user manual | Shop interviews, use case diagram, activity diagram, traceability matrix | 2 to 4, 6, 11 |
+| 3 | Shravya Sinha | Project lead and data modeller | Analysis models, database design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary, normalised schema, function point count | 5, 7, 8 |
+| 4 | Dheeraj Rao | System designer | Design: architecture and UML | Class diagram, state diagram, sequence diagrams for the quote and billing flows, architecture diagram, maintenance plan section | 6, 7, 11 |
+| 5 | Ishu Raj | UI designer and developer | User interface and prototype | Paper prototype, wireframes for five screens, sequence diagram for creating a job card, component and deployment diagrams, core prototype, presentation slides | 3, 5 to 10 |
+| 6 | Samriddhi Shaw | Requirements analyst and tester | Testing; quality, maintenance and configuration management | Test plan, black-box test cases, control flow graph for basis path testing, defect log, test report, quality metrics | 9 to 11 |
 
 Outside their busiest weeks, members help whoever is busiest. The data modeller sets up the prototype database in Week 5, the designer helps fix defects in Week 10, and everyone presents their own part in Week 12.
 
 **Review pairs**
 
-- Member 1 reviews the testing and quality chapters (Member 6)
-- Member 6 reviews the SRS for testability (Member 2)
-- Member 2 checks the UI and prototype against the requirements (Member 5)
-- Member 5 reviews the project plan and estimates (Member 1)
-- Members 3 and 4 review each other's analysis and design chapters, which keeps names consistent across diagrams
+- Parth Bagwe reviews the testing and quality chapters (Samriddhi Shaw)
+- Samriddhi Shaw reviews the SRS for testability (Aruhi Sharma)
+- Aruhi Sharma checks the UI and prototype against the requirements (Ishu Raj)
+- Ishu Raj reviews the project plan and estimates (Parth Bagwe)
+- Shravya Sinha and Dheeraj Rao review each other's analysis and design chapters, which keeps names consistent across diagrams
 
 ## Work breakdown structure
 
@@ -190,45 +190,45 @@ Each area maps to one or two chapters of the final document, so a finished area 
 
 | WBS ID | Work package | Deliverable | Owner | Weeks |
 | --- | --- | --- | --- | --- |
-| **1** | **Project management** | Project plan and estimation chapters | Lead | 1 to 12 |
-| 1.1 | Project plan and WBS | Plan v0.1: life cycle, size, budget, duration, WBS (M1) | Lead | 1 |
-| 1.2 | Estimation and risk register | Function point count, COCOMO estimate, refined Gantt, activity network, risk register | Lead, data modeller | 8 |
-| 1.3 | Meeting log and tracking | Weekly meeting log and updated tracker | Lead | 1 to 12 |
-| **2** | **Requirements** | Feasibility study and SRS chapters | Analyst | 2 to 10 |
-| 2.1 | Feasibility and interviews | Feasibility report, interview notes from two shops | Analyst, tester | 2 |
-| 2.2 | Use cases and paper prototype | Use case list, sketches of five screens | Analyst, UI developer | 3 |
-| 2.3 | SRS with MoSCoW priorities | SRS v1.0 (M2) | Analyst | 4 |
-| 2.4 | Traceability matrix | Matrix linking FR1 to FR15 to design elements and tests | Analyst | 4 to 10 |
-| **3** | **Analysis** | Analysis chapter | Data modeller | 5 to 6 |
-| 3.1 | Context diagram and DFDs | DFD levels 0, 1 and 2 | Data modeller | 5 |
-| 3.2 | ER diagram and data dictionary | ER diagram, data dictionary | Data modeller | 5 |
-| 3.3 | Use case and activity diagrams | Use case diagram, activity diagram with swimlanes | Analyst | 6 |
-| **4** | **Design** | Design chapter | Designer | 6 to 7 |
-| 4.1 | Architecture and UML diagrams | Architecture, class, three sequence and state diagrams | Designer, UI developer | 6 |
-| 4.2 | Database schema and wireframes | Normalised schema, wireframes for five screens | Data modeller, UI developer | 7 |
-| 4.3 | Component and deployment | Component and deployment diagrams | UI developer | 7 |
-| 4.4 | Design review | Design v1.0 (M3) | Designer, all | 7 |
-| **5** | **Prototype** | Implementation section and demo | UI developer | 5 to 10 |
-| 5.1 | Environment set-up | Code repository, database, coding standard | Data modeller, UI developer | 5 |
-| 5.2 | Core prototype build | Create job card, update status and search flows: weekly iterations reviewed with the shop owner in Weeks 5 to 7, finished in Timebox 1 (M4 demo) | UI developer | 5 to 9 |
-| 5.2.1 | Build create job card flow | Working flow, reviewed with the shop owner | UI developer | 5 |
-| 5.2.2 | Build update status flow | Working flow, reviewed with the shop owner | UI developer | 6 |
-| 5.2.3 | Build search jobs flow | Working flow, reviewed with the shop owner and finished for the demo | UI developer | 7 to 9 |
-| 5.3 | Defect fixes | Corrected build | UI developer, designer | 10 |
-| **6** | **Testing** | Testing chapter | Tester | 4 to 10 |
-| 6.1 | Acceptance criteria | Acceptance criteria for each requirement in the SRS | Tester | 4 |
-| 6.2 | Test plan and black-box cases | Test plan, equivalence and boundary value test cases | Tester, analyst | 9 |
-| 6.3 | White-box tests and execution | Basis path tests, executed test cases | Tester | 10 |
-| 6.4 | Defect log and test report | Defect log, test report | Tester | 10 |
-| **7** | **Quality and maintenance** | Quality and maintenance chapter | Tester | 11 |
-| 7.1 | Quality metrics | Size, defect and effort metrics | Tester | 11 |
-| 7.2 | Maintenance plan | Maintenance types and change process | Designer | 11 |
-| 7.3 | Configuration management | Version and change control section | Lead | 11 |
-| 7.4 | User manual | User manual with screenshots | Analyst | 11 |
-| **8** | **Integration and submission** | Final document and presentation | Lead | 12 |
-| 8.1 | Merge into the template | Single master document | Lead | 12 |
+| **1** | **Project management** | Project plan and estimation chapters | Parth Bagwe | 1 to 12 |
+| 1.1 | Project plan and WBS | Plan v0.1: life cycle, size, budget, duration, WBS (M1) | Parth Bagwe | 1 |
+| 1.2 | Estimation and risk register | Function point count, COCOMO estimate, refined Gantt, activity network, risk register | Parth Bagwe, Shravya Sinha | 8 |
+| 1.3 | Meeting log and tracking | Weekly meeting log and updated tracker | Parth Bagwe | 1 to 12 |
+| **2** | **Requirements** | Feasibility study and SRS chapters | Aruhi Sharma | 2 to 10 |
+| 2.1 | Feasibility and interviews | Feasibility report, interview notes from two shops | Aruhi Sharma, Samriddhi Shaw | 2 |
+| 2.2 | Use cases and paper prototype | Use case list, sketches of five screens | Aruhi Sharma, Ishu Raj | 3 |
+| 2.3 | SRS with MoSCoW priorities | SRS v1.0 (M2) | Aruhi Sharma | 4 |
+| 2.4 | Traceability matrix | Matrix linking FR1 to FR15 to design elements and tests | Aruhi Sharma | 4 to 10 |
+| **3** | **Analysis** | Analysis chapter | Shravya Sinha | 5 to 6 |
+| 3.1 | Context diagram and DFDs | DFD levels 0, 1 and 2 | Shravya Sinha | 5 |
+| 3.2 | ER diagram and data dictionary | ER diagram, data dictionary | Shravya Sinha | 5 |
+| 3.3 | Use case and activity diagrams | Use case diagram, activity diagram with swimlanes | Aruhi Sharma | 6 |
+| **4** | **Design** | Design chapter | Dheeraj Rao | 6 to 7 |
+| 4.1 | Architecture and UML diagrams | Architecture, class, three sequence and state diagrams | Dheeraj Rao, Ishu Raj | 6 |
+| 4.2 | Database schema and wireframes | Normalised schema, wireframes for five screens | Shravya Sinha, Ishu Raj | 7 |
+| 4.3 | Component and deployment | Component and deployment diagrams | Ishu Raj | 7 |
+| 4.4 | Design review | Design v1.0 (M3) | Dheeraj Rao with all members | 7 |
+| **5** | **Prototype** | Implementation section and demo | Ishu Raj | 5 to 10 |
+| 5.1 | Environment set-up | Code repository, database, coding standard | Shravya Sinha, Ishu Raj | 5 |
+| 5.2 | Core prototype build | Create job card, update status and search flows: weekly iterations reviewed with the shop owner in Weeks 5 to 7, finished in Timebox 1 (M4 demo) | Ishu Raj | 5 to 9 |
+| 5.2.1 | Build create job card flow | Working flow, reviewed with the shop owner | Ishu Raj | 5 |
+| 5.2.2 | Build update status flow | Working flow, reviewed with the shop owner | Ishu Raj | 6 |
+| 5.2.3 | Build search jobs flow | Working flow, reviewed with the shop owner and finished for the demo | Ishu Raj | 7 to 9 |
+| 5.3 | Defect fixes | Corrected build | Ishu Raj, Dheeraj Rao | 10 |
+| **6** | **Testing** | Testing chapter | Samriddhi Shaw | 4 to 10 |
+| 6.1 | Acceptance criteria | Acceptance criteria for each requirement in the SRS | Samriddhi Shaw | 4 |
+| 6.2 | Test plan and black-box cases | Test plan, equivalence and boundary value test cases | Samriddhi Shaw, Aruhi Sharma | 9 |
+| 6.3 | White-box tests and execution | Basis path tests, executed test cases | Samriddhi Shaw | 10 |
+| 6.4 | Defect log and test report | Defect log, test report | Samriddhi Shaw | 10 |
+| **7** | **Quality and maintenance** | Quality and maintenance chapter | Samriddhi Shaw | 11 |
+| 7.1 | Quality metrics | Size, defect and effort metrics | Samriddhi Shaw | 11 |
+| 7.2 | Maintenance plan | Maintenance types and change process | Dheeraj Rao | 11 |
+| 7.3 | Configuration management | Version and change control section | Parth Bagwe | 11 |
+| 7.4 | User manual | User manual with screenshots | Aruhi Sharma | 11 |
+| **8** | **Integration and submission** | Final document and presentation | Parth Bagwe | 12 |
+| 8.1 | Merge into the template | Single master document | Parth Bagwe | 12 |
 | 8.2 | Consistency check | Names, figures and references checked across chapters | All | 12 |
-| 8.3 | Presentation and final upload | Slides, rehearsal, identical upload by every member (M5) | UI developer, all | 12 |
+| 8.3 | Presentation and final upload | Slides, rehearsal, identical upload by every member (M5) | Ishu Raj with all members | 12 |
 
 ## 12-week schedule
 
@@ -238,18 +238,18 @@ The Gantt chart image (RSMS Gantt chart.png) goes in `diagrams/png/`. Dark bars 
 
 | Week | Work | Deliverable | Owner | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Form the team, agree topic and roles, choose the life cycle model, make first-cut size, budget and duration estimates | Project plan v0.1 (M1: plan agreed) | Lead, all | Not started |
-| 2 | Feasibility study (technical, economic, operational, schedule); interview two repair shops and watch how they take in devices | Feasibility report, interview notes | Analyst, tester | Not started |
-| 3 | Use cases and user stories; paper prototype of five key screens; check them with one shop owner | Use case list, screen sketches | Analyst, UI developer | Not started |
-| 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Analyst, tester | Not started |
-| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; set up the prototype environment; prototype iteration 1 (create a job card) reviewed with the shop owner | Analysis chapter, prototype iteration 1 | Data modeller, UI developer | Not started |
-| 6 | Architecture; use case, class, sequence, activity and state diagrams; prototype iteration 2 (update status) reviewed with the shop owner | Design chapter draft, prototype iteration 2 | Designer, analyst, UI developer | Not started |
-| 7 | Database schema, UI wireframes, component and deployment diagrams; prototype iteration 3 (search) reviewed with the shop owner; design review | Design chapter v1.0 (M3: design frozen) | Data modeller, designer, UI developer | Not started |
-| 8 | Construction Timebox 1 starts: finish the core flows against the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Lead, data modeller, UI developer | Not started |
-| 9 | Finish Timebox 1 (core prototype); test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | UI developer, tester | Not started |
-| 10 | Run tests, log and fix defects, white-box test one module (basis path); Timebox 2 only if ahead | Test report | Tester, UI developer | Not started |
-| 11 | Cutover: quality metrics, maintenance plan, configuration management, user manual; catch up on slipped work | Quality and maintenance chapter | Tester, designer, analyst, lead | Not started |
-| 12 | Merge everything into the template, check names and references, rehearse the presentation, upload | Final document (M5: final upload) | Lead, all | Not started |
+| 1 | Form the team, agree topic and roles, choose the life cycle model, make first-cut size, budget and duration estimates | Project plan v0.1 (M1: plan agreed) | Parth Bagwe with all members | Not started |
+| 2 | Feasibility study (technical, economic, operational, schedule); interview two repair shops and watch how they take in devices | Feasibility report, interview notes | Aruhi Sharma, Samriddhi Shaw | Not started |
+| 3 | Use cases and user stories; paper prototype of five key screens; check them with one shop owner | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Not started |
+| 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Not started |
+| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; set up the prototype environment; prototype iteration 1 (create a job card) reviewed with the shop owner | Analysis chapter, prototype iteration 1 | Shravya Sinha, Ishu Raj | Not started |
+| 6 | Architecture; use case, class, sequence, activity and state diagrams; prototype iteration 2 (update status) reviewed with the shop owner | Design chapter draft, prototype iteration 2 | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Not started |
+| 7 | Database schema, UI wireframes, component and deployment diagrams; prototype iteration 3 (search) reviewed with the shop owner; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Not started |
+| 8 | Construction Timebox 1 starts: finish the core flows against the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Parth Bagwe, Shravya Sinha, Ishu Raj | Not started |
+| 9 | Finish Timebox 1 (core prototype); test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | Ishu Raj, Samriddhi Shaw | Not started |
+| 10 | Run tests, log and fix defects, white-box test one module (basis path); Timebox 2 only if ahead | Test report | Samriddhi Shaw, Ishu Raj | Not started |
+| 11 | Cutover: quality metrics, maintenance plan, configuration management, user manual; catch up on slipped work | Quality and maintenance chapter | Samriddhi Shaw, Dheeraj Rao, Aruhi Sharma, Parth Bagwe | Not started |
+| 12 | Merge everything into the template, check names and references, rehearse the presentation, upload | Final document (M5: final upload) | Parth Bagwe with all members | Not started |
 
 ## Constraint plan: scope, time, cost, staff, resources
 

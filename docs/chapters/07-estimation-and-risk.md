@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 1 (project lead), with Member 3 | Member 5 | 1.2 | Week 8 | Starter |
+| Parth Bagwe (project lead), with Shravya Sinha | Ishu Raj | 1.2 | Week 8 | Starter |
 
 ## 7.1 Size estimate
 

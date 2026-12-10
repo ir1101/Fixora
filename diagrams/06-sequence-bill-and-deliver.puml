@@ -1,5 +1,5 @@
 @startuml
-' Figure 6.5: Sequence diagram: bill and deliver (FR4, FR11, FR12). Owner: Member 4. WBS 4.1
+' Figure 6.5: Sequence diagram: bill and deliver (FR4, FR11, FR12). Owner: Dheeraj Rao. WBS 4.1
 title Bill and deliver
 autonumber
 

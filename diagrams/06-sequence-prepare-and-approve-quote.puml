@@ -1,5 +1,5 @@
 @startuml
-' Figure 6.4: Sequence diagram: prepare and approve a quote with part reservation (FR7, FR9). Owner: Member 4. WBS 4.1
+' Figure 6.4: Sequence diagram: prepare and approve a quote with part reservation (FR7, FR9). Owner: Dheeraj Rao. WBS 4.1
 title Prepare and approve a quote with part reservation
 autonumber
 

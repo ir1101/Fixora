@@ -1,5 +1,5 @@
 @startuml
-' Figure 5.2: DFD level 1. Owner: Member 3. WBS 3.1
+' Figure 5.2: DFD level 1. Owner: Shravya Sinha. WBS 3.1
 ' Six processes and five data stores from docs/project-plan.md
 title RSMS DFD level 1
 left to right direction

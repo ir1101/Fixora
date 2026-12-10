@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 6 (tester and quality lead), with Member 2 | Member 1 | 6.1 to 6.4 | Weeks 9 to 10 | Starter |
+| Samriddhi Shaw (tester and quality lead), with Aruhi Sharma | Parth Bagwe | 6.1 to 6.4 | Weeks 9 to 10 | Starter |
 
 ## 8.1 Test approach
 

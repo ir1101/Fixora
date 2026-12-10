@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 2 (requirements analyst) | Member 6 (testability) | 2.2, 2.3, 2.4 | Week 4 (M2: SRS frozen) | Starter |
+| Aruhi Sharma (requirements analyst) | Samriddhi Shaw (testability) | 2.2, 2.3, 2.4 | Week 4 (M2: SRS frozen) | Starter |
 
 Structure: IEEE 830 (IEEE, 1998), unless the circulated template sets another. Requirement IDs are fixed; never renumber them. Confirm or change the requirements after the Week 2 interviews, then log changes in `docs/change-log.md` once the SRS is frozen.
 
@@ -114,7 +114,7 @@ To do in Week 3: one short description per use case (actor, precondition, main f
 
 ## 4.6 Acceptance criteria
 
-Written by Member 6 (WBS 6.1), one or more per requirement.
+Written by Samriddhi Shaw (WBS 6.1), one or more per requirement.
 
 | Requirement | Acceptance criterion |
 | --- | --- |

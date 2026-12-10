@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Member 6 (quality), Member 4 (maintenance), Member 1 (configuration management), Member 2 (user manual) | Member 1 | 7.1 to 7.4 | Week 11 | Starter |
+| Samriddhi Shaw (quality), Dheeraj Rao (maintenance), Parth Bagwe (configuration management), Aruhi Sharma (user manual) | Parth Bagwe | 7.1 to 7.4 | Week 11 | Starter |
 
 ## 9.1 Quality metrics (WBS 7.1)
 
@@ -49,4 +49,4 @@ To do: list the configuration items and the baselines at each milestone (M1 to M
 
 ## 9.4 User manual (WBS 7.4)
 
-Member 2. User manual with screenshots of the three prototype flows. To write in Week 11.
+Aruhi Sharma. User manual with screenshots of the three prototype flows. To write in Week 11.
