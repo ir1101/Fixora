@@ -2,11 +2,13 @@
 from datetime import timedelta
 
 import click
+from flask.cli import with_appcontext
 
 from .services import clock, job_service, staff_service, status_service
 
 
 @click.command("seed-demo")
+@with_appcontext
 def seed_demo_command():
     """Add a few sample jobs for demonstrations."""
     staff = {s["role"]: s["staff_id"] for s in staff_service.list_staff()}
