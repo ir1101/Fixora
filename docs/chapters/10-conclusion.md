@@ -30,12 +30,34 @@ To write in Week 12. Include how well the RAD model worked: the weekly shop owne
 
 Boehm, B.W. (1981) *Software engineering economics*. Englewood Cliffs, NJ: Prentice-Hall.
 
+Fast2SMS (2026) *Bulk SMS pricing*. Available at: https://www.fast2sms.com/pricing (Accessed: 10 December 2026).
+
+Government of India (2017) *Central Goods and Services Tax Rules, 2017*. New Delhi: Ministry of Finance.
+
+Government of India (2023) *The Digital Personal Data Protection Act, 2023* (No. 22 of 2023). New Delhi: Ministry of Law and Justice.
+
 IEEE (1998) *IEEE recommended practice for software requirements specifications* (IEEE Std 830-1998). New York: IEEE.
 
+IndiaMART (2026) *Hoin H58 thermal receipt printer, 58 mm, USB*. Available at: https://m.indiamart.com/optimajaipur/thermal-receipt-printer.html (Accessed: 10 December 2026).
+
 ISO/IEC/IEEE (2018) *ISO/IEC/IEEE 29148:2018 Systems and software engineering: life cycle processes: requirements engineering*. Geneva: International Organization for Standardization.
+
+MeitY (Ministry of Electronics and Information Technology) (2025) *Digital Personal Data Protection Rules, 2025*. New Delhi: Government of India. Available at: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf (Accessed: 10 December 2026).
+
+Message Central (2026) *A2P SMS pricing in India*. Available at: https://www.messagecentral.com/blog/a2p-sms-pricing-india (Accessed: 10 December 2026).
 
 PayScale (2026) *Average early-career software engineer salary in India*. Available at: https://www.payscale.com/research/IN/Job=Software_Engineer/Salary/3d540d01/Early-Career (Accessed: 8 December 2026).
 
 Pressman, R.S. and Maxim, B.R. (2020) *Software engineering: a practitioner's approach*. 9th edn. New York: McGraw-Hill Education.
 
+RepairDesk (2026) *Pricing*. Available at: https://repairdesk.co/pricing (Accessed: 10 December 2026).
+
 Sommerville, I. (2016) *Software engineering*. 10th edn. Harlow: Pearson.
+
+SQLite (n.d.) *Appropriate uses for SQLite*. Available at: https://www.sqlite.org/whentouse.html (Accessed: 10 December 2026).
+
+Ubuy India (2026) *Sunydog PT280 58 mm thermal receipt printer, USB and Bluetooth*. Available at: https://www.ubuy.co.in/product/JV8HFCT30-receipt-printer-portable-58mm-receipt-thermal-printer-2-inches-mini-mobile-pocket-printers-with-1-thermal-paper-roll-usb-wireless-bt-connection (Accessed: 10 December 2026).
+
+Weefix (2026) *Weefix repair shop software*. SourceForge. Available at: https://sourceforge.net/software/product/Weefix (Accessed: 10 December 2026).
+
+Whitten, J.L. and Bentley, L.D. (2007) *Systems analysis and design methods*. 7th edn. New York: McGraw-Hill/Irwin.
