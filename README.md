@@ -39,10 +39,12 @@ docs/
   data-dictionary.md       every entity and attribute name, used everywhere
   change-log.md            agreed scope changes
   meeting-log.md           weekly lab check-ins
+  feasibility/             Week 2: interview guide, notes template, feasibility report and visit pack (Word)
 diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document
 prototype/                 Timebox 1 code and its README
+tools/                     build_feasibility_docs.py: rebuilds the Week 2 Word files from the Markdown
 README.md
 ```
 
