@@ -68,7 +68,8 @@ Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, an
 - Start every commit message with its WBS ID, for example `2.3: draft functional requirements`.
 - Log agreed scope changes in `docs/change-log.md` and weekly check-ins in `docs/meeting-log.md`.
 - Writing style: British English, no em dashes, no contractions, Harvard referencing.
-
+- Keep the repository organised and ensure all documentation and diagrams remain up to date.
+  
 ## Rendering the diagrams
 
 Each `.puml` file in `diagrams/` renders with PlantUML, for example with the VS Code PlantUML extension or:
