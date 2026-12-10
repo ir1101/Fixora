@@ -2,7 +2,7 @@
 ' Figure 2.2: Gantt chart. Source: docs/project-plan.md (WBS 1.2)
 ' Week 1 is assumed to start on Monday 2026-12-07. Change the dates if the team's Week 1 differs.
 ' The bars are the agreed baseline. 5.1 and 5.2.1 to 5.2.3 were built early, in Week 1 (change log C3);
-' their baseline weeks are the shop owner reviews and refinement.
+' their baseline weeks are the prototype reviews and refinement.
 title RSMS 12-week schedule (RAD)
 printscale weekly
 Project starts 2026-12-07
@@ -48,7 +48,7 @@ Project starts 2026-12-07
 [5.2 Core prototype build] starts 2027-01-04 and lasts 35 days
 note bottom
   Built early in Week 1 (change log C3);
-  Weeks 5 to 9 are shop owner reviews and refinement
+  Weeks 5 to 9 are prototype reviews and refinement
 end note
 [5.2.1 Build create job card flow] starts 2027-01-04 and lasts 7 days
 [5.2.2 Build update status flow] starts 2027-01-11 and lasts 7 days
