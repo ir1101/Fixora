@@ -147,7 +147,7 @@ The student project itself spends no cash:
 | Hardware | 0 | Members' own laptops and lab PCs |
 | Software | 0 | Free tools: PlantUML or draw.io, Git, VS Code, Python, Flask and SQLite |
 | Demo hosting | 0 | Run on a lab PC or a member's laptop |
-| Field visits | Small | Two trips to local repair shops |
+| Field visits | 0 | None: secondary research replaced the shop visits (change log C4) |
 
 **Duration**
 
@@ -166,7 +166,7 @@ Six members split the work six ways. Each person leads one area, owns at least o
 | Member | Name | Role | Chapters owned | Main tasks and diagrams | Busiest weeks |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Parth Bagwe | Project lead and data modeller | Introduction, project plan, estimation and risk, conclusion | Gantt chart, activity network (PERT or CPM), COCOMO estimate, risk register, meeting log, version control set-up, configuration management section, final merge and upload | 1, 8, 12 |
-| 2 | Aruhi Sharma | Requirements analyst and tester | Feasibility study, SRS, user manual | Shop interviews, use case diagram, activity diagram, traceability matrix | 2 to 4, 6, 11 |
+| 2 | Aruhi Sharma | Requirements analyst and tester | Feasibility study, SRS, user manual | Secondary research, use case diagram, activity diagram, traceability matrix | 2 to 4, 6, 11 |
 | 3 | Shravya Sinha | Project lead and data modeller | Analysis models, database design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary, normalised schema, function point count | 5, 7, 8 |
 | 4 | Dheeraj Rao | System designer | Design: architecture and UML | Class diagram, state diagram, sequence diagrams for the quote and billing flows, architecture diagram, maintenance plan section | 6, 7, 11 |
 | 5 | Ishu Raj | UI designer and developer | User interface and prototype | Paper prototype, wireframes for five screens, sequence diagram for creating a job card, component and deployment diagrams, core prototype, presentation slides | 3, 5 to 10 |
@@ -195,7 +195,7 @@ Each area maps to one or two chapters of the final document, so a finished area 
 | 1.2 | Estimation and risk register | Function point count, COCOMO estimate, refined Gantt, activity network, risk register | Parth Bagwe, Shravya Sinha | 8 |
 | 1.3 | Meeting log and tracking | Weekly meeting log and updated tracker | Parth Bagwe | 1 to 12 |
 | **2** | **Requirements** | Feasibility study and SRS chapters | Aruhi Sharma | 2 to 10 |
-| 2.1 | Feasibility and interviews | Feasibility report, interview notes from two shops | Aruhi Sharma, Samriddhi Shaw | 2 |
+| 2.1 | Feasibility and interviews | Feasibility report, secondary research notes (change log C4) | Aruhi Sharma, Samriddhi Shaw | 2 |
 | 2.2 | Use cases and paper prototype | Use case list, sketches of five screens | Aruhi Sharma, Ishu Raj | 3 |
 | 2.3 | SRS with MoSCoW priorities | SRS v1.0 (M2) | Aruhi Sharma | 4 |
 | 2.4 | Traceability matrix | Matrix linking FR1 to FR15 to design elements and tests | Aruhi Sharma | 4 to 10 |
@@ -241,7 +241,7 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 | Week | Work | Deliverable | Owner | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Form the team, agree topic and roles, choose the life cycle model, make first-cut size, budget and duration estimates | Project plan v0.1 (M1: plan agreed) | Parth Bagwe with all members | Not started |
-| 2 | Feasibility study (technical, economic, operational, schedule); interview two repair shops and watch how they take in devices | Feasibility report, interview notes | Aruhi Sharma, Samriddhi Shaw | Not started |
+| 2 | Feasibility study (technical, economic, operational, schedule, legal); secondary research on existing repair shop software and published studies, in place of shop visits (change log C4) | Feasibility report, secondary research notes | Aruhi Sharma, Samriddhi Shaw | Not started |
 | 3 | Use cases and user stories; paper prototype of five key screens; check them with one shop owner | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Not started |
 | 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Not started |
 | 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; set up the prototype environment; prototype iteration 1 (create a job card) reviewed with the shop owner | Analysis chapter, prototype iteration 1 | Shravya Sinha, Ishu Raj | Not started |
@@ -263,7 +263,7 @@ Each of the five constraints has one main threat in this project and a rule that
 | Time | Exams and other subject deadlines eat into weeks; late work loses value, as late oxygen did in the COVID example | Fixed RAD timeboxes, five milestones, Week 11 kept light as a buffer, weekly check-ins, Timebox 2 dropped before any date slips | Gantt chart, meeting log |
 | Cost | No cash budget | Free tools only; the full-system cost is estimated on paper with COCOMO | Project parameters |
 | Staff | Uneven skills and availability | Roles matched to strengths, an owner and a reviewer for every chapter, pairs on the harder diagrams | Team roles, contribution table |
-| Resources | Limited lab hours, laptops and shop-owner time | An agenda before each lab session, two booked shop visits, diagrams reused across chapters instead of redrawn | Meeting log, feasibility study |
+| Resources | Limited lab hours, laptops and shop-owner time | An agenda before each lab session, published research in place of shop visits (change log C4), diagrams reused across chapters instead of redrawn | Meeting log, feasibility study |
 
 **The same constraints inside the repair shop**
 
@@ -277,7 +277,7 @@ The five constraints also shape the system itself, which gives the SRS and desig
 
 ## Requirements starter
 
-These 23 requirements give the SRS a head start; confirm or change them after the shop interviews in Week 2. Write the SRS in the IEEE 830 structure unless the circulated template sets another.
+These 23 requirements give the SRS a head start; confirm or change them after the Week 2 secondary research (chapter 3, Appendix A). Write the SRS in the IEEE 830 structure unless the circulated template sets another.
 
 **Functional requirements**
 

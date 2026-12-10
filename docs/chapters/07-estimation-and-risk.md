@@ -51,7 +51,7 @@ The rate is the 2026 average base salary for an early-career software engineer i
 | Hardware | 0 | Members' own laptops and lab PCs |
 | Software | 0 | PlantUML or draw.io, Git, VS Code, Python, Flask and SQLite |
 | Demo hosting | 0 | Lab PC or a member's laptop |
-| Field visits | Small | Two trips to local repair shops |
+| Field visits | 0 | None: secondary research replaced the shop visits (change log C4) |
 
 ## 7.4 Effort against capacity
 
@@ -80,4 +80,4 @@ To do: record each week whether any risk occurred or changed, with the meeting l
 
 | Week | Risk | What happened | Action taken |
 | --- | --- | --- | --- |
-| | | | |
+| 2 | R5 | The team decided not to visit repair shops, so no shop owner is available for requirements | Secondary research on existing repair shop software and published studies replaced the interviews (change log C4) |

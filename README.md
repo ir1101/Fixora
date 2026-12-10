@@ -39,7 +39,7 @@ docs/
   data-dictionary.md       every entity and attribute name, used everywhere
   change-log.md            agreed scope changes
   meeting-log.md           weekly lab check-ins
-  feasibility/             Week 2: interview guide, notes template, feasibility report and visit pack (Word)
+  feasibility/             Week 2: secondary research notes and the feasibility report (Word)
 diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document

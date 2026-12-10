@@ -129,7 +129,7 @@ Figure 2.3: Activity network (`diagrams/02-activity-network.puml`). The critical
 | Week | RAD phase | Work | Deliverable |
 | --- | --- | --- | --- |
 | 1 | Requirements planning | Form the team, agree topic and roles, choose the life cycle model, first-cut estimates | Project plan v0.1 (M1: plan agreed) |
-| 2 | Requirements planning | Feasibility study; interview two repair shops | Feasibility report, interview notes |
+| 2 | Requirements planning | Feasibility study; secondary research on existing repair shop software and published studies (change log C4) | Feasibility report, secondary research notes |
 | 3 | Requirements planning, user design | Use cases and user stories; paper prototype of five screens | Use case list, screen sketches |
 | 4 | Requirements planning | SRS in IEEE 830 structure with MoSCoW priorities; start traceability matrix | SRS v1.0 (M2: SRS frozen) |
 | 5 | User design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; prototype environment; prototype iteration 1 (create a job card) reviewed with the shop owner | Analysis chapter, prototype iteration 1 |
@@ -151,7 +151,7 @@ The rule that matters most: cut scope, never the deadline.
 | Time | Exams and other deadlines eat into weeks | Fixed RAD timeboxes, five milestones, Week 11 as a buffer, weekly check-ins, Timebox 2 dropped before any date slips |
 | Cost | No cash budget | Free tools only; full-system cost estimated on paper with COCOMO |
 | Staff | Uneven skills and availability | Roles matched to strengths, an owner and a reviewer for every chapter |
-| Resources | Limited lab hours, laptops and shop-owner time | Agenda before each lab session, two booked shop visits, diagrams reused across chapters |
+| Resources | Limited lab hours, laptops and shop-owner time | Agenda before each lab session, published research in place of shop visits (change log C4), diagrams reused across chapters |
 
 ## 2.7 Working practice
 

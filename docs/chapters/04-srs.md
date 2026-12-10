@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | Aruhi Sharma (requirements analyst) | Samriddhi Shaw (testability) | 2.2, 2.3, 2.4 | Week 4 (M2: SRS frozen) | Starter |
 
-Structure: IEEE 830 (IEEE, 1998), unless the circulated template sets another. Requirement IDs are fixed; never renumber them. Confirm or change the requirements after the Week 2 interviews, then log changes in `docs/change-log.md` once the SRS is frozen.
+Structure: IEEE 830 (IEEE, 1998), unless the circulated template sets another. Requirement IDs are fixed; never renumber them. Confirm or change the requirements after the Week 2 secondary research (chapter 3, Appendix A), then log changes in `docs/change-log.md` once the SRS is frozen.
 
 ## 4.1 Introduction
 
