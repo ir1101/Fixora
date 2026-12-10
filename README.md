@@ -6,7 +6,7 @@ RSMS replaces paper job slips in a small phone and laptop repair shop with one w
 
 The marks go to documentation, design and analysis. The code is a small prototype of three flows only: create a job card, update its status and search jobs.
 
-## Key facts
+## Key facts:
 
 | Item | Decision |
 | --- | --- |
