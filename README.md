@@ -40,12 +40,12 @@ docs/
   change-log.md            agreed scope changes
   meeting-log.md           weekly lab check-ins
   feasibility/             Week 2: secondary research notes and the feasibility report (Word)
-  requirements/            Week 3: shop owner persona, paper prototype review and the Word pack
+  requirements/            Weeks 3 and 4: shop owner persona, paper prototype review, and the Word files for Week 3 and for SRS v1.0
 diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document
 prototype/                 Increment 1 code and its README
-tools/                     build_feasibility_docs.py and build_requirements_docs.py rebuild the Week 2 and Week 3 Word files; export_diagrams.py exports the diagram images
+tools/                     build_feasibility_docs.py, build_requirements_docs.py and build_srs_docs.py rebuild the Week 2, Week 3 and Week 4 Word files; export_diagrams.py exports the diagram images
 README.md
 ```
 
