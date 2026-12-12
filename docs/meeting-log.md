@@ -91,3 +91,34 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 4: 28 December 2026 to 1 January 2027
+
+Agenda:
+
+- Walk through SRS v1.0 (chapter 4): the business rules BR1 to BR22 that settle issues S1 to S12 (section 4.8.1), the measures for NFR1 to NFR8 (section 4.4) and the external interfaces (section 4.4.1)
+- Vote on change log C7: the technician filter (FR6), WhatsApp alerts (FR13), the three candidate changes left for future scope and the reworded Received to Diagnosing trigger, and record the result below
+- Review the acceptance criteria (section 4.9, WBS 6.1) and the testability review (section 4.11.1)
+- Sign off SRS v1.0 (M2: SRS frozen) in the table in chapter 4, section 4.11.2
+- Assign the Week 5 analysis work: context diagram, DFDs, ER diagram and data dictionary (WBS 3.1, 3.2)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
