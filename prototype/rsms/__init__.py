@@ -1,4 +1,4 @@
-"""RSMS core prototype (Timebox 1): create a job card, update its status, search jobs."""
+"""RSMS core prototype (Increment 1): create a job card, update its status, search jobs."""
 import os
 
 from flask import Flask

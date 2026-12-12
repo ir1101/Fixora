@@ -2,20 +2,17 @@
 
     python tools/build_feasibility_docs.py
 
-Writes, in docs/feasibility/:
-  RSMS_Feasibility_Report.docx   chapter 3, Appendix A (interview notes) and Appendix B (interview guide)
-  RSMS_Shop_Visit_Pack.docx      printable interview guide, observation checklist and notes sheets
+Writes docs/feasibility/RSMS_Feasibility_Report.docx: chapter 3, Appendix A (the secondary
+research notes) and the references cited in them.
 
 The Markdown files stay the source. Edit them, then run this script again.
 Needs python-docx (pip install python-docx).
 """
 import datetime
-import math
 import re
 from pathlib import Path
 
 from docx import Document
-from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ROW_HEIGHT_RULE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -27,8 +24,8 @@ DOCS = ROOT / "docs"
 OUT = DOCS / "feasibility"
 AUTHOR = "RSMS project team"
 NAVY = RGBColor(0x1F, 0x38, 0x64)
-DATE_TEXT = "10 December 2026"
-VERSION = "Version 0.1 (draft: shop visit findings to add)"
+DATE_TEXT = "12 December 2026"
+VERSION = "Version 0.3 (draft for review)"
 
 TEAM = [
     ("1", "Parth Bagwe", "24BDS0284", "Project lead and data modeller"),
@@ -312,7 +309,7 @@ def references(doc, cited_text):
     for ref in refs:
         key = ref.split(" (")[0]
         first = key.split(",")[0].split(" ")[0]
-        year = re.search(r"\((\d{4}|n\.d\.)\)", ref)
+        year = re.search(r"\((\d{4}[a-z]?|n\.d\.)\)", ref)
         year = year.group(1) if year else ""
         if first in cited_text and (year in cited_text or not year):
             p = add_para(doc, ref, size=10)
@@ -329,24 +326,15 @@ def properties(doc, title, keywords):
     cp.keywords = keywords
     cp.comments = ""
     cp.created = datetime.datetime(2026, 12, 10, 12, 0, 0)
-    cp.modified = datetime.datetime(2026, 12, 10, 12, 0, 0)
+    cp.modified = datetime.datetime(2026, 12, 11, 12, 0, 0)
     cp.revision = 1
 
 
-def landscape_section(doc):
-    first = doc.sections[0]
-    sec = doc.add_section(WD_SECTION.NEW_PAGE)
-    sec.orientation = WD_ORIENT.LANDSCAPE
-    sec.page_width, sec.page_height = first.page_height, first.page_width
-    sec.left_margin = sec.right_margin = Cm(1.6)
-    sec.top_margin = sec.bottom_margin = Cm(1.6)
-    return sec
-
-
-# ---------------------------------------------------------------- the two documents
+# ---------------------------------------------------------------- the report
 def build_report():
     ch3 = (DOCS / "chapters" / "03-feasibility-study.md").read_text(encoding="utf-8")
-    guide = (OUT / "interview-guide.md").read_text(encoding="utf-8")
+    research = (OUT / "secondary-research.md").read_text(encoding="utf-8")
+    body = ch3.split("## Appendix A", 1)[0]
     doc = new_document()
     cover(doc, "Feasibility Study Report", "Software Engineering Course Project, WBS 2.1, Week 2")
     contents(doc)
@@ -367,57 +355,23 @@ def build_report():
             return 2, f"{m.group(1)} {m.group(2)}"
         return (1 if level == 2 else level - 1), text
 
-    render_markdown(doc, ch3, ch3_map, skip_first_table=True)
-    add_para(doc, "The notes template is in docs/feasibility/interview-notes.md, and a printable copy is in "
-                  "RSMS_Shop_Visit_Pack.docx.", italic=True)
+    render_markdown(doc, body, ch3_map, skip_first_table=True)
 
     doc.add_page_break()
-    counter = {"n": 0}
 
-    def guide_map(level, text):
+    def research_map(level, text):
         if level == 1:
-            return 1, "Appendix B: Interview guide and observation checklist"
-        if level == 2:
-            counter["n"] += 1
-            return 2, f"B.{counter['n']} {text}"
-        return 3, text
+            return 1, "Appendix A: Secondary research notes"
+        return 2, text
 
-    render_markdown(doc, guide, guide_map, table_size=9)
+    render_markdown(doc, research, research_map, table_size=9)
     doc.add_page_break()
-    references(doc, ch3 + guide)
-    properties(doc, "RSMS Feasibility Study Report", "RSMS, feasibility study, RAD")
+    references(doc, ch3 + research)
+    properties(doc, "RSMS Feasibility Study Report", "RSMS, feasibility study, secondary research, Incremental")
     out = OUT / "RSMS_Feasibility_Report.docx"
-    doc.save(out)
-    print("saved", out)
-
-
-def build_pack():
-    guide = (OUT / "interview-guide.md").read_text(encoding="utf-8")
-    notes = (OUT / "interview-notes.md").read_text(encoding="utf-8")
-    doc = new_document()
-    cover(doc, "Shop Visit Pack", "Interview guide, observation checklist and notes sheets, Week 2 (14 to 20 December 2026)")
-
-    def guide_map(level, text):
-        return (1 if level <= 2 else 2), text
-
-    render_markdown(doc, guide, guide_map, table_size=9)
-
-    landscape_section(doc)
-
-    def notes_map(level, text):
-        return min(level, 3), text
-
-    parts = re.split(r"(?m)^(?=## Shop B|## Comparison)", notes)
-    for n, part in enumerate(parts):
-        if n:
-            doc.add_page_break()
-        render_markdown(doc, part, notes_map, table_size=9, writing_space=True)
-    properties(doc, "RSMS Shop Visit Pack", "RSMS, interviews, observation")
-    out = OUT / "RSMS_Shop_Visit_Pack.docx"
     doc.save(out)
     print("saved", out)
 
 
 if __name__ == "__main__":
     build_report()
-    build_pack()

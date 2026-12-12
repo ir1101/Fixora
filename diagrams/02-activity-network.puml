@@ -4,12 +4,13 @@
 ' 2.4 (traceability matrix) run through the whole project and are left out.
 ' 4.1 needs the DFDs and ER diagram, so it runs beside 3.3 in Week 6; 4.4 reviews 3.3 too.
 ' Half-week nodes share one Gantt week: 4.2 and 4.3 come before the review 4.4 in Week 7;
-' 5.1 opens Week 5 before the build iterations; 6.3 comes first in Week 10, then 5.3 and 6.4.
-' Critical path (12 weeks): 1.1, 2.1, 2.2, 2.3, 5.1, 5.2, 6.3, 5.3 and 6.4, 7, 8.
-' Analysis and design end in Week 7, so 1.2 and 6.2 could start in Week 8; 6.2 is planned
-' for Week 9, which leaves it one week of float.
+' 5.1 opens Week 8 before the Increment 1 build; 6.3 comes first in Week 10, then 5.3 and 6.4.
+' Increment 1 starts only after the design review (4.4), as the Incremental model requires.
+' Critical path (12 weeks): 1.1, 2.1, 2.2, 2.3, 3.1 and 3.2, 4.1, 4.2 and 4.3, 4.4, 5.1, 5.2, 6.3,
+' 5.3 and 6.4, 7, 8. 3.3 ends half a week before 4.4 needs it. Analysis and design end in Week 7,
+' so 1.2 and 6.2 could start in Week 8; 6.2 is planned for Week 9, which leaves it one week of float.
 ' To refine in Week 8 with earliest and latest start times for every node.
-title RSMS activity network, RAD schedule (durations in weeks; critical path in bold)
+title RSMS activity network, Incremental schedule (durations in weeks; critical path in bold)
 left to right direction
 skinparam rectangle {
   BackgroundColor White
@@ -22,16 +23,16 @@ rectangle "<b>2.1 Feasibility</b>\n1 week" as A21
 rectangle "<b>2.2 Use cases and</b>\n<b>paper prototype</b>\n1 week" as A22
 rectangle "<b>2.3 SRS</b>\n1 week" as A23
 rectangle "6.1 Acceptance\ncriteria\n1 week" as A61
-rectangle "3.1 DFDs\n1 week" as A31
-rectangle "3.2 ER diagram and\ndata dictionary\n1 week" as A32
+rectangle "<b>3.1 DFDs</b>\n1 week" as A31
+rectangle "<b>3.2 ER diagram and</b>\n<b>data dictionary</b>\n1 week" as A32
 rectangle "3.3 Use case and\nactivity diagrams\n1 week" as A33
-rectangle "4.1 Architecture\nand UML\n1 week" as A41
-rectangle "4.2 Schema and\nwireframes\n0.5 week" as A42
-rectangle "4.3 Component and\ndeployment\n0.5 week" as A43
-rectangle "4.4 Design review\n0.5 week" as A44
+rectangle "<b>4.1 Architecture</b>\n<b>and UML</b>\n1 week" as A41
+rectangle "<b>4.2 Schema and</b>\n<b>wireframes</b>\n0.5 week" as A42
+rectangle "<b>4.3 Component and</b>\n<b>deployment</b>\n0.5 week" as A43
+rectangle "<b>4.4 Design review</b>\n0.5 week" as A44
 rectangle "1.2 Estimation\nand risk\n1 week" as A12
 rectangle "<b>5.1 Environment</b>\n<b>set-up</b>\n0.5 week" as A51
-rectangle "<b>5.2 Core prototype</b>\n<b>build (iterations</b>\n<b>and Timebox 1)</b>\n4.5 weeks" as A52
+rectangle "<b>5.2 Increment 1</b>\n<b>build</b>\n1.5 weeks" as A52
 rectangle "6.2 Test plan and\nblack-box cases\n1 week" as A62
 rectangle "<b>6.3 White-box tests</b>\n<b>and execution</b>\n0.5 week" as A63
 rectangle "<b>5.3 Defect fixes</b>\n0.5 week" as A53
@@ -59,7 +60,7 @@ A33 --> A44
 A44 --> A12
 A44 --> A62
 A61 --> A62
-A23 --> A51
+A44 --> A51
 A51 --> A52
 A52 --> A63
 A62 --> A63

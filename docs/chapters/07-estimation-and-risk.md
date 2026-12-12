@@ -6,7 +6,7 @@
 
 ## 7.1 Size estimate
 
-| Module | Estimated KLOC | Timebox |
+| Module | Estimated KLOC | Increment |
 | --- | --- | --- |
 | Job cards and status tracking | 1.4 | 1 |
 | Customers and devices | 0.6 | 1 |
@@ -51,14 +51,14 @@ The rate is the 2026 average base salary for an early-career software engineer i
 | Hardware | 0 | Members' own laptops and lab PCs |
 | Software | 0 | PlantUML or draw.io, Git, VS Code, Python, Flask and SQLite |
 | Demo hosting | 0 | Lab PC or a member's laptop |
-| Field visits | Small | Two trips to local repair shops |
+| Field visits | 0 | None: secondary research replaced the shop visits (change log C4) |
 
 ## 7.4 Effort against capacity
 
 | Item | Person-months |
 | --- | --- |
 | Full system | 15.75 |
-| Timebox 1 alone (2.5 KLOC) | 6.3 |
+| Increment 1 alone (2.5 KLOC) | 6.3 |
 | Team capacity | 2.84 (18% of the full system) |
 
 ## 7.5 Risk register
@@ -67,12 +67,12 @@ The rate is the 2026 average base salary for an early-career software engineer i
 | --- | --- | --- | --- | --- |
 | R1 | A member is unavailable during exams or through illness | High | Medium | Every chapter has a named reviewer who can take over; Week 11 is a buffer |
 | R2 | Names in the DFD, ER diagram, class diagram and database do not match | High | Medium | One shared data dictionary sets every name; design review in Week 7 |
-| R3 | Scope creep from the shop owner's wish list | Medium | High | SRS frozen at Week 4; every change goes through the change log and a team vote |
+| R3 | Scope creep from features seen in existing products or wanted by the team | Medium | High | SRS frozen at Week 4; every change goes through the change log and a team vote |
 | R4 | Work is lost or versions get mixed up | Medium | High | One shared repository with version history; only the integrator edits the master file |
-| R5 | The shop owner is not available for requirements and the weekly prototype reviews that RAD depends on | High | High | Line up two shops in Week 1; book review slots in advance; a teammate role-plays the owner as a fallback |
+| R5 | No real shop owner takes part, so the requirements and the stand-in reviews of the paper prototype and Increment 1 may miss real needs | High | Medium | Requirements rest on published research (chapter 3, Appendix A); a team member who did not build the screen acts as the shop owner, with a persona and a heuristic review; the gap is stated as a limitation |
 | R6 | The prototype stack is new to the team | Medium | Medium | Use a stack the team already knows; keep the prototype to three flows |
 | R7 | Members upload different versions of the final document | Low | High | Freeze the final file, share it once in the team group and confirm every upload matches |
-| R8 | Rapid prototyping runs ahead of the design, so code and documents drift apart | Medium | Medium | Design frozen at M3; prototype changes after Week 7 go through the change log; names come from the data dictionary |
+| R8 | The Increment 1 code, started before the design (change log C3), drifts from the documents | Medium | Medium | Design frozen at M3; in Weeks 8 and 9 the code is checked against the frozen design; changes after Week 7 go through the change log; names come from the data dictionary |
 
 ## 7.6 Risk monitoring
 
@@ -80,4 +80,5 @@ To do: record each week whether any risk occurred or changed, with the meeting l
 
 | Week | Risk | What happened | Action taken |
 | --- | --- | --- | --- |
-| | | | |
+| 2 | R5 | The team decided not to visit repair shops, so no shop owner is available for requirements | Secondary research on existing repair shop software and published studies replaced the interviews (change log C4) |
+| 2 | R3, R5 | The team decided to use no field work at any stage, so no real shop owner reviews the prototype | A team member stands in for the shop owner, with a persona and a heuristic review; R3 and R5 reworded (change log C5) |

@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | Aruhi Sharma (requirements analyst) | Samriddhi Shaw (testability) | 2.2, 2.3, 2.4 | Week 4 (M2: SRS frozen) | Starter |
 
-Structure: IEEE 830 (IEEE, 1998), unless the circulated template sets another. Requirement IDs are fixed; never renumber them. Confirm or change the requirements after the Week 2 interviews, then log changes in `docs/change-log.md` once the SRS is frozen.
+Structure: IEEE 830 (IEEE, 1998), unless the circulated template sets another. Requirement IDs are fixed; never renumber them. Confirm or change the requirements after the Week 2 secondary research (chapter 3, Appendix A), then log changes in `docs/change-log.md` once the SRS is frozen.
 
 ## 4.1 Introduction
 
@@ -51,7 +51,7 @@ A stand-alone web system for one shop. The notification service is external and 
 
 ## 4.3 Functional requirements
 
-| ID | Requirement | Priority | Timebox |
+| ID | Requirement | Priority | Increment |
 | --- | --- | --- | --- |
 | FR1 | Staff log in with a role: owner, front desk or technician | Must | 1 |
 | FR2 | Front desk registers a customer and a device (brand, model, serial or IMEI number, condition notes) | Must | 1 |
@@ -142,7 +142,7 @@ WBS 2.4, kept up to date from Week 4 to Week 10.
 | FR9 | | 06-sequence-prepare-and-approve-quote | |
 | FR10 | | | |
 | FR11 | | 06-sequence-bill-and-deliver | |
-| FR12 | | | |
+| FR12 | | 06-sequence-bill-and-deliver | |
 | FR13 | | | |
 | FR14 | | | |
 | FR15 | | | |

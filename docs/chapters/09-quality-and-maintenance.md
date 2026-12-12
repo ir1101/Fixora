@@ -21,7 +21,7 @@
 | --- | --- |
 | Corrective | Fix a defect found after release |
 | Adaptive | Update for a change in GST rates or browser versions |
-| Perfective | Add Timebox 3 features, such as owner reports |
+| Perfective | Add Increment 3 features, such as owner reports |
 | Preventive | Refactor code and keep the coding standard up to date |
 
 To do: describe the change process (request, impact analysis, approval, change, test, release).
