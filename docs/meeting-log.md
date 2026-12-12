@@ -181,3 +181,34 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 7: 18 to 22 January 2027
+
+Agenda:
+
+- Walk through the normalisation steps and the schema (chapter 6, section 6.5, `docs/design/rsms-schema.sql`, WBS 4.2), including the physical design decisions: money in paise, triggers that keep the status history and issued bills unchanged
+- Review the six wireframes against the paper prototype findings (section 6.6) and the component and deployment diagrams (section 6.7, WBS 4.3)
+- Go through the design review findings D1 to D12 (section 6.8, WBS 4.4) and the data dictionary version 0.3 changes
+- Vote on M3 (design frozen) and sign the table in section 6.8
+- Assign the Week 8 work: findings D1 to D4 and D10 to D12 in the Increment 1 code, function points and COCOMO, risk register update (WBS 1.2, 5.1, 5.2.1)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |

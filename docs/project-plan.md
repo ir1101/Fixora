@@ -249,7 +249,7 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 | 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (13 December 2026): SRS v1.0 in chapter 4, with issues S1 to S12 settled as business rules, acceptance criteria (WBS 6.1) and the traceability matrix; candidate changes decided (change log C7). Team sign-off (M2) at the Week 4 check-in |
 | 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.1 to 5.3, 5.6 and 5.7; data dictionary version 0.2 with three new entities (change log C8) |
 | 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.4 and 5.5; chapter 6, sections 6.1 to 6.4 |
-| 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Not started |
+| 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Done ahead of the baseline (13 December 2026): chapter 6, sections 6.5 to 6.8, `docs/design/rsms-schema.sql`, data dictionary version 0.3. M3 sign-off to be recorded at the Week 7 meeting |
 | 8 | Increment 1 build starts: set up the environment and bring the early core flows in line with the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Parth Bagwe, Shravya Sinha, Ishu Raj | Not started |
 | 9 | Finish Increment 1 (core prototype); the stand-in shop owner reviews it at the demo; test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | Ishu Raj, Samriddhi Shaw | Not started |
 | 10 | Run tests, log and fix defects, white-box test one module (basis path); Increment 2 only if ahead | Test report | Samriddhi Shaw, Ishu Raj | Not started |
@@ -334,11 +334,11 @@ The document needs 16 diagrams and models; tick each one off once it is drawn an
 - [x] Activity diagram with swimlanes for front desk, technician, owner and customer
 - [x] State diagram for the job card (states and transitions below)
 - [x] Architecture: three layers (browser client, application server, database)
-- [ ] Component and deployment diagrams
-- [ ] Database schema normalised to third normal form
-- [ ] Wireframes for five key screens: new job, job board, quote, parts stock, bill
+- [x] Component and deployment diagrams
+- [x] Database schema normalised to third normal form (`docs/design/rsms-schema.sql`)
+- [x] Wireframes for five key screens: new job, job board, quote, parts stock, bill; and the printed receipt
 - [ ] Gantt chart and activity network (PERT or CPM) for the schedule
-- [ ] Traceability matrix linking FR1 to FR15 to design elements and test cases
+- [ ] Traceability matrix linking FR1 to FR15 to design elements and test cases (design elements filled in Week 7; test cases in Weeks 8 to 10)
 
 **Job card states and transitions**
 

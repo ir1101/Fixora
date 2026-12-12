@@ -41,11 +41,12 @@ docs/
   meeting-log.md           weekly lab check-ins
   feasibility/             Week 2: secondary research notes and the feasibility report (Word)
   requirements/            Weeks 3 and 4: shop owner persona, paper prototype review, and the Word files for Week 3 and for SRS v1.0
+  design/                  Week 7: database schema for all 16 tables (rsms-schema.sql) and the analysis and design Word file
 diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document
 prototype/                 Increment 1 code and its README
-tools/                     build_feasibility_docs.py, build_requirements_docs.py and build_srs_docs.py rebuild the Week 2, Week 3 and Week 4 Word files; export_diagrams.py exports the diagram images
+tools/                     build_feasibility_docs.py, build_requirements_docs.py, build_srs_docs.py and build_design_docs.py rebuild the Week 2, 3, 4 and 7 Word files; export_diagrams.py exports the diagram images; check_names.py checks that names match across the design
 README.md
 ```
 
