@@ -152,3 +152,32 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 6: 11 to 15 January 2027
+
+Agenda:
+
+- Walk through the activity diagram (chapter 5, section 5.5, WBS 3.3)
+- Review the architecture, class diagram, three sequence diagrams and state diagram (chapter 6, sections 6.1 to 6.4, WBS 4.1); Shravya Sinha checks the class diagram against the ER diagram and data dictionary (risk R2)
+- Assign the Week 7 work: database schema, wireframes, component and deployment diagrams, and the design review (WBS 4.2 to 4.4)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |

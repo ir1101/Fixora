@@ -248,7 +248,7 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 | 3 | Use cases and user stories; paper prototype of five key screens; check them against a shop owner persona drawn from the Week 2 research | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Done ahead of the baseline (12 December 2026): chapter 4, sections 4.5 to 4.8 and Appendices B and C; team review at the Week 3 check-in |
 | 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (13 December 2026): SRS v1.0 in chapter 4, with issues S1 to S12 settled as business rules, acceptance criteria (WBS 6.1) and the traceability matrix; candidate changes decided (change log C7). Team sign-off (M2) at the Week 4 check-in |
 | 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.1 to 5.3, 5.6 and 5.7; data dictionary version 0.2 with three new entities (change log C8) |
-| 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Not started |
+| 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.4 and 5.5; chapter 6, sections 6.1 to 6.4 |
 | 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Not started |
 | 8 | Increment 1 build starts: set up the environment and bring the early core flows in line with the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Parth Bagwe, Shravya Sinha, Ishu Raj | Not started |
 | 9 | Finish Increment 1 (core prototype); the stand-in shop owner reviews it at the demo; test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | Ishu Raj, Samriddhi Shaw | Not started |
@@ -328,12 +328,12 @@ The document needs 16 diagrams and models; tick each one off once it is drawn an
 - [x] DFD level 2 for the diagnose and quote process
 - [x] ER diagram: Customer, Device, JobCard, Staff, Quote, QuoteItem, Part, Supplier, PurchaseOrder, Invoice, Payment, Warranty, StatusLog, and since change log C8 InvoiceItem, PurchaseOrderItem and StatusAlert
 - [x] Data dictionary for every entity and attribute
-- [ ] Use case diagram: six actors and 15 use cases, with include and extend links (create job card includes print receipt); the owner specialises front desk and technician
-- [ ] Class diagram with attributes, methods and multiplicities (one customer owns many devices; one device has many job cards)
-- [ ] Three sequence diagrams: create a job card; prepare and approve a quote with part reservation; bill and deliver
-- [ ] Activity diagram with swimlanes for front desk, technician, owner and customer
-- [ ] State diagram for the job card (states and transitions below)
-- [ ] Architecture: three layers (browser client, application server, database)
+- [x] Use case diagram: six actors and 15 use cases, with include and extend links (create job card includes print receipt); the owner specialises front desk and technician
+- [x] Class diagram with attributes, methods and multiplicities (one customer owns many devices; one device has many job cards)
+- [x] Three sequence diagrams: create a job card; prepare and approve a quote with part reservation; bill and deliver
+- [x] Activity diagram with swimlanes for front desk, technician, owner and customer
+- [x] State diagram for the job card (states and transitions below)
+- [x] Architecture: three layers (browser client, application server, database)
 - [ ] Component and deployment diagrams
 - [ ] Database schema normalised to third normal form
 - [ ] Wireframes for five key screens: new job, job board, quote, parts stock, bill
