@@ -6,7 +6,7 @@
 
 ## 8.1 Test approach
 
-Test cases are written beside each requirement, an idea borrowed from the V-model. At the end of Increment 1 (the M4 demo in Week 9), the build is also reviewed by a stand-in shop owner (a team member who did not build the screen) and checked against usability heuristics (Nielsen and Molich, 1990). The findings are logged as informal acceptance feedback and feed the Increment 2 design through the change log. Because each increment adds to a working build, the automated tests are rerun after every change as regression tests.
+Test cases are written beside each requirement, an idea borrowed from the V-model. At the end of Increment 1 (the M4 demo in Week 9), the build is also reviewed by a stand-in shop owner (a team member who did not build the screen) and checked against usability heuristics (Nielsen and Molich, 1990), with the same persona and method as the Week 3 paper prototype review (chapter 4, Appendix C). The findings are logged as informal acceptance feedback and feed the Increment 2 design through the change log. Because each increment adds to a working build, the automated tests are rerun after every change as regression tests.
 
 | Level or technique | What it covers | WBS |
 | --- | --- | --- |

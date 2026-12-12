@@ -43,7 +43,7 @@ To do: describe each sub-process.
 
 ## 5.4 Use case diagram
 
-Figure 5.4: `diagrams/05-use-case.puml`. Six actors and about 12 use cases, with include and extend links. Create job card includes print receipt.
+Figure 5.4: `diagrams/05-use-case.puml`. Six actors and 15 use cases, with include and extend links. Create job card includes register customer and device and print receipt. The owner specialises both front desk and technician, because in a small shop the owner covers the counter and the bench (chapter 4, section 4.2.2). Each use case is described in chapter 4, section 4.5.
 
 ## 5.5 Activity diagram
 

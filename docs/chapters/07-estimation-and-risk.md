@@ -82,3 +82,5 @@ To do: record each week whether any risk occurred or changed, with the meeting l
 | --- | --- | --- | --- |
 | 2 | R5 | The team decided not to visit repair shops, so no shop owner is available for requirements | Secondary research on existing repair shop software and published studies replaced the interviews (change log C4) |
 | 2 | R3, R5 | The team decided to use no field work at any stage, so no real shop owner reviews the prototype | A team member stands in for the shop owner, with a persona and a heuristic review; R3 and R5 reworded (change log C5) |
+| 3 | R5 | The paper prototype was checked by a stand-in playing a persona, not by a shop owner | Walkthrough and heuristic review gave 26 findings; the limits are stated in chapter 4, Appendix C |
+| 3 | R3 | The review suggested three features beyond FR1 to FR15 | Kept as candidate changes for the vote before M2; none added (chapter 4, section 4.8) |

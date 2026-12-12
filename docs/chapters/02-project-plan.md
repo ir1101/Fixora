@@ -110,7 +110,7 @@ Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, an
 
 Figure 2.1: WBS chart (`diagrams/png/02-wbs.png`; PlantUML source `diagrams/02-wbs.puml`).
 
-The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. The weeks are the agreed baseline; 5.1 and 5.2.1 to 5.2.3 started early, in Week 1 (change log C3), and in their baseline weeks (8 and 9) the code is checked against the frozen design and finished for the M4 demo. The Phase One submission (`docs/phase-1/`) holds the WBS document with the WBS dictionary and the Gantt chart workbook. The full table with deliverables is in `docs/project-plan.md`.
+The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. The weeks are the agreed baseline. WBS 2.1 and 2.2 were finished ahead of their baseline weeks, by 12 December 2026. 5.1 and 5.2.1 to 5.2.3 started early, in Week 1 (change log C3), and in their baseline weeks (8 and 9) the code is checked against the frozen design and finished for the M4 demo. The Phase One submission (`docs/phase-1/`) holds the WBS document with the WBS dictionary and the Gantt chart workbook. The full table with deliverables is in `docs/project-plan.md`.
 
 | WBS ID | Area | Lead | Weeks |
 | --- | --- | --- | --- |
@@ -170,7 +170,7 @@ The rule that matters most: cut scope, never the deadline.
 | 1 Introduction | Parth Bagwe | Ishu Raj |
 | 2 Project plan | Parth Bagwe | Ishu Raj |
 | 3 Feasibility study | Aruhi Sharma | |
-| 4 SRS | Aruhi Sharma | Samriddhi Shaw |
+| 4 SRS | Aruhi Sharma, with Ishu Raj for the paper prototype | Samriddhi Shaw |
 | 5 Analysis models | Shravya Sinha | Dheeraj Rao |
 | 6 Design | Dheeraj Rao, Ishu Raj | Shravya Sinha |
 | 7 Estimation and risk | Parth Bagwe | Ishu Raj |

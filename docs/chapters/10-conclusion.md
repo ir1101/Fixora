@@ -30,6 +30,12 @@ To write in Week 12. Include how well the Incremental model worked: the early st
 
 Boehm, B.W. (1981) *Software engineering economics*. Englewood Cliffs, NJ: Prentice-Hall.
 
+Cockburn, A. (2001) *Writing effective use cases*. Boston, MA: Addison-Wesley.
+
+Cohn, M. (2004) *User stories applied: for agile software development*. Boston, MA: Addison-Wesley.
+
+Cooper, A., Reimann, R., Cronin, D. and Noessel, C. (2014) *About face: the essentials of interaction design*. 4th edn. Indianapolis, IN: Wiley.
+
 Counterpoint Research (2025) *Survey: 4 in 10 India smartphone consumers require repeat visits for repairs*. Available at: https://counterpointresearch.com/en/insights/survey-4-in-10-india-smartphone-consumers-require-repeat-visits%20for-repairs (Accessed: 10 December 2026).
 
 Fast2SMS (2026) *Bulk SMS pricing*. Available at: https://www.fast2sms.com/pricing (Accessed: 10 December 2026).
@@ -52,6 +58,10 @@ Message Central (2026) *A2P SMS pricing in India*. Available at: https://www.mes
 
 The News Minute (2026) 'Why Hyderabad's IT, household repair shops have become bad at fixing your devices: study', *The News Minute*, 22 March. Available at: https://www.thenewsminute.com/telangana/why-hyderabads-it-household-repair-shops-have-become-bad-at-fixing-your-devices-study (Accessed: 10 December 2026).
 
+Nielsen, J. (1994a) *10 usability heuristics for user interface design*. Nielsen Norman Group, 24 April. Available at: https://www.nngroup.com/articles/ten-usability-heuristics/ (Accessed: 12 December 2026).
+
+Nielsen, J. (1994b) *Severity ratings for usability problems*. Nielsen Norman Group, 1 November. Available at: https://www.nngroup.com/papers/heuristic/severityrating.html (Accessed: 12 December 2026).
+
 Nielsen, J. and Molich, R. (1990) 'Heuristic evaluation of user interfaces', in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '90)*. New York: ACM, pp. 249-256.
 
 PayScale (2026) *Average early-career software engineer salary in India*. Available at: https://www.payscale.com/research/IN/Job=Software_Engineer/Salary/3d540d01/Early-Career (Accessed: 8 December 2026).
@@ -72,10 +82,14 @@ RepairShopr (2026) *RepairShopr features*. Available at: https://www.repairshopr
 
 Sommerville, I. (2016) *Software engineering*. 10th edn. Harlow: Pearson.
 
+Snyder, C. (2003) *Paper prototyping: the fast and easy way to design and refine user interfaces*. San Francisco, CA: Morgan Kaufmann.
+
 SQLite (n.d.) *Appropriate uses for SQLite*. Available at: https://www.sqlite.org/whentouse.html (Accessed: 10 December 2026).
 
 Toxics Link (2026) *Why is India not repairing?* [Press release], 19 March. New Delhi: Toxics Link. Available at: https://toxicslink.org/wp-content/uploads/2026/03/Press%20Release%20Electronic%20Repair.pdf (Accessed: 10 December 2026).
 
 Ubuy India (2026) *Sunydog PT280 58 mm thermal receipt printer, USB and Bluetooth*. Available at: https://www.ubuy.co.in/product/JV8HFCT30-receipt-printer-portable-58mm-receipt-thermal-printer-2-inches-mini-mobile-pocket-printers-with-1-thermal-paper-roll-usb-wireless-bt-connection (Accessed: 10 December 2026).
+
+Wharton, C., Rieman, J., Lewis, C. and Polson, P. (1994) 'The cognitive walkthrough method: a practitioner's guide', in Nielsen, J. and Mack, R.L. (eds) *Usability inspection methods*. New York: Wiley, pp. 105-140.
 
 Whitten, J.L. and Bentley, L.D. (2007) *Systems analysis and design methods*. 7th edn. New York: McGraw-Hill/Irwin.
