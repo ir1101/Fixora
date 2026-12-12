@@ -1,0 +1,19 @@
+@startsalt
+' Figure 4.7: Paper prototype, sketch 7 (as reviewed): parts stock (FR8, FR10, FR14). Owner: Ishu Raj. WBS 2.2
+!option handwritten true
+title Sketch 7: Parts stock (as reviewed)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>Parts</b> | . | Reports | . | Log out }
+  ---
+  { Part | "            " | Supplier | ^All^ | [Search] | [Add part] }
+  ---
+  {#
+    <b>Part | <b>Supplier | <b>Price | <b>In stock | <b>Reserved | <b>Reorder at | .
+    Galaxy A54 screen | Mobile Spares Co | 4,200 | 5 | 1 | 2 | [Edit]
+    iPhone 13 battery | Mobile Spares Co | 2,100 | 1 | 1 | 2 | [Edit]
+    E14 keyboard | Laptop Parts Hub | 1,800 | 0 | 0 | 1 | [Edit]
+  }
+  ---
+  [Reorder list by supplier]
+}
+@endsalt
