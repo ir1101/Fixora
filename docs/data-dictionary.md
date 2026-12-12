@@ -1,6 +1,6 @@
 # Data dictionary
 
-Owner: Shravya Sinha (analysis and data modeller). WBS 3.2. Status: version 0.2, Week 5 (13 December 2026), brought in line with SRS v1.0. To be reviewed by Dheeraj Rao in the Week 7 design review.
+Owner: Shravya Sinha (analysis and data modeller). WBS 3.2. Status: version 0.3, Week 7 (13 December 2026). Version 0.2 brought it in line with SRS v1.0; version 0.3 applies the findings of the Week 7 design review by Dheeraj Rao (chapter 6, section 6.8).
 
 This file decides every entity and attribute name. The DFDs, ER diagram, class diagram, database tables and prototype code all use these names exactly. Change a name here first, then in every diagram and chapter in the same commit.
 
@@ -12,13 +12,24 @@ This file decides every entity and attribute name. The DFDs, ER diagram, class d
 | Attribute and column | snake_case | `promised_date` |
 | Primary key | `<entity>_id`, integer, generated | `job_id` |
 | Foreign key | Same name as the primary key it refers to, unless a role name is clearer | `customer_id`, `assigned_technician_id` |
-| Money | Decimal, 2 places, Indian rupees | `unit_price` |
-| Rate | Decimal, 2 places, per cent | `gst_rate` |
+| Money | Decimal, 2 places, Indian rupees. Stored in the database as whole paise (chapter 6, section 6.5.3) | `unit_price` |
+| Rate | Decimal, 2 places, per cent. Stored in the database as hundredths of a per cent | `gst_rate` |
 | Date and time | ISO 8601 | `2027-01-15 10:30` |
 
 Key: PK primary key, FK foreign key, M mandatory, O optional.
 
 **Derived values are worked out, not stored.** Totals, GST amounts, free stock and whether a job is late follow from other attributes, so they are calculated when needed (business rule BR13 in chapter 4 fixes how GST is worked out and rounded). This keeps every table in third normal form (chapter 6, section 6.5). The only stored running figures are `Part.stock_quantity` and `Part.reserved_quantity`, which depend on the part alone and are changed only inside one database transaction (BR11).
+
+## Changes in version 0.3
+
+The Week 7 design review (chapter 6, section 6.8) checked every name against the database schema, the ER diagram, the class diagram and the DFDs with `tools/check_names.py`. All names matched. The review made four small changes, none of which adds or renames an attribute.
+
+| Change | Reason |
+| --- | --- |
+| `Quote.quote_status` gains the value Replaced | A revised quote replaces the old one (relationship table below), and BR11 releases the old quote's reservations. The old quote needs a status that says it is no longer live, while it keeps the price the customer was first given. A job has at most one quote that is not Replaced |
+| `QuoteItem`: one line per part on a quote | Two lines for the same part would reserve it twice; the quantity is raised instead. `PurchaseOrderItem` already had this rule |
+| `Customer.phone` is stored as the 10 digits only | BR1 ignores spaces, dashes and a leading +91, 91 or 0, so the stored number is the cleaned one and search can match on it |
+| `Warranty`: no row when the period is none | BR20 lets the front desk choose no warranty, and a device returned unrepaired gets none, so a row with a zero-length period would mean nothing |
 
 ## Changes in version 0.2
 
@@ -64,7 +75,7 @@ The plan listed 13 entities; version 0.2 adds three line and log entities (chang
 | --- | --- | --- | --- | --- |
 | customer_id | Integer | PK | M | Unique customer number |
 | name | Text (100) | | M | Customer's full name; "Erased customer" once erased (BR18) |
-| phone | Text (15) | Unique | M until erased | 10-digit mobile number (BR1), used to find the customer and to search jobs (FR6). Cleared when the customer is erased |
+| phone | Text (15) | Unique | M until erased | 10-digit mobile number, stored as the 10 digits only (BR1), used to find the customer and to search jobs (FR6). Cleared when the customer is erased |
 | email | Text (100) | | O | For simulated alerts (FR13) |
 | created_at | Date and time | | M | When the customer was registered |
 | erased_at | Date and time | | O | When the personal data was removed (BR18); empty for a current customer |
@@ -135,7 +146,7 @@ A job is late when its promised date is before today and its status is not Ready
 | labour_charge | Money | | M | Labour cost before GST |
 | gst_rate | Rate | | M | GST rate when the quote was made, for example 18.00 (BR13) |
 | valid_until | Date | | M | Last date the price holds: 7 days after sending unless changed (BR12) |
-| quote_status | Text (15) | | M | Draft, Sent, Approved or Rejected |
+| quote_status | Text (15) | | M | Draft, Sent, Approved, Rejected or Replaced (by a revised quote) |
 | price_change_flag | Boolean | | M | True when a part price changed after the quote was sent (FR14, BR21) |
 | created_at | Date and time | | M | When the quote was started |
 | sent_at | Date and time | | O | When the quote was sent; empty for a draft |
@@ -150,7 +161,7 @@ Derived, not stored: parts total (sum of quantity × unit price over the quote's
 | quote_item_id | Integer | PK | M | Unique line number |
 | quote_id | Integer | FK | M | Quote the line belongs to |
 | part_id | Integer | FK | M | Part quoted |
-| quantity | Integer | | M | Number of units, at least 1 |
+| quantity | Integer | | M | Number of units, at least 1; one line per part on a quote |
 | unit_price | Money | | M | Part price when the quote was made |
 | is_reserved | Boolean | | M | True while stock is held for this line (FR9, BR11). A line of a sent quote that is not reserved is "to order" |
 
@@ -251,6 +262,8 @@ The description, code, price and rate are copied onto the line when the bill is 
 | end_date | Date | | M | Last day of cover: start date plus the chosen period |
 | terms | Text (300) | | O | What the warranty covers, as printed on the bill |
 
+A job billed with no warranty (BR20) has no Warranty row.
+
 ### StatusAlert
 
 | Attribute | Type | Key | M/O | Description |
@@ -275,7 +288,7 @@ The alert holds no phone number or email: the customer's details are looked up w
 | JobCard has StatusLog | 1 to many (at least one) |
 | Staff changes StatusLog | 1 to many |
 | StatusLog causes StatusAlert | 1 to 0 or 1 |
-| JobCard has Quote | 1 to many (a revised quote replaces the old one) |
+| JobCard has Quote | 1 to many (a revised quote replaces the old one, which becomes Replaced) |
 | Staff (technician) prepares Quote | 1 to many |
 | Quote contains QuoteItem | 1 to many |
 | Part appears in QuoteItem | 1 to many |
@@ -307,7 +320,7 @@ The allowed transitions are in chapter 4, section 4.3.1 and `diagrams/06-state-j
 | --- | --- |
 | Staff.role | Owner, Front desk, Technician |
 | Device.device_type | Phone, Laptop, Tablet |
-| Quote.quote_status | Draft, Sent, Approved, Rejected |
+| Quote.quote_status | Draft, Sent, Approved, Rejected, Replaced |
 | PurchaseOrder.order_status | Draft, Sent, Received |
 | InvoiceItem.line_type | Part, Labour, Diagnosis |
 | Payment.payment_mode | Cash, UPI, Card |

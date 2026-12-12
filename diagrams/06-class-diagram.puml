@@ -1,6 +1,6 @@
 @startuml
 ' Figure 6.2: Class diagram (domain classes). Owner: Dheeraj Rao. WBS 4.1
-' Class and attribute names match docs/data-dictionary.md (version 0.2). Methods named after
+' Class and attribute names match docs/data-dictionary.md (version 0.3). Methods named after
 ' the business rules (BRn) of SRS v1.0. Derived values are methods, not attributes.
 title RSMS class diagram
 hide circle
@@ -92,6 +92,7 @@ class Quote {
   + send(today : Date) : void
   + approve(how : String) : void
   + reject(how : String) : void
+  + revise(by : Staff) : Quote
   + isValidOn(date : Date) : boolean
   + allReserved() : boolean
 }

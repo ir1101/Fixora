@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | Shravya Sinha (data modeller), with Aruhi Sharma for 5.4 and 5.5 | Dheeraj Rao | 3.1, 3.2, 3.3 | Weeks 5 to 6 | Sections 5.1 to 5.3, 5.6 and 5.7 done in Week 5 and sections 5.4 and 5.5 in Week 6 (13 December 2026, ahead of the baseline), in line with SRS v1.0. The function point count (5.8) follows in Week 8 |
 
-The analysis models describe what RSMS does with its data, before the design (chapter 6) decides how. They cover the whole system, all three increments, because the Incremental model designs everything before Increment 1 is finished. Every name in this chapter comes from `docs/data-dictionary.md` (version 0.2), and every process traces to the use cases and business rules in chapter 4.
+The analysis models describe what RSMS does with its data, before the design (chapter 6) decides how. They cover the whole system, all three increments, because the Incremental model designs everything before Increment 1 is finished. Every name in this chapter comes from `docs/data-dictionary.md` (version 0.3), and every process traces to the use cases and business rules in chapter 4.
 
 The DFDs use the Yourdon and DeMarco symbols as PlantUML draws them: a rectangle is an external entity, an ellipse is a numbered process and a cylinder is a data store. Flows are named by the data they carry, using entity names where a whole record moves (Whitten and Bentley, 2007).
 

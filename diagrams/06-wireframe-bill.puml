@@ -1,23 +1,33 @@
 @startsalt
-' Figure 6.11: Wireframe: bill screen (FR11). Owner: Ishu Raj. WBS 4.2
-title Bill
+' Figure 6.11: Wireframe: bill (tax invoice) screen (FR11, FR12; BR13, BR15, BR16, BR20). Owner: Ishu Raj. WBS 4.2
+' From sketch 10 (Figure 4.10) after the stand-in review (findings P21 to P24), with the rule 46
+' fields of SRS v1.0 (BR15). Today is 13/01/2027 in the example.
+title Wireframe: Bill (tax invoice)
 {+
-  <b>RSMS | Job board | <b>Bill | Log out
+  { <b>RSMS</b> | . | Job board | . | <b>Bill</b> | . | Anita (Front desk) | [Log out] }
   ---
-  Invoice INV-2027-0001 | Job RS-2027-0001 | Customer A. Kumar
+  { <b>Tax invoice</b> | <i>shop name, address, GSTIN and state, from the owner's settings }
+  { Invoice no. INV-2627-0012 | . | Date 13/01/2027 | . | Job RS-2027-0035 }
+  { Customer | P. Shah, 98xxx xx210 | <i>name and address printed from Rs 50,000, or on request }
   ---
   {#
-    <b>Item | <b>Amount (Rs)
-    Galaxy A54 screen x 1 | 4,200.00
-    Labour | 800.00
-    Subtotal | 5,000.00
-    GST at 18% | 900.00
-    <b>Total | <b>5,900.00
+    <b>Item | <b>HSN or SAC | <b>Qty | <b>Unit price | <b>Taxable (Rs) | <b>CGST 9% | <b>SGST 9% | <b>Amount (Rs)
+    iPhone 13 battery | 8507 | 1 | 2,100.00 | 2,100.00 | 189.00 | 189.00 | 2,478.00
+    Labour: battery replacement | 998716 | 1 | 500.00 | 500.00 | 45.00 | 45.00 | 590.00
+    <b>Total | . | . | . | <b>2,600.00 | <b>234.00 | <b>234.00 | <b>3,068.00
   }
+  { Reverse charge: No | . | <i>matches the approved quote | . | Signature: authorised signatory }
   ---
-  { Payment mode | ^Cash^UPI^Card^ | Amount received | "5,900.00" }
-  { Warranty | "90 days" }
+  { Payment 1 | ^UPI^ | "2,000.00  " | . }
+  { Payment 2 | ^Cash^ | "1,068.00  " | [Add payment] }
+  { Balance | 0.00 | <i>payments must equal the total (BR16) }
+  { Warranty | ^90 days^ | <i>ends 13/04/2027; terms printed on the bill (BR20) }
   ---
-  { [Cancel] | [Record payment and print bill] }
+  { [Back] | [Check and issue bill] }
+  ---
+  <b>Confirmation step</b>
+  <i>Issue INV-2627-0012 for Rs 3,068.00, paid by UPI 2,000.00 and Cash 1,068.00?
+  <i>An issued bill cannot be changed or deleted, and its number is not reused
+  { [Go back] | [Issue bill and print] }
 }
 @endsalt

@@ -71,6 +71,8 @@ Nielsen, J. (1994b) *Severity ratings for usability problems*. Nielsen Norman Gr
 
 Nielsen, J. and Molich, R. (1990) 'Heuristic evaluation of user interfaces', in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '90)*. New York: ACM, pp. 249-256.
 
+Pallets (n.d.) *Deploy to production*. Flask tutorial. Available at: https://flask.palletsprojects.com/tutorial/deploy/ (Accessed: 13 December 2026).
+
 PayScale (2026) *Average early-career software engineer salary in India*. Available at: https://www.payscale.com/research/IN/Job=Software_Engineer/Salary/3d540d01/Early-Career (Accessed: 8 December 2026).
 
 PhoneMistri (2026) *PhoneMistri: run your phone repair shop from one app*. Available at: https://phonemistri.com (Accessed: 10 December 2026).

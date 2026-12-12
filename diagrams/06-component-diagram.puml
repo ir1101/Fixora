@@ -1,52 +1,96 @@
 @startuml
-' Figure 6.12: Component diagram. Owner: Ishu Raj. WBS 4.3
+' Figure 6.13: Component diagram. Owner: Ishu Raj. WBS 4.3
+' Component names are the Python modules of prototype/rsms (section 6.1). Grey components
+' belong to Increments 2 and 3: designed, not built in this project.
 title RSMS component diagram
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam component {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam component<<later>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+  FontColor #666666
+}
 
 package "Browser client" {
-  [Web pages] as Pages
+  [Pages and print views\n(templates, style.css)] as Pages
 }
 
-package "Application server" {
-  [Routes] as Routes
-  package "Services" {
-    [Auth service] as Auth
-    [Job service] as Job
-    [Search service] as Search
-    [Quote service] as Quote
-    [Parts service] as Parts
-    [Billing service] as Billing
-    [Notification service adapter] as NotifyAdapter
-    [Report service] as Report
+package "rsms (Flask application)" {
+  package "routes" {
+    [auth] as RAuth
+    [jobs] as RJobs
+    [staff] as RStaff
+    [quotes] <<later>> as RQuotes
+    [parts] <<later>> as RParts
+    [bills] <<later>> as RBills
+    [reports] <<later>> as RReports
   }
-  [Data access] as DAO
+  package "services" {
+    [auth_service] as SAuth
+    [job_service] as SJob
+    [status_service] as SStatus
+    [search_service] as SSearch
+    [staff_service] as SStaff
+    [settings] as SSettings
+    [quote_service] <<later>> as SQuote
+    [parts_service] <<later>> as SParts
+    [billing_service] <<later>> as SBilling
+    [alert_service] <<later>> as SAlert
+    [report_service] <<later>> as SReport
+    [retention_service] <<later>> as SRetention
+  }
+  package "data_access" {
+    [db\n(connection, transaction)] as DB
+    [customer_dao\ndevice_dao\njob_card_dao\nstaff_dao\nstatus_log_dao] as DAO1
+    [quote, part, supplier,\npurchase order, invoice,\npayment, warranty and\nalert DAOs] <<later>> as DAO2
+  }
+  [cli\n(init-db, seed-demo, backup)] as CLI
 }
 
-database "Database" as DB
-[Notification service\n(simulated)] as Notify
+database "rsms.sqlite" as File
+file "settings.json" as SettingsFile
 
-Pages --> Routes : HTTP
-Routes --> Auth
-Routes --> Job
-Routes --> Search
-Routes --> Quote
-Routes --> Parts
-Routes --> Billing
-Routes --> Report
-Quote --> Parts : reserve and release
-Job --> NotifyAdapter : status alert
-NotifyAdapter --> Notify
-Auth --> DAO
-Job --> DAO
-Search --> DAO
-Quote --> DAO
-Parts --> DAO
-Billing --> DAO
-Report --> DAO
-DAO --> DB : SQL
+Pages --> RAuth : HTTP
+Pages --> RJobs : HTTP
+Pages --> RStaff : HTTP
+Pages ..> RQuotes
+Pages ..> RParts
+Pages ..> RBills
+Pages ..> RReports
 
-note right of Job
-  The Increment 1 prototype builds
-  Routes, Auth, Job, Search
-  and Data access only.
-end note
+RAuth --> SAuth
+RJobs --> SJob
+RJobs --> SStatus
+RJobs --> SSearch
+RStaff --> SStaff
+RQuotes ..> SQuote
+RParts ..> SParts
+RBills ..> SBilling
+RReports ..> SReport
+
+SStatus ..> SAlert : status alert (BR19)
+SQuote ..> SParts : reserve and release (BR11)
+SJob --> SSettings
+SBilling ..> SSettings
+
+SAuth --> DAO1
+SJob --> DAO1
+SStatus --> DAO1
+SSearch --> DAO1
+SStaff --> DAO1
+SQuote ..> DAO2
+SParts ..> DAO2
+SBilling ..> DAO2
+SAlert ..> DAO2
+SReport ..> DAO2
+SRetention ..> DAO1
+DAO1 --> DB
+DAO2 ..> DB
+CLI --> DB
+DB --> File : SQL
+SSettings --> SettingsFile : read
 @enduml

@@ -1,32 +1,39 @@
 @startsalt
-' Figure 6.7: Wireframe: new job screen (FR2, FR3). Owner: Ishu Raj. WBS 4.2
-title New job
+' Figure 6.7: Wireframe: new job screen (FR2, FR3, FR5; BR1, BR2, BR4, BR6, BR9). Owner: Ishu Raj. WBS 4.2
+' From sketch 2 (Figure 4.2) after the stand-in review (findings P1 to P4), with the SRS v1.0
+' decisions applied: BR4 date limits, BR9 unlock code notice, condition prompts (P5).
+title Wireframe: New job
 {+
-  <b>RSMS | Job board | <b>New job | Search | Log out
+  { <b>RSMS</b> | . | <b>New job</b> | . | Job board | . | Parts | . | Anita (Front desk) | [Log out] }
   ---
   <b>Customer
   {
-    Phone        | "98xxxxxxxx      " | [Find]
-    Name         | "                " | .
-    Email        | "                " | .
+    Phone *  | "98450 12345        " | [Find]
+    .        | <i>Returning customer: A. Kumar, 2 earlier jobs | .
+    Name *   | "A. Kumar           " | .
+    Email    | "                   " | .
   }
   ---
   <b>Device
   {
-    Device type     | ^Phone^Laptop^Tablet^
-    Brand           | "                "
-    Model           | "                "
-    Serial or IMEI  | "                "
-    Condition notes | "                "
+    Earlier device | ^Galaxy A54, IMEI ending 4411^ | [New device]
+    Type *         | ^Phone^ | .
+    Brand *        | "Samsung            " | .
+    Model *        | "Galaxy A54         " | .
+    IMEI or serial | "...4411            " | .
+    Condition      | "back scratched; no SIM, no case" | .
+    .              | <i>Note dents, cracks, water marks, SIM, case and charger | .
   }
+  <b>Never write the unlock code or password here.</b> <i>Ask the customer to remove the lock, or to unlock it when the technician calls (BR9)
   ---
   <b>Job
   {
-    Fault description | "                "
-    Promised date     | "dd/mm/yyyy      "
-    Technician        | ^Not assigned^
+    Fault *         | "screen cracked     " | .
+    Promised date * | "15/01/2027         " | { [Today] | [Tomorrow] | [+3 days] }
+    Technician      | ^Ravi (4 open jobs)^ | <i>needed before Diagnosing (BR6)
   }
   ---
+  <i>* required. The promised date can be today or up to 90 days ahead (BR4)
   { [Cancel] | [Save and print receipt] }
 }
 @endsalt
