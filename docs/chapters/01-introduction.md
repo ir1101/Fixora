@@ -33,7 +33,7 @@ The Repair Shop Management System (RSMS), product name Fixora, replaces paper jo
 | Parts stock and supplier reorder lists | A native mobile app (the web system works in a phone browser) |
 | Billing with GST | |
 | Warranty | |
-| Simulated SMS or email alerts | |
+| Simulated SMS, WhatsApp or email alerts (change log C7) | |
 | Owner reports | |
 
 ## 1.5 Users and external parties

@@ -32,7 +32,7 @@ The Repair Shop Management System (RSMS), product name Fixora, replaces paper jo
 
 **Scope**
 
-- In scope: one shop with up to 5 staff; customers and devices; job cards and status tracking; quotes; parts stock; supplier reorder lists; billing with GST; warranty; simulated SMS or email alerts; owner reports.
+- In scope: one shop with up to 5 staff; customers and devices; job cards and status tracking; quotes; parts stock; supplier reorder lists; billing with GST; warranty; simulated SMS, WhatsApp or email alerts (change log C7); owner reports.
 - Out of scope: online payments, more than one branch, GST filing and accounting, links to supplier systems, and a native mobile app (the web system works in a phone browser instead).
 
 **Actors**
@@ -246,10 +246,10 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 | 1 | Form the team, agree topic and roles, choose the life cycle model, make first-cut size, budget and duration estimates | Project plan v0.1 (M1: plan agreed) | Parth Bagwe with all members | Plan drafted; the M1 vote is to be recorded in the meeting log |
 | 2 | Feasibility study (technical, economic, operational, schedule, legal); secondary research on existing repair shop software and published studies, in place of shop visits (change log C4) | Feasibility report, secondary research notes | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (feasibility report v0.3, 12 December 2026); team review at the Week 2 check-in |
 | 3 | Use cases and user stories; paper prototype of five key screens; check them against a shop owner persona drawn from the Week 2 research | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Done ahead of the baseline (12 December 2026): chapter 4, sections 4.5 to 4.8 and Appendices B and C; team review at the Week 3 check-in |
-| 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Not started |
-| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Not started |
-| 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Not started |
-| 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Not started |
+| 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (13 December 2026): SRS v1.0 in chapter 4, with issues S1 to S12 settled as business rules, acceptance criteria (WBS 6.1) and the traceability matrix; candidate changes decided (change log C7). Team sign-off (M2) at the Week 4 check-in |
+| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.1 to 5.3, 5.6 and 5.7; data dictionary version 0.2 with three new entities (change log C8) |
+| 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.4 and 5.5; chapter 6, sections 6.1 to 6.4 |
+| 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Done ahead of the baseline (13 December 2026): chapter 6, sections 6.5 to 6.8, `docs/design/rsms-schema.sql`, data dictionary version 0.3. M3 sign-off to be recorded at the Week 7 meeting |
 | 8 | Increment 1 build starts: set up the environment and bring the early core flows in line with the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Parth Bagwe, Shravya Sinha, Ishu Raj | Not started |
 | 9 | Finish Increment 1 (core prototype); the stand-in shop owner reviews it at the demo; test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | Ishu Raj, Samriddhi Shaw | Not started |
 | 10 | Run tests, log and fix defects, white-box test one module (basis path); Increment 2 only if ahead | Test report | Samriddhi Shaw, Ishu Raj | Not started |
@@ -280,7 +280,7 @@ The five constraints also shape the system itself, which gives the SRS and desig
 
 ## Requirements starter
 
-These 23 requirements give the SRS a head start; confirm or change them after the Week 2 secondary research (chapter 3, Appendix A). Write the SRS in the IEEE 830 structure unless the circulated template sets another.
+These 23 requirements gave the SRS a head start. The Week 2 secondary research (chapter 3, Appendix A) confirmed them, and SRS v1.0 froze them in Week 4 (M2). Write the SRS in the IEEE 830 structure unless the circulated template sets another.
 
 **Functional requirements**
 
@@ -291,18 +291,20 @@ These 23 requirements give the SRS a head start; confirm or change them after th
 | FR3 | Front desk creates a job card with the fault and a promised date, and prints a receipt with the job number | Must | 1 |
 | FR4 | Staff move a job through defined statuses, and each change records who made it and when | Must | 1 |
 | FR5 | Owner or front desk assigns each job to a technician | Must | 1 |
-| FR6 | Staff search jobs by job number, phone number or status | Must | 1 |
+| FR6 | Staff search jobs by job number, phone number, status or assigned technician | Must | 1 |
 | FR7 | Technician prepares a quote from parts and labour; front desk records approval or rejection | Should | 2 |
 | FR8 | Owner maintains parts stock with a reorder level for each part | Should | 2 |
 | FR9 | The system reserves parts when a quote is sent and releases them if the quote is rejected | Should | 2 |
 | FR10 | The system lists parts to reorder, grouped by supplier | Should | 2 |
 | FR11 | Front desk generates a bill with GST and records the payment mode | Should | 2 |
 | FR12 | The system records warranty periods and links a warranty return to its original job | Could | 3 |
-| FR13 | The system sends status alerts by SMS or email, simulated in the prototype | Could | 3 |
+| FR13 | The system sends status alerts by SMS, WhatsApp or email, simulated in the prototype | Could | 3 |
 | FR14 | The system flags open quotes when a part price changes | Could | 3 |
 | FR15 | Owner views reports on turnaround time, revenue, technician workload and slow-moving stock | Could | 3 |
 
-Will not have this time: online payments, more than one branch and a customer mobile app.
+Will not have this time: online payments, more than one branch, a customer mobile app, a tracking link for customers, barcode or QR labels, and photos or a condition checklist at intake (change log C7).
+
+FR6 and FR13 were widened when the SRS was frozen (change log C7). SRS v1.0 (chapter 4) adds business rules BR1 to BR22, which say exactly what each requirement means, and acceptance criteria for every requirement.
 
 **Non-functional requirements** (targets set by the team; no published source confirms them, chapter 3, section 3.8)
 
@@ -321,22 +323,22 @@ Will not have this time: online payments, more than one branch and a customer mo
 
 The document needs 16 diagrams and models; tick each one off once it is drawn and reviewed.
 
-- [ ] Context diagram (DFD level 0): RSMS with customer, front desk, technician, owner, supplier and notification service
-- [ ] DFD level 1: six processes (register job, diagnose and quote, manage parts, repair and test, bill and deliver, report) and five data stores (customers, jobs, parts, suppliers, invoices)
-- [ ] DFD level 2 for the diagnose and quote process
-- [ ] ER diagram: Customer, Device, JobCard, Staff, Quote, QuoteItem, Part, Supplier, PurchaseOrder, Invoice, Payment, Warranty, StatusLog
-- [ ] Data dictionary for every entity and attribute
-- [ ] Use case diagram: six actors and 15 use cases, with include and extend links (create job card includes print receipt); the owner specialises front desk and technician
-- [ ] Class diagram with attributes, methods and multiplicities (one customer owns many devices; one device has many job cards)
-- [ ] Three sequence diagrams: create a job card; prepare and approve a quote with part reservation; bill and deliver
-- [ ] Activity diagram with swimlanes for front desk, technician, owner and customer
-- [ ] State diagram for the job card (states and transitions below)
-- [ ] Architecture: three layers (browser client, application server, database)
-- [ ] Component and deployment diagrams
-- [ ] Database schema normalised to third normal form
-- [ ] Wireframes for five key screens: new job, job board, quote, parts stock, bill
+- [x] Context diagram (DFD level 0): RSMS with customer, front desk, technician, owner, supplier and notification service
+- [x] DFD level 1: six processes (register job, diagnose and quote, manage parts, repair and test, bill and deliver, report) and five data stores (customers, jobs, parts, suppliers, invoices)
+- [x] DFD level 2 for the diagnose and quote process
+- [x] ER diagram: Customer, Device, JobCard, Staff, Quote, QuoteItem, Part, Supplier, PurchaseOrder, Invoice, Payment, Warranty, StatusLog, and since change log C8 InvoiceItem, PurchaseOrderItem and StatusAlert
+- [x] Data dictionary for every entity and attribute
+- [x] Use case diagram: six actors and 15 use cases, with include and extend links (create job card includes print receipt); the owner specialises front desk and technician
+- [x] Class diagram with attributes, methods and multiplicities (one customer owns many devices; one device has many job cards)
+- [x] Three sequence diagrams: create a job card; prepare and approve a quote with part reservation; bill and deliver
+- [x] Activity diagram with swimlanes for front desk, technician, owner and customer
+- [x] State diagram for the job card (states and transitions below)
+- [x] Architecture: three layers (browser client, application server, database)
+- [x] Component and deployment diagrams
+- [x] Database schema normalised to third normal form (`docs/design/rsms-schema.sql`)
+- [x] Wireframes for five key screens: new job, job board, quote, parts stock, bill; and the printed receipt
 - [ ] Gantt chart and activity network (PERT or CPM) for the schedule
-- [ ] Traceability matrix linking FR1 to FR15 to design elements and test cases
+- [ ] Traceability matrix linking FR1 to FR15 to design elements and test cases (design elements filled in Week 7; test cases in Weeks 8 to 10)
 
 **Job card states and transitions**
 
@@ -345,7 +347,7 @@ Nine states, two early exits and one rework loop. These states are the statuses 
 | From | To | Trigger |
 | --- | --- | --- |
 | (start) | Received | Job card created |
-| Received | Diagnosing | Assigned to a technician |
+| Received | Diagnosing | The assigned technician starts diagnosis |
 | Diagnosing | Quote sent | Fault found, quote prepared |
 | Diagnosing | Returned unrepaired | Cannot be repaired |
 | Quote sent | In repair | Approved, parts in stock |

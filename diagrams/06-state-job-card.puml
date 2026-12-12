@@ -1,31 +1,32 @@
 @startuml
 ' Figure 6.6: State diagram for the job card (FR4). Owner: Dheeraj Rao. WBS 4.1
-' State names must match the job status values in docs/data-dictionary.md
+' State names must match the job status values in docs/data-dictionary.md.
+' Labels read: trigger [guard] / action. Every transition writes a StatusLog row (BR7).
 title Job card states
 hide empty description
 
 state "Received" as Received
 state "Diagnosing" as Diagnosing
-state "Quote sent" as QuoteSent
-state "Awaiting parts" as AwaitingParts
+state "Quote sent" as QuoteSent : entry / alert customer (BR19)
+state "Awaiting parts" as AwaitingParts : entry / alert customer
 state "In repair" as InRepair
-state "Testing" as Testing
-state "Ready for pickup" as ReadyForPickup
-state "Returned unrepaired" as ReturnedUnrepaired
-state "Closed" as Closed
+state "Testing" as Testing : entry / use reserved parts (BR11)
+state "Ready for pickup" as ReadyForPickup : entry / alert customer
+state "Returned unrepaired" as ReturnedUnrepaired : entry / release reserved parts;\nalert customer
+state "Closed" as Closed : entry / set closed_at
 
 [*] --> Received : Job card created
-Received --> Diagnosing : Assigned to a technician
-Diagnosing --> QuoteSent : Fault found, quote prepared
-Diagnosing --> ReturnedUnrepaired : Cannot be repaired
-QuoteSent --> InRepair : Approved, parts in stock
-QuoteSent --> AwaitingParts : Approved, parts not in stock
+Received --> Diagnosing : The assigned technician\nstarts diagnosis\n[technician assigned]
+Diagnosing --> QuoteSent : Fault found, quote prepared\n/ reserve parts
+Diagnosing --> ReturnedUnrepaired : Cannot be repaired\n[note given]
+QuoteSent --> InRepair : Approved, parts in stock\n[quote still valid]
+QuoteSent --> AwaitingParts : Approved, parts not in stock\n[quote still valid]
 QuoteSent --> ReturnedUnrepaired : Customer rejects
-AwaitingParts --> InRepair : Parts arrive
+AwaitingParts --> InRepair : Parts arrive\n[all parts reserved]
 InRepair --> Testing : Repair done
-Testing --> InRepair : Test fails
+Testing --> InRepair : Test fails\n[note given]
 Testing --> ReadyForPickup : Test passes
-ReadyForPickup --> Closed : Paid and collected
-ReturnedUnrepaired --> Closed : Device collected
+ReadyForPickup --> Closed : Paid and collected\n[bill issued and paid]
+ReturnedUnrepaired --> Closed : Device collected\n[diagnosis charge billed or waived]
 Closed --> [*]
 @enduml

@@ -24,11 +24,18 @@ To write in Week 12. Include how well the Incremental model worked: the early st
 
 - Build Increment 2: quotes and approval, parts stock, part reservation, reorder list, billing with GST.
 - Build Increment 3: warranty, status alerts, price-change flags on open quotes, owner reports.
+- Candidate changes left for later when the SRS was frozen (change log C7): a tracking link the customer opens without logging in, barcode or QR labels on devices, and photos with a condition checklist at intake.
 - Items out of scope for this project: online payments, more than one branch, GST filing and accounting, links to supplier systems and a native mobile app.
 
 ## References
 
 Boehm, B.W. (1981) *Software engineering economics*. Englewood Cliffs, NJ: Prentice-Hall.
+
+Business Standard (2025) 'GST overhaul: will your smartphones get cheaper? Here's what you must know', *Business Standard*, 4 September. Available at: https://www.business-standard.com/economy/news/gst-overhaul-smartphone-prices-unchanged-18-per-cent-tax-125090400788_1.html (Accessed: 13 December 2026).
+
+Central Goods and Services Tax Act 2017 (No. 12 of 2017). New Delhi: Ministry of Law and Justice.
+
+ClearTax (n.d.) *Maintenance services GST rates and SAC code 9987*. Available at: https://cleartax.in/s/maintenance-services-gst-rates-sac-code-9987 (Accessed: 13 December 2026).
 
 Cockburn, A. (2001) *Writing effective use cases*. Boston, MA: Addison-Wesley.
 
@@ -64,6 +71,8 @@ Nielsen, J. (1994b) *Severity ratings for usability problems*. Nielsen Norman Gr
 
 Nielsen, J. and Molich, R. (1990) 'Heuristic evaluation of user interfaces', in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '90)*. New York: ACM, pp. 249-256.
 
+Pallets (n.d.) *Deploy to production*. Flask tutorial. Available at: https://flask.palletsprojects.com/tutorial/deploy/ (Accessed: 13 December 2026).
+
 PayScale (2026) *Average early-career software engineer salary in India*. Available at: https://www.payscale.com/research/IN/Job=Software_Engineer/Salary/3d540d01/Early-Career (Accessed: 8 December 2026).
 
 PhoneMistri (2026) *PhoneMistri: run your phone repair shop from one app*. Available at: https://phonemistri.com (Accessed: 10 December 2026).
@@ -80,9 +89,9 @@ RepairDesk (2026d) *The 3 biggest problems repair shop owners face in 2026*. Rep
 
 RepairShopr (2026) *RepairShopr features*. Available at: https://www.repairshopr.com/features (Accessed: 10 December 2026).
 
-Sommerville, I. (2016) *Software engineering*. 10th edn. Harlow: Pearson.
-
 Snyder, C. (2003) *Paper prototyping: the fast and easy way to design and refine user interfaces*. San Francisco, CA: Morgan Kaufmann.
+
+Sommerville, I. (2016) *Software engineering*. 10th edn. Harlow: Pearson.
 
 SQLite (n.d.) *Appropriate uses for SQLite*. Available at: https://www.sqlite.org/whentouse.html (Accessed: 10 December 2026).
 
@@ -93,3 +102,5 @@ Ubuy India (2026) *Sunydog PT280 58 mm thermal receipt printer, USB and Bluetoot
 Wharton, C., Rieman, J., Lewis, C. and Polson, P. (1994) 'The cognitive walkthrough method: a practitioner's guide', in Nielsen, J. and Mack, R.L. (eds) *Usability inspection methods*. New York: Wiley, pp. 105-140.
 
 Whitten, J.L. and Bentley, L.D. (2007) *Systems analysis and design methods*. 7th edn. New York: McGraw-Hill/Irwin.
+
+Zoho (2025) *GST rate change 2025*. Zoho Books Academy. Available at: https://www.zoho.com/books/academy/in/taxes-and-compliance/gst-rate-change-2025.html (Accessed: 13 December 2026).

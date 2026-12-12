@@ -162,6 +162,8 @@ Figure 4.10: Sketch 10, bill after review: findings P21 to P24.
 | Weeks 8 to 9 | Ishu Raj | Bring the Increment 1 screens in line, including P1 and P7 |
 | Week 9 | Stand-in shop owner | Review Increment 1 at the M4 demo with the same persona and method |
 
+Outcome in Week 4 (13 December 2026): SRS v1.0 settled issues S1 to S12 as business rules (chapter 4, section 4.8.1). Of the candidate changes, the technician filter (P11) and WhatsApp alerts (part of P26) were accepted as change log C7; the tracking link (rest of P26) and photos with a condition checklist (P5) were left for future scope, and the condition notes field now prompts for the usual checks instead (chapter 4, section 4.8.2).
+
 ## C.7 Limitations
 
 - The stand-in is a student playing a shop owner, not a shop owner (risk R5). The review is better at finding problems with the screens than at finding needs the team has not thought of.

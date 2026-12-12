@@ -1,0 +1,31 @@
+@startsalt
+' Figure 6.12: Wireframe: printed job receipt (FR3; BR9, BR10, BR17, BR18). Owner: Ishu Raj. WBS 4.2
+' Added in Week 7 for finding P6 of the paper prototype review (chapter 4, Appendix C).
+' Printed from the browser on the counter printer; the page has no menus when printed.
+title Wireframe: Job receipt (printed)
+{+
+  <b>Shop name</b>
+  Shop address
+  Phone: shop phone number
+  ---
+  { <b>Job receipt RS-2027-0041</b> | . | Received 13/01/2027 10:32 }
+  ---
+  {
+    Customer  | A. Kumar, 98450 12345
+    Device    | Phone, Samsung Galaxy A54, IMEI ending 4411
+    Condition | back scratched; no SIM, no case
+    Fault     | screen cracked
+    <b>Promised by</b> | <b>15/01/2027</b>
+  }
+  ---
+  If the device cannot be repaired, a diagnosis charge of Rs 200.00 applies.
+  <i>(This line reads "No charge if it cannot be repaired" when the owner sets the charge to zero, BR17.)
+  Please bring this receipt when you collect the device. Call the shop to ask about your repair.
+  ---
+  <b>Privacy:</b> We keep your name and phone number to manage your repair and to tell you
+  its status. We delete them 3 years after your last repair. Ask at the counter to see or
+  correct them.
+  ---
+  { Received by: Anita | . | Customer signature: .............................. }
+}
+@endsalt

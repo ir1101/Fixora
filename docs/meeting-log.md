@@ -91,3 +91,124 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 4: 28 December 2026 to 1 January 2027
+
+Agenda:
+
+- Walk through SRS v1.0 (chapter 4): the business rules BR1 to BR22 that settle issues S1 to S12 (section 4.8.1), the measures for NFR1 to NFR8 (section 4.4) and the external interfaces (section 4.4.1)
+- Vote on change log C7: the technician filter (FR6), WhatsApp alerts (FR13), the three candidate changes left for future scope and the reworded Received to Diagnosing trigger, and record the result below
+- Review the acceptance criteria (section 4.9, WBS 6.1) and the testability review (section 4.11.1)
+- Sign off SRS v1.0 (M2: SRS frozen) in the table in chapter 4, section 4.11.2
+- Assign the Week 5 analysis work: context diagram, DFDs, ER diagram and data dictionary (WBS 3.1, 3.2)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
+
+## Week 5: 4 to 8 January 2027
+
+Agenda:
+
+- Walk through the analysis models in chapter 5: the context diagram, DFD level 1 with its balancing table, and DFD level 2 for diagnose and quote (WBS 3.1)
+- Review the ER diagram and data dictionary version 0.2 (WBS 3.2)
+- Vote on change log C8 (InvoiceItem, PurchaseOrderItem and StatusAlert; derived totals no longer stored) and record the result below
+- Assign the Week 6 design work: architecture, class, sequence, activity and state diagrams (WBS 3.3, 4.1)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
+
+## Week 6: 11 to 15 January 2027
+
+Agenda:
+
+- Walk through the activity diagram (chapter 5, section 5.5, WBS 3.3)
+- Review the architecture, class diagram, three sequence diagrams and state diagram (chapter 6, sections 6.1 to 6.4, WBS 4.1); Shravya Sinha checks the class diagram against the ER diagram and data dictionary (risk R2)
+- Assign the Week 7 work: database schema, wireframes, component and deployment diagrams, and the design review (WBS 4.2 to 4.4)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
+
+## Week 7: 18 to 22 January 2027
+
+Agenda:
+
+- Walk through the normalisation steps and the schema (chapter 6, section 6.5, `docs/design/rsms-schema.sql`, WBS 4.2), including the physical design decisions: money in paise, triggers that keep the status history and issued bills unchanged
+- Review the six wireframes against the paper prototype findings (section 6.6) and the component and deployment diagrams (section 6.7, WBS 4.3)
+- Go through the design review findings D1 to D12 (section 6.8, WBS 4.4) and the data dictionary version 0.3 changes
+- Vote on M3 (design frozen) and sign the table in section 6.8
+- Assign the Week 8 work: findings D1 to D4 and D10 to D12 in the Increment 1 code, function points and COCOMO, risk register update (WBS 1.2, 5.1, 5.2.1)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |

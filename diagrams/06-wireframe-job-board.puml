@@ -1,19 +1,32 @@
 @startsalt
-' Figure 6.8: Wireframe: job board screen (FR4, FR5, FR6). Owner: Ishu Raj. WBS 4.2
-title Job board
+' Figure 6.8: Wireframe: job board and job page (FR4, FR5, FR6; BR6, BR7, BR8). Owner: Ishu Raj. WBS 4.2
+' From sketch 4 (Figure 4.4) after the stand-in review (findings P7 to P11), with the SRS v1.0
+' decisions applied: technician filter (change log C7), sort by promised date, Late mark.
+' Today is 13/01/2027 in the example.
+title Wireframe: Job board and job page
 {+
-  <b>RSMS | <b>Job board | New job | Search | Log out
+  { <b>RSMS</b> | . | New job | . | <b>Job board</b> | . | Parts | . | Anita (Front desk) | [Log out] }
   ---
-  { Search | "Job number or phone " | Status | ^All^ | [Search] }
+  { Search | "job no. or phone    " | Status | ^All open^ | Technician | ^All^ | [Search] }
+  { [Late (1)] | [Due today (1)] | [ ] Show closed jobs | <i>sorted by promised date, earliest first }
   ---
   {#
-    <b>Job number | <b>Customer | <b>Device | <b>Status | <b>Technician | <b>Promised | <b>Action
-    RS-2027-0001 | A. Kumar | Galaxy A54 | Diagnosing | Ravi | 15/01 | [Update]
-    RS-2027-0002 | S. Iyer | ThinkPad E14 | Awaiting parts | Meena | 17/01 | [Update]
-    RS-2027-0003 | P. Shah | iPhone 13 | Ready for pickup | Ravi | 14/01 | [Update]
+    <b>Job no. | <b>Customer | <b>Device | <b>Status | <b>Technician | <b>Promised
+    RS-2027-0035 | P. Shah, 98xxx xx210 | iPhone 13 | Testing | Ravi | <b>11/01 LATE
+    RS-2027-0038 | S. Iyer, 97xxx xx876 | ThinkPad E14 | Awaiting parts | Meena | <b>13/01 today
+    RS-2027-0041 | A. Kumar, 98450 12345 | Galaxy A54 | Received | not assigned | 15/01
   }
+  <i>Select a job number to open its job page
   ---
-  <b>Update status: RS-2027-0001
-  { New status | ^Quote sent^Returned unrepaired^ | Note | "              " | [Save] }
+  { <b>Job page: RS-2027-0041</b> | A. Kumar, 98450 12345 | Samsung Galaxy A54 | <b>Received</b> }
+  { Fault | screen cracked | Promised | 15/01/2027 | [Print receipt] }
+  { Technician | ^Ravi (4 open jobs)^ | [Assign] | <i>owner or front desk; not at Testing or later (BR6) }
+  { Move to | ^Diagnosing^ | <i>only the next statuses the state diagram allows }
+  { Note | "                              " | [Save] }
+  <i>A note is required to go back from Testing to In repair, or to Returned unrepaired (BR7)
+  {#
+    <b>When | <b>From | <b>To | <b>By | <b>Note
+    13/01 10:32 | . | Received | Anita | Job card created
+  }
 }
 @endsalt

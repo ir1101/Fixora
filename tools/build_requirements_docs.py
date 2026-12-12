@@ -46,6 +46,8 @@ _auto_table = base.add_table
 
 def add_table(doc, headers, rows, size=9.5, writing_space=False, widths=None):
     widths = widths or WIDTHS.get(tuple(headers[:2]))
+    if widths and len(widths) != len(headers):
+        widths = None  # the table has changed shape since Week 3: use automatic widths
     table = _auto_table(doc, headers, rows, size=size, writing_space=writing_space, widths=widths)
     # Copy the cell widths into the table grid, which fixed-layout tables are drawn from.
     cells = table.rows[0].cells
