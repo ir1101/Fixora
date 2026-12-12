@@ -18,7 +18,7 @@ To write in Week 12: what was delivered against the five objectives, and how the
 
 ## 10.2 Lessons learned
 
-To write in Week 12. Include how well the RAD model worked: the weekly shop owner reviews and the fixed timeboxes.
+To write in Week 12. Include how well the RAD model worked: the weekly prototype reviews with a stand-in shop owner, and the fixed timeboxes.
 
 ## 10.3 Future scope
 
@@ -30,6 +30,8 @@ To write in Week 12. Include how well the RAD model worked: the weekly shop owne
 
 Boehm, B.W. (1981) *Software engineering economics*. Englewood Cliffs, NJ: Prentice-Hall.
 
+Counterpoint Research (2025) *Survey: 4 in 10 India smartphone consumers require repeat visits for repairs*. Available at: https://counterpointresearch.com/en/insights/survey-4-in-10-india-smartphone-consumers-require-repeat-visits%20for-repairs (Accessed: 10 December 2026).
+
 Fast2SMS (2026) *Bulk SMS pricing*. Available at: https://www.fast2sms.com/pricing (Accessed: 10 December 2026).
 
 Government of India (2017) *Central Goods and Services Tax Rules, 2017*. New Delhi: Ministry of Finance.
@@ -37,6 +39,8 @@ Government of India (2017) *Central Goods and Services Tax Rules, 2017*. New Del
 Government of India (2023) *The Digital Personal Data Protection Act, 2023* (No. 22 of 2023). New Delhi: Ministry of Law and Justice.
 
 IEEE (1998) *IEEE recommended practice for software requirements specifications* (IEEE Std 830-1998). New York: IEEE.
+
+IIBA (International Institute of Business Analysis) (2015) *A guide to the business analysis body of knowledge (BABOK guide)*. 3rd edn. Toronto: International Institute of Business Analysis.
 
 IndiaMART (2026) *Hoin H58 thermal receipt printer, 58 mm, USB*. Available at: https://m.indiamart.com/optimajaipur/thermal-receipt-printer.html (Accessed: 10 December 2026).
 
@@ -46,18 +50,32 @@ MeitY (Ministry of Electronics and Information Technology) (2025) *Digital Perso
 
 Message Central (2026) *A2P SMS pricing in India*. Available at: https://www.messagecentral.com/blog/a2p-sms-pricing-india (Accessed: 10 December 2026).
 
+The News Minute (2026) 'Why Hyderabad's IT, household repair shops have become bad at fixing your devices: study', *The News Minute*, 22 March. Available at: https://www.thenewsminute.com/telangana/why-hyderabads-it-household-repair-shops-have-become-bad-at-fixing-your-devices-study (Accessed: 10 December 2026).
+
+Nielsen, J. and Molich, R. (1990) 'Heuristic evaluation of user interfaces', in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '90)*. New York: ACM, pp. 249-256.
+
 PayScale (2026) *Average early-career software engineer salary in India*. Available at: https://www.payscale.com/research/IN/Job=Software_Engineer/Salary/3d540d01/Early-Career (Accessed: 8 December 2026).
+
+PhoneMistri (2026) *PhoneMistri: run your phone repair shop from one app*. Available at: https://phonemistri.com (Accessed: 10 December 2026).
 
 Pressman, R.S. and Maxim, B.R. (2020) *Software engineering: a practitioner's approach*. 9th edn. New York: McGraw-Hill Education.
 
-RepairDesk (2026) *Pricing*. Available at: https://repairdesk.co/pricing (Accessed: 10 December 2026).
+RepairDesk (2026a) *Pricing*. Available at: https://repairdesk.co/pricing (Accessed: 10 December 2026).
+
+RepairDesk (2026b) *Repair ticket management software*. Available at: https://repairdesk.co/feature/repair-ticket-management (Accessed: 10 December 2026).
+
+RepairDesk (2026c) *Why customers need real-time repair status updates*. RepairDesk blog, 12 June. Available at: https://blog.repairdesk.co/2026/06/12/why-customers-need-real-time-repair-status-updates/ (Accessed: 10 December 2026).
+
+RepairDesk (2026d) *The 3 biggest problems repair shop owners face in 2026*. RepairDesk blog, 14 May. Available at: https://blog.repairdesk.co/2026/05/14/the-3-biggest-problems-repair-shop-owners-face-in-2026/ (Accessed: 10 December 2026).
+
+RepairShopr (2026) *RepairShopr features*. Available at: https://www.repairshopr.com/features (Accessed: 10 December 2026).
 
 Sommerville, I. (2016) *Software engineering*. 10th edn. Harlow: Pearson.
 
 SQLite (n.d.) *Appropriate uses for SQLite*. Available at: https://www.sqlite.org/whentouse.html (Accessed: 10 December 2026).
 
-Ubuy India (2026) *Sunydog PT280 58 mm thermal receipt printer, USB and Bluetooth*. Available at: https://www.ubuy.co.in/product/JV8HFCT30-receipt-printer-portable-58mm-receipt-thermal-printer-2-inches-mini-mobile-pocket-printers-with-1-thermal-paper-roll-usb-wireless-bt-connection (Accessed: 10 December 2026).
+Toxics Link (2026) *Why is India not repairing?* [Press release], 19 March. New Delhi: Toxics Link. Available at: https://toxicslink.org/wp-content/uploads/2026/03/Press%20Release%20Electronic%20Repair.pdf (Accessed: 10 December 2026).
 
-Weefix (2026) *Weefix repair shop software*. SourceForge. Available at: https://sourceforge.net/software/product/Weefix (Accessed: 10 December 2026).
+Ubuy India (2026) *Sunydog PT280 58 mm thermal receipt printer, USB and Bluetooth*. Available at: https://www.ubuy.co.in/product/JV8HFCT30-receipt-printer-portable-58mm-receipt-thermal-printer-2-inches-mini-mobile-pocket-printers-with-1-thermal-paper-roll-usb-wireless-bt-connection (Accessed: 10 December 2026).
 
 Whitten, J.L. and Bentley, L.D. (2007) *Systems analysis and design methods*. 7th edn. New York: McGraw-Hill/Irwin.

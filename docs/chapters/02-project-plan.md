@@ -8,14 +8,14 @@ Source: `docs/project-plan.md`. Change the plan first, then this chapter.
 
 ## 2.1 Life cycle model: Rapid Application Development (RAD)
 
-Changed from Incremental to RAD on 9 December 2026 at the team's request (change log C1). Prototype construction started early, in Week 1 (change log C3); the weekly shop owner reviews from Week 5 refine the working build.
+Changed from Incremental to RAD on 9 December 2026 at the team's request (change log C1). Prototype construction started early, in Week 1 (change log C3); the weekly prototype reviews from Week 5 refine the working build. The project uses no field work: nobody visits a repair shop, and a team member stands in for the shop owner (change log C4, C5).
 
-The team uses RAD: it plans the requirements quickly with the shop owner, designs the system with working prototypes the owner reviews every week, builds in fixed timeboxes, then cuts over. The whole system is still analysed and designed on paper, because the documentation carries the marks.
+The team uses RAD: it plans the requirements quickly from published research, designs the system with working prototypes that a stand-in shop owner reviews every week, builds in fixed timeboxes, then cuts over. The whole system is still analysed and designed on paper, because the documentation carries the marks.
 
 Why it fits:
 
 - The deadline is fixed at 12 weeks. RAD fixes time in timeboxes and cuts scope instead of letting dates slip.
-- The shop owner sees working screens from Week 5, not Week 9, so mistakes in the job card and search flows show up while they are still cheap to fix.
+- Working screens are reviewed from Week 5, not Week 9, so mistakes in the job card and search flows show up while they are still cheap to fix.
 - The system splits into modules (job cards, customers, login, parts, billing, reports) that pairs can build in parallel.
 - Free tools with ready-made parts (Python, Flask, its template engine and SQLite) make fast construction possible.
 - It keeps two ideas from other models: the Week 3 paper prototype, and test cases written beside each requirement, from the V-model.
@@ -24,8 +24,8 @@ Why it fits:
 
 | Phase | Weeks | Work | Milestones |
 | --- | --- | --- | --- |
-| Requirements planning | 1 to 4 | Plan, feasibility study, requirements workshop with the shop owner, use cases, SRS | M1 plan agreed, M2 SRS frozen |
-| User design | 3 to 7 | Paper prototype in Week 3; analysis and design models; working prototype of the core flows from Week 5, reviewed with the shop owner each week | M3 design frozen |
+| Requirements planning | 1 to 4 | Plan, feasibility study, requirements workshop within the team, based on the Week 2 research, use cases, SRS | M1 plan agreed, M2 SRS frozen |
+| User design | 3 to 7 | Paper prototype in Week 3; analysis and design models; working prototype of the core flows from Week 5, reviewed each week by a stand-in shop owner | M3 design frozen |
 | Construction | 8 to 10 | Timebox 1 finishes the core flows; Timebox 2 only if the team is ahead; testing and defect fixes | M4 prototype demo |
 | Cutover | 11 to 12 | Final tests, user manual, quality and maintenance chapters, final document and demo | M5 final upload |
 
@@ -43,7 +43,7 @@ RAD has four known weak points. Each one has a response in this project.
 
 | Weak point | Response in this project |
 | --- | --- |
-| Needs users available full time | A 30-minute prototype review with the shop owner each week from Week 5; a teammate role-plays the owner as a fallback (risk R5) |
+| Needs users available full time | The project uses no field work, so no real user takes part (change log C5). A team member who did not build the screen acts as the shop owner in a 30-minute review each week from Week 5, works through the use cases with a shop owner persona drawn from the Week 2 research, and checks the screens against usability heuristics (Nielsen and Molich, 1990). What a stand-in cannot catch is risk R5 |
 | Needs reusable components and strong tools | Python, Flask, its template engine and SQLite; free diagram tools |
 | Speed can weaken documentation and design | The full analysis and design are still documented, the design is frozen at M3, and every name comes from the data dictionary (risk R8) |
 | Suits only systems that split into modules | The size table already splits RSMS into nine modules |
@@ -52,12 +52,12 @@ RAD has four known weak points. Each one has a response in this project.
 
 | Model | Fit | Reason |
 | --- | --- | --- |
-| RAD | Chosen | Fixed timeboxes protect the deadline; weekly prototype reviews with the shop owner settle the screens early |
-| Incremental | Partial | Core first with a fallback, but the owner sees nothing working until Week 9, too late to change the design |
+| RAD | Chosen | Fixed timeboxes protect the deadline; weekly prototype reviews settle the screens early |
+| Incremental | Partial | Core first with a fallback, but nothing working is reviewed until Week 9, too late to change the design |
 | Waterfall | Partial | Clear phases suit a document-led project, but one delivery at the end leaves no fallback if time runs out |
 | V-model | Partial | Strong test planning, borrowed here, but built for safety-critical systems with fixed requirements |
 | Prototyping | Partial | Good for settling screens, and RAD's user design phase uses it, but on its own it gives no timeboxes or cutover |
-| Agile (Scrum) | Partial | Workable, but needs sprint meetings and a product owner that a busy shop owner and a part-time team cannot keep up |
+| Agile (Scrum) | Partial | Workable, but needs sprint meetings and a product owner every sprint, which a part-time team cannot keep up |
 | Spiral | Poor | Formal risk analysis on every loop suits large, high-risk projects, not a 12-week student project |
 
 ## 2.2 Project parameters
@@ -107,7 +107,7 @@ Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, an
 
 Figure 2.1: WBS chart (`diagrams/png/02-wbs.png`; PlantUML source `diagrams/02-wbs.puml`).
 
-The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. The weeks are the agreed baseline; 5.1 and 5.2.1 to 5.2.3 started early, in Week 1 (change log C3), and their baseline weeks (5 to 9) are spent on shop owner reviews and refinement. The Phase One submission (`docs/phase-1/`) holds the WBS document with the WBS dictionary and the Gantt chart workbook. The full table with deliverables is in `docs/project-plan.md`.
+The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (5.2.1 to 5.2.3) under the prototype build. The weeks are the agreed baseline; 5.1 and 5.2.1 to 5.2.3 started early, in Week 1 (change log C3), and their baseline weeks (5 to 9) are spent on prototype reviews and refinement. The Phase One submission (`docs/phase-1/`) holds the WBS document with the WBS dictionary and the Gantt chart workbook. The full table with deliverables is in `docs/project-plan.md`.
 
 | WBS ID | Area | Lead | Weeks |
 | --- | --- | --- | --- |
@@ -129,12 +129,12 @@ Figure 2.3: Activity network (`diagrams/02-activity-network.puml`). The critical
 | Week | RAD phase | Work | Deliverable |
 | --- | --- | --- | --- |
 | 1 | Requirements planning | Form the team, agree topic and roles, choose the life cycle model, first-cut estimates | Project plan v0.1 (M1: plan agreed) |
-| 2 | Requirements planning | Feasibility study; interview two repair shops | Feasibility report, interview notes |
+| 2 | Requirements planning | Feasibility study; secondary research on existing repair shop software and published studies (change log C4) | Feasibility report, secondary research notes |
 | 3 | Requirements planning, user design | Use cases and user stories; paper prototype of five screens | Use case list, screen sketches |
 | 4 | Requirements planning | SRS in IEEE 830 structure with MoSCoW priorities; start traceability matrix | SRS v1.0 (M2: SRS frozen) |
-| 5 | User design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; prototype environment; prototype iteration 1 (create a job card) reviewed with the shop owner | Analysis chapter, prototype iteration 1 |
-| 6 | User design | Architecture; use case, class, sequence, activity and state diagrams; prototype iteration 2 (update status) reviewed with the shop owner | Design chapter draft, prototype iteration 2 |
-| 7 | User design | Database schema, wireframes, component and deployment diagrams; prototype iteration 3 (search) reviewed with the shop owner; design review | Design chapter v1.0 (M3: design frozen) |
+| 5 | User design | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary; prototype environment; prototype iteration 1 (create a job card) reviewed by the stand-in shop owner | Analysis chapter, prototype iteration 1 |
+| 6 | User design | Architecture; use case, class, sequence, activity and state diagrams; prototype iteration 2 (update status) reviewed by the stand-in shop owner | Design chapter draft, prototype iteration 2 |
+| 7 | User design | Database schema, wireframes, component and deployment diagrams; prototype iteration 3 (search) reviewed by the stand-in shop owner; design review | Design chapter v1.0 (M3: design frozen) |
 | 8 | Construction (Timebox 1) | Finish the core flows against the frozen design; function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter |
 | 9 | Construction (Timebox 1) | Finish the core prototype; test plan; black-box test cases | Prototype (M4: demo), test plan |
 | 10 | Construction | Run tests, fix defects, basis path testing; Timebox 2 features only if ahead | Test report |
@@ -147,11 +147,11 @@ The rule that matters most: cut scope, never the deadline.
 
 | Constraint | Main threat | How the plan protects it |
 | --- | --- | --- |
-| Scope | The shop owner keeps adding features, and the full system is too big for 12 weeks | MoSCoW priorities, SRS frozen at Week 4, change log, prototype limited to Timebox 1 |
+| Scope | Features seen in existing products keep being added, and the full system is too big for 12 weeks | MoSCoW priorities, SRS frozen at Week 4, change log, prototype limited to Timebox 1 |
 | Time | Exams and other deadlines eat into weeks | Fixed RAD timeboxes, five milestones, Week 11 as a buffer, weekly check-ins, Timebox 2 dropped before any date slips |
 | Cost | No cash budget | Free tools only; full-system cost estimated on paper with COCOMO |
 | Staff | Uneven skills and availability | Roles matched to strengths, an owner and a reviewer for every chapter |
-| Resources | Limited lab hours, laptops and shop-owner time | Agenda before each lab session, two booked shop visits, diagrams reused across chapters |
+| Resources | Limited lab hours and laptops; no access to a real repair shop | Agenda before each lab session, published research and a stand-in shop owner in place of field work (change log C4, C5), diagrams reused across chapters |
 
 ## 2.7 Working practice
 

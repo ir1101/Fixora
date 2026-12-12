@@ -11,7 +11,7 @@ The marks go to documentation, design and analysis. The code is a small prototyp
 | Item | Decision |
 | --- | --- |
 | Life cycle model | RAD: requirements planning, user design, construction, cutover |
-| Timebox 1 (core) | Prototype iterations in Weeks 5 to 7, reviewed weekly with the shop owner; finished in Weeks 8 to 9 |
+| Timebox 1 (core) | Prototype iterations in Weeks 5 to 7, reviewed weekly by a stand-in shop owner (a team member); finished in Weeks 8 to 9 |
 | Timebox 2 (quotes, parts, billing) | Designed in full; built only if the team is ahead |
 | Timebox 3 (warranty, alerts, price-change flags, reports) | Designed and documented only |
 | Prototype stack | Python, Flask and SQLite |
@@ -39,7 +39,7 @@ docs/
   data-dictionary.md       every entity and attribute name, used everywhere
   change-log.md            agreed scope changes
   meeting-log.md           weekly lab check-ins
-  feasibility/             Week 2: interview guide, notes template, feasibility report and visit pack (Word)
+  feasibility/             Week 2: secondary research notes and the feasibility report (Word)
 diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document

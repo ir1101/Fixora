@@ -63,5 +63,5 @@ The Repair Shop Management System (RSMS), product name Fixora, replaces paper jo
 
 ## To do
 
-- [ ] Add findings from the Week 2 shop interviews to the background.
+- [ ] Add findings from the Week 2 secondary research (chapter 3, Appendix A) to the background.
 - [ ] Final check against the template headings in Week 12.
