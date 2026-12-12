@@ -1,0 +1,38 @@
+@startsalt
+' Figure 4.2: Paper prototype, sketch 2 (after review): new job screen (FR2, FR3, FR5). Owner: Ishu Raj. WBS 2.2
+' Changes after the stand-in review: findings P1 to P4 (chapter 4, Appendix C).
+!option handwritten true
+title Sketch 2: New job (after review)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>New job</b> | . | Parts | . | Log out }
+  ---
+  <b>Customer
+  {
+    Phone * | "98450 12345     " | [Find]
+    .       | <i>Returning customer: A. Kumar, 2 earlier jobs | .
+    Name *  | "A. Kumar        " | .
+    Email   | "                " | .
+  }
+  ---
+  <b>Device
+  {
+    Earlier device | ^Galaxy A54, IMEI ending 4411^ | [New device]
+    Type *         | ^Phone^ | .
+    Brand *        | "Samsung         " | .
+    Model *        | "Galaxy A54      " | .
+    IMEI or serial | "...4411         " | .
+    Condition      | "back scratched  " | .
+    Unlock code    | <i>never written here (SRS to decide) | .
+  }
+  ---
+  <b>Job
+  {
+    Fault *         | "screen cracked  " | .
+    Promised date * | "16/12/2026      " | { [Today] | [Tomorrow] | [+3 days] }
+    Technician      | ^Ravi (4 open jobs)^ | .
+  }
+  ---
+  <i>* required
+  { [Cancel] | [Save and print receipt] }
+}
+@endsalt

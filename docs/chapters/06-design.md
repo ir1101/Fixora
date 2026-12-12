@@ -63,7 +63,7 @@ To do: one table per entity with keys and constraints, and a short note on each 
 
 ## 6.6 User interface
 
-Wireframes for five key screens (Ishu Raj, WBS 4.2):
+Wireframes for five key screens (Ishu Raj, WBS 4.2). They start from the Week 3 paper prototype after its stand-in review (chapter 4, Appendix C, Figures 4.2, 4.4, 4.6, 4.8 and 4.10). In Week 7, apply the review actions marked for the wireframes and add a wireframe of the receipt (finding P6).
 
 | Figure | Screen | File |
 | --- | --- | --- |

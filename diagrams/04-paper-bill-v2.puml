@@ -1,0 +1,28 @@
+@startsalt
+' Figure 4.10: Paper prototype, sketch 10 (after review): bill (FR11, FR12). Owner: Ishu Raj. WBS 2.2
+' Changes after the stand-in review: findings P21 to P24 (chapter 4, Appendix C).
+!option handwritten true
+title Sketch 10: Bill (after review)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>Bill</b> | . | Log out }
+  ---
+  <b>Tax invoice</b>. Shop name, address and GSTIN (from the owner's settings)
+  { Invoice no. INV-2026-0012 | . | Date 12/12/2026 | . | Job RS-2026-0035 }
+  Customer: P. Shah, 98xxx xx210
+  ---
+  {#
+    <b>Item | <b>HSN or SAC | <b>Qty | <b>Taxable (Rs) | <b>CGST 9% | <b>SGST 9% | <b>Amount (Rs)
+    iPhone 13 battery | (code) | 1 | 2,100 | 189 | 189 | 2,478
+    Repair labour | (code) | . | 500 | 45 | 45 | 590
+    <b>Total | . | . | <b>2,600 | <b>234 | <b>234 | <b>3,068
+  }
+  <i>Matches the approved quote
+  ---
+  { Payment 1 | ^UPI^ | "2,000   " | . }
+  { Payment 2 | ^Cash^ | "1,068   " | [Add payment] }
+  { Warranty | ^90 days^ | <i>ends 12/03/2027; terms printed on the bill }
+  ---
+  { [Back] | [Check and issue bill] }
+  <i>The next step shows the total and payments again. An issued bill cannot be deleted
+}
+@endsalt

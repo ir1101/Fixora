@@ -1,0 +1,26 @@
+@startsalt
+' Figure 4.8: Paper prototype, sketch 8 (after review): parts stock (FR8, FR10, FR14). Owner: Ishu Raj. WBS 2.2
+' Changes after the stand-in review: findings P17 to P20 (chapter 4, Appendix C).
+!option handwritten true
+title Sketch 8: Parts stock (after review)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>Parts</b> | . | Reports | . | Log out }
+  ---
+  { Part | "            " | Supplier | ^All^ | [] Low stock only | [Search] | [Add part] }
+  ---
+  {#
+    <b>Part | <b>Supplier | <b>Price (Rs) | <b>In stock | <b>Reserved | <b>Free | <b>Reorder at | . | .
+    iPhone 13 battery | Mobile Spares Co | 2,100 | 1 | 1 | 0 | 2 | <b>LOW | [Edit]
+    E14 keyboard | Laptop Parts Hub | 1,800 | 0 | 0 | 0 | 1 | <b>LOW | [Edit]
+    Galaxy A54 screen | Mobile Spares Co | 4,200 | 5 | 1 | 4 | 2 | . | [Edit]
+  }
+  <i>Free = in stock minus reserved. LOW = free stock at or below the reorder level
+  ---
+  { [Receive stock] | [Reorder list by supplier] }
+  ---
+  <b>Edit price: Galaxy A54 screen
+  { New price (Rs) | "4,600   " | <i>was 4,200 }
+  <i>2 sent quotes use this part. Saving flags them for a new price (FR14)
+  { [Cancel] | [Save price] }
+}
+@endsalt

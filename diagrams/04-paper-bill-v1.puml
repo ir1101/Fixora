@@ -1,0 +1,22 @@
+@startsalt
+' Figure 4.9: Paper prototype, sketch 9 (as reviewed): bill (FR11, FR12). Owner: Ishu Raj. WBS 2.2
+!option handwritten true
+title Sketch 9: Bill (as reviewed)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>Bill</b> | . | Log out }
+  ---
+  Bill INV-0012, job RS-2026-0035, P. Shah
+  ---
+  {#
+    <b>Item | <b>Amount
+    iPhone 13 battery x 1 | 2,100
+    Labour | 500
+    GST 18% | 468
+    <b>Total | <b>3,068
+  }
+  ---
+  { Paid by | ^Cash^ | Amount | "3,068   " }
+  { Warranty | "90 days     " }
+  { [Cancel] | [Record payment and print bill] }
+}
+@endsalt

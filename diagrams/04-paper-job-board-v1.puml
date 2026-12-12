@@ -1,0 +1,20 @@
+@startsalt
+' Figure 4.3: Paper prototype, sketch 3 (as reviewed): job board (FR4, FR5, FR6). Owner: Ishu Raj. WBS 2.2
+!option handwritten true
+title Sketch 3: Job board (as reviewed)
+{+
+  { <b>Fixora</b> | . | <b>Job board</b> | . | New job | . | Parts | . | Log out }
+  ---
+  { Search | "job no. or phone  " | Status | ^All^ | [Search] }
+  ---
+  {#
+    <b>Job no. | <b>Customer | <b>Device | <b>Status | <b>Technician | <b>Promised | .
+    RS-2026-0041 | A. Kumar | Galaxy A54 | Received | - | 16/12 | [Update]
+    RS-2026-0038 | S. Iyer | ThinkPad E14 | Awaiting parts | Meena | 13/12 | [Update]
+    RS-2026-0035 | P. Shah | iPhone 13 | Testing | Ravi | 11/12 | [Update]
+  }
+  ---
+  <b>Update status
+  { New status | ^Diagnosing^ | Note | "            " | [Save] }
+}
+@endsalt

@@ -1,0 +1,33 @@
+@startsalt
+' Figure 4.1: Paper prototype, sketch 1 (as reviewed): new job screen (FR2, FR3, FR5). Owner: Ishu Raj. WBS 2.2
+!option handwritten true
+title Sketch 1: New job (as reviewed)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>New job</b> | . | Parts | . | Log out }
+  ---
+  <b>Customer
+  {
+    Phone | "98xxxxxxxx      " | [Find]
+    Name  | "                " | .
+    Email | "                " | .
+  }
+  ---
+  <b>Device
+  {
+    Type           | ^Phone^
+    Brand          | "                "
+    Model          | "                "
+    IMEI or serial | "                "
+    Condition      | "                "
+  }
+  ---
+  <b>Job
+  {
+    Fault         | "                "
+    Promised date | "dd/mm/yyyy      "
+    Technician    | ^Not assigned^
+  }
+  ---
+  { [Cancel] | [Save and print receipt] }
+}
+@endsalt

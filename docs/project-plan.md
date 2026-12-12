@@ -233,7 +233,7 @@ Each area maps to one or two chapters of the final document, so a finished area 
 | 8.2 | Consistency check | Names, figures and references checked across chapters | All | 12 |
 | 8.3 | Presentation and final upload | Slides, rehearsal, identical upload by every member (M5) | Ishu Raj with all members | 12 |
 
-The weeks above are the agreed baseline. WBS 5.1 and 5.2.1 to 5.2.3 started early: the environment and all three flows were built in Week 1 (change log C3). In their baseline weeks (8 and 9) the code is checked against the frozen design and finished, and the stand-in shop owner reviews Increment 1 at the M4 demo in Week 9.
+The weeks above are the agreed baseline. WBS 2.1 and 2.2 were finished ahead of their baseline weeks, by 12 December 2026, and their weeks stay as planned. WBS 5.1 and 5.2.1 to 5.2.3 started early: the environment and all three flows were built in Week 1 (change log C3). In their baseline weeks (8 and 9) the code is checked against the frozen design and finished, and the stand-in shop owner reviews Increment 1 at the M4 demo in Week 9.
 
 ## 12-week schedule
 
@@ -243,9 +243,9 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 
 | Week | Work | Deliverable | Owner | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Form the team, agree topic and roles, choose the life cycle model, make first-cut size, budget and duration estimates | Project plan v0.1 (M1: plan agreed) | Parth Bagwe with all members | Not started |
-| 2 | Feasibility study (technical, economic, operational, schedule, legal); secondary research on existing repair shop software and published studies, in place of shop visits (change log C4) | Feasibility report, secondary research notes | Aruhi Sharma, Samriddhi Shaw | Not started |
-| 3 | Use cases and user stories; paper prototype of five key screens; check them against a shop owner persona drawn from the Week 2 research | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Not started |
+| 1 | Form the team, agree topic and roles, choose the life cycle model, make first-cut size, budget and duration estimates | Project plan v0.1 (M1: plan agreed) | Parth Bagwe with all members | Plan drafted; the M1 vote is to be recorded in the meeting log |
+| 2 | Feasibility study (technical, economic, operational, schedule, legal); secondary research on existing repair shop software and published studies, in place of shop visits (change log C4) | Feasibility report, secondary research notes | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (feasibility report v0.3, 12 December 2026); team review at the Week 2 check-in |
+| 3 | Use cases and user stories; paper prototype of five key screens; check them against a shop owner persona drawn from the Week 2 research | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Done ahead of the baseline (12 December 2026): chapter 4, sections 4.5 to 4.8 and Appendices B and C; team review at the Week 3 check-in |
 | 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Not started |
 | 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Not started |
 | 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Not started |
@@ -304,7 +304,7 @@ These 23 requirements give the SRS a head start; confirm or change them after th
 
 Will not have this time: online payments, more than one branch and a customer mobile app.
 
-**Non-functional requirements** (targets to confirm with the shop)
+**Non-functional requirements** (targets set by the team; no published source confirms them, chapter 3, section 3.8)
 
 | ID | Type | Requirement |
 | --- | --- | --- |
@@ -326,7 +326,7 @@ The document needs 16 diagrams and models; tick each one off once it is drawn an
 - [ ] DFD level 2 for the diagnose and quote process
 - [ ] ER diagram: Customer, Device, JobCard, Staff, Quote, QuoteItem, Part, Supplier, PurchaseOrder, Invoice, Payment, Warranty, StatusLog
 - [ ] Data dictionary for every entity and attribute
-- [ ] Use case diagram: six actors and about 12 use cases, with include and extend links (create job card includes print receipt)
+- [ ] Use case diagram: six actors and 15 use cases, with include and extend links (create job card includes print receipt); the owner specialises front desk and technician
 - [ ] Class diagram with attributes, methods and multiplicities (one customer owns many devices; one device has many job cards)
 - [ ] Three sequence diagrams: create a job card; prepare and approve a quote with part reservation; bill and deliver
 - [ ] Activity diagram with swimlanes for front desk, technician, owner and customer
@@ -408,6 +408,8 @@ Boehm, B.W. (1981) *Software engineering economics*. Englewood Cliffs, NJ: Prent
 IEEE (1998) *IEEE recommended practice for software requirements specifications* (IEEE Std 830-1998). New York: IEEE.
 
 ISO/IEC/IEEE (2018) *ISO/IEC/IEEE 29148:2018 Systems and software engineering: life cycle processes: requirements engineering*. Geneva: International Organization for Standardization.
+
+Nielsen, J. and Molich, R. (1990) 'Heuristic evaluation of user interfaces', in *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '90)*. New York: ACM, pp. 249-256.
 
 PayScale (2026) *Average early-career software engineer salary in India*. Available at: https://www.payscale.com/research/IN/Job=Software_Engineer/Salary/3d540d01/Early-Career (Accessed: 8 December 2026).
 

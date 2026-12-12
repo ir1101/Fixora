@@ -1,0 +1,31 @@
+@startsalt
+' Figure 4.6: Paper prototype, sketch 6 (after review): quote (FR7, FR9). Owner: Ishu Raj. WBS 2.2
+' Changes after the stand-in review: findings P12 to P16 (chapter 4, Appendix C).
+!option handwritten true
+title Sketch 6: Quote (after review)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>Quote</b> | . | Log out }
+  ---
+  RS-2026-0041, Galaxy A54, screen cracked. Prepared by Ravi (technician)
+  ---
+  {#
+    <b>Part | <b>Free | <b>Qty | <b>Price (Rs) | <b>Total (Rs)
+    Galaxy A54 screen | 4 | "1 " | 4,200 | 4,200
+    A54 back glass | <b>0, to order | "1 " | 650 | 650
+    ^Add part^ | . | . | . | .
+  }
+  {
+    Labour (Rs)          | "800       " | .
+    Total before GST     | 5,650 | .
+    GST at 18%           | 1,017 | .
+    <b>Customer pays</b> | <b>6,667</b> | .
+    Valid until          | "19/12/2026" | <i>7 days unless changed
+  }
+  <i>One part is not in stock, so on approval the job goes to Awaiting parts
+  { [Save draft] | [Send quote] }
+  ---
+  <b>After the quote is sent (front desk)
+  { [Customer approved] | [Customer rejected] }
+  { How they answered | "phone call, 2:15 pm  " | <i>kept as the status note }
+}
+@endsalt

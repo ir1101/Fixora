@@ -1,6 +1,8 @@
 @startuml
 ' Figure 5.4: Use case diagram. Owner: Aruhi Sharma. WBS 3.3
-' Six actors, about 12 use cases. Create job card includes print receipt.
+' Six actors, 15 use cases. Create job card includes print receipt.
+' The owner specialises front desk and technician: in a small shop the owner covers the counter
+' and the bench (paper prototype review finding P25, chapter 4 section 4.2.2).
 title RSMS use case diagram
 left to right direction
 
@@ -29,15 +31,16 @@ rectangle "Repair Shop Management System" {
   usecase "UC15 View owner reports" as UC15
 }
 
+Owner --|> FrontDesk
+Owner --|> Technician
+
 FrontDesk --> UC1
 Technician --> UC1
-Owner --> UC1
 
 FrontDesk --> UC2
 FrontDesk --> UC3
 Customer --> UC3
 FrontDesk --> UC5
-Owner --> UC5
 Technician --> UC6
 FrontDesk --> UC6
 FrontDesk --> UC7

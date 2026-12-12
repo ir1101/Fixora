@@ -1,0 +1,26 @@
+@startsalt
+' Figure 4.5: Paper prototype, sketch 5 (as reviewed): quote (FR7, FR9). Owner: Ishu Raj. WBS 2.2
+!option handwritten true
+title Sketch 5: Quote (as reviewed)
+{+
+  { <b>Fixora</b> | . | Job board | . | <b>Quote</b> | . | Log out }
+  ---
+  RS-2026-0041, Galaxy A54, screen cracked
+  ---
+  {#
+    <b>Part | <b>Free | <b>Qty | <b>Price | <b>Total
+    Galaxy A54 screen | 4 | "1 " | 4,200 | 4,200
+    A54 back glass | 0 | "1 " | 650 | 650
+    ^Add part^ | . | . | . | .
+  }
+  {
+    Labour      | "800       "
+    Total       | 5,650
+    Valid until | "dd/mm/yyyy"
+  }
+  { [Save draft] | [Send quote] }
+  ---
+  <b>Customer decision
+  { (X) Approved | () Rejected | [Save] }
+}
+@endsalt
