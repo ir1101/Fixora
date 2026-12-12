@@ -122,3 +122,33 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 5: 4 to 8 January 2027
+
+Agenda:
+
+- Walk through the analysis models in chapter 5: the context diagram, DFD level 1 with its balancing table, and DFD level 2 for diagnose and quote (WBS 3.1)
+- Review the ER diagram and data dictionary version 0.2 (WBS 3.2)
+- Vote on change log C8 (InvoiceItem, PurchaseOrderItem and StatusAlert; derived totals no longer stored) and record the result below
+- Assign the Week 6 design work: architecture, class, sequence, activity and state diagrams (WBS 3.3, 4.1)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
