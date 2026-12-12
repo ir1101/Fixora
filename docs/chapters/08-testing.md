@@ -10,7 +10,7 @@ Test cases are written beside each requirement, an idea borrowed from the V-mode
 
 | Level or technique | What it covers | WBS |
 | --- | --- | --- |
-| Acceptance criteria | One or more per requirement in the SRS | 6.1 |
+| Acceptance criteria | One or more per requirement in the SRS: AC1.1 to AC15.3 and ACN1.1 to ACN8.2, written in Week 4 (chapter 4, section 4.9) | 6.1 |
 | Black-box: equivalence partitioning | Valid and invalid input classes for the three prototype flows | 6.2 |
 | Black-box: boundary value analysis | Edges of each input, such as dates and field lengths | 6.2 |
 | White-box: basis path testing | One module, with a control flow graph and cyclomatic complexity | 6.3 |
