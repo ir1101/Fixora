@@ -1,9 +1,11 @@
 @startuml
-' Figure 6.2: Class diagram. Owner: Dheeraj Rao. WBS 4.1
-' Class and attribute names must match docs/data-dictionary.md
+' Figure 6.2: Class diagram (domain classes). Owner: Dheeraj Rao. WBS 4.1
+' Class and attribute names match docs/data-dictionary.md (version 0.2). Methods named after
+' the business rules (BRn) of SRS v1.0. Derived values are methods, not attributes.
 title RSMS class diagram
 hide circle
 skinparam classAttributeIconSize 0
+skinparam linetype ortho
 
 class Customer {
   - customer_id : int
@@ -11,8 +13,10 @@ class Customer {
   - phone : String
   - email : String
   - created_at : DateTime
-  + register() : void
-  + updateContact(phone : String, email : String) : void
+  - erased_at : DateTime
+  + {static} findByPhone(phone : String) : Customer
+  + devices() : List<Device>
+  + erase() : void
 }
 
 class Device {
@@ -22,6 +26,7 @@ class Device {
   - model : String
   - serial_or_imei : String
   - condition_notes : String
+  + sacCode() : String
 }
 
 class JobCard {
@@ -32,11 +37,11 @@ class JobCard {
   - status : String
   - created_at : DateTime
   - closed_at : DateTime
-  + create() : void
   + assignTechnician(technician : Staff) : void
-  + changeStatus(to_status : String, changed_by : Staff) : void
-  + canMoveTo(to_status : String) : boolean
-  + printReceipt() : void
+  + allowedNext() : List<String>
+  + changeStatus(to_status : String, by : Staff, note : String) : StatusLog
+  + isLate(today : Date) : boolean
+  + isOpen() : boolean
 }
 
 class Staff {
@@ -47,8 +52,9 @@ class Staff {
   - role : String
   - skills : String
   - is_active : boolean
-  + logIn(password : String) : boolean
-  + hasRole(role : String) : boolean
+  + checkPassword(password : String) : boolean
+  + mayUse(use_case : String) : boolean
+  + openJobCount() : int
 }
 
 class StatusLog {
@@ -57,23 +63,37 @@ class StatusLog {
   - to_status : String
   - changed_at : DateTime
   - note : String
+  + needsAlert() : boolean
+}
+
+class StatusAlert {
+  - status_alert_id : int
+  - channel : String
+  - message : String
+  - alert_status : String
+  - sent_at : DateTime
 }
 
 class Quote {
   - quote_id : int
   - labour_charge : Decimal
-  - parts_total : Decimal
-  - total_amount : Decimal
+  - gst_rate : Decimal
   - valid_until : Date
   - quote_status : String
   - price_change_flag : boolean
   - created_at : DateTime
+  - sent_at : DateTime
   - decided_at : DateTime
-  + calculateTotal() : Decimal
-  + send() : void
-  + approve() : void
-  + reject() : void
-  + flagPriceChange() : void
+  + partsTotal() : Decimal
+  + taxableTotal() : Decimal
+  + cgst() : Decimal
+  + sgst() : Decimal
+  + amountPayable() : Decimal
+  + send(today : Date) : void
+  + approve(how : String) : void
+  + reject(how : String) : void
+  + isValidOn(date : Date) : boolean
+  + allReserved() : boolean
 }
 
 class QuoteItem {
@@ -81,12 +101,14 @@ class QuoteItem {
   - quantity : int
   - unit_price : Decimal
   - is_reserved : boolean
-  + lineTotal() : Decimal
+  + lineValue() : Decimal
+  + isToOrder() : boolean
 }
 
 class Part {
   - part_id : int
   - part_name : String
+  - hsn_code : String
   - unit_price : Decimal
   - stock_quantity : int
   - reserved_quantity : int
@@ -95,8 +117,10 @@ class Part {
   + freeStock() : int
   + reserve(quantity : int) : boolean
   + release(quantity : int) : void
-  + needsReorder() : boolean
-  + changePrice(new_price : Decimal) : void
+  + use(quantity : int) : void
+  + receive(quantity : int) : void
+  + isLow() : boolean
+  + changePrice(new_price : Decimal) : int
 }
 
 class Supplier {
@@ -111,19 +135,42 @@ class PurchaseOrder {
   - created_at : DateTime
   - order_status : String
   + markSent() : void
-  + markReceived() : void
+  + recordDelivery() : void
+}
+
+class PurchaseOrderItem {
+  - purchase_order_item_id : int
+  - quantity_ordered : int
+  - quantity_received : int
 }
 
 class Invoice {
   - invoice_id : int
   - invoice_number : String
-  - subtotal : Decimal
-  - gst_rate : Decimal
-  - gst_amount : Decimal
-  - total_amount : Decimal
   - issued_at : DateTime
-  + calculateGst() : Decimal
+  - recipient_name : String
+  - recipient_address : String
+  - recipient_gstin : String
+  + {static} nextNumber(date : Date) : String
+  + taxableValue() : Decimal
+  + cgst() : Decimal
+  + sgst() : Decimal
+  + total() : Decimal
   + balanceDue() : Decimal
+  + needsRecipient() : boolean
+}
+
+class InvoiceItem {
+  - invoice_item_id : int
+  - line_type : String
+  - description : String
+  - hsn_or_sac : String
+  - quantity : int
+  - unit_price : Decimal
+  - gst_rate : Decimal
+  + taxableValue() : Decimal
+  + cgst() : Decimal
+  + sgst() : Decimal
 }
 
 class Payment {
@@ -147,6 +194,7 @@ Staff "1" -- "0..*" JobCard : receives
 Staff "0..1" -- "0..*" JobCard : is assigned
 JobCard "1" *-- "1..*" StatusLog : records
 Staff "1" -- "0..*" StatusLog : changes
+StatusLog "1" -- "0..1" StatusAlert : causes
 JobCard "1" -- "0..*" Quote : has
 Staff "1" -- "0..*" Quote : prepares
 Quote "1" *-- "1..*" QuoteItem : contains
@@ -154,8 +202,12 @@ QuoteItem "0..*" -- "1" Part : for
 Supplier "1" -- "0..*" Part : supplies
 Supplier "1" -- "0..*" PurchaseOrder : receives
 Staff "1" -- "0..*" PurchaseOrder : creates
+PurchaseOrder "1" *-- "1..*" PurchaseOrderItem : contains
+PurchaseOrderItem "0..*" -- "1" Part : for
 JobCard "1" -- "0..1" Invoice : billed by
 Staff "1" -- "0..*" Invoice : issues
+Invoice "1" *-- "1..*" InvoiceItem : contains
+InvoiceItem "0..*" -- "0..1" Part : sells
 Invoice "1" *-- "0..*" Payment : paid by
 Staff "1" -- "0..*" Payment : receives
 JobCard "1" -- "0..1" Warranty : covered by

@@ -1,25 +1,37 @@
 @startuml
 ' Figure 6.1: Three-layer architecture. Owner: Dheeraj Rao. WBS 4.1
-title RSMS architecture
+' Module names match the prototype (prototype/rsms). Grey modules are Increments 2 and 3,
+' designed but not built.
+title RSMS architecture: three tiers, with a layered application server
 skinparam rectangle {
   BackgroundColor White
   BorderColor Black
 }
+skinparam defaultTextAlignment center
 
-rectangle "Browser client\n(desktop and phone browsers)" as Client {
-  rectangle "Job pages" as Pages
+rectangle "Tier 1: browser client\n(counter PC and staff phones, NFR6)" as Client {
+  rectangle "HTML pages and forms\nprinted with the browser's\nprint command (receipt, bill)" as Pages
 }
 
-rectangle "Application server" as Server {
-  rectangle "Routes\n(requests, role checks)" as Routes
-  rectangle "Services\n(job, status, search, quote,\nparts, billing rules)" as Services
-  rectangle "Data access\n(read and write tables)" as DataAccess
+rectangle "Tier 2: application server (Python, Flask) on the shop PC" as Server {
+  rectangle "Routes layer\nauth, jobs, staff\n<color:gray>quotes, parts, bills, reports</color>\n\nreceives requests, checks login,\nrole (BR3) and form token (NFR4),\nreturns pages" as Routes
+  rectangle "Services layer\nauth, job, status, search, staff, settings\n<color:gray>quote, parts, billing, alert, report, retention</color>\n\nbusiness rules BR1 to BR22:\nallowed transitions, GST, reservations" as Services
+  rectangle "Data access layer\ndb (connection, transactions),\none DAO per table\n\nthe only layer that runs SQL" as DataAccess
 }
 
-database "Database\n(tables from the\nnormalised schema)" as DB
+rectangle "Tier 3: data (files on the shop PC)" as Data {
+  database "SQLite database\n(16 tables in 3NF)" as DB
+  file "Settings file\n(shop details and rates)" as Settings
+  file "Daily backups\n(NFR3)" as Backups
+}
 
-Pages --> Routes : HTTP requests
-Routes --> Services
-Services --> DataAccess
-DataAccess --> DB : SQL
+cloud "Notification service\n(simulated: StatusAlert rows,\nFR13, Increment 3)" as Notify
+
+Pages --> Routes : HTTP over the shop's Wi-Fi
+Routes --> Services : function calls
+Services --> DataAccess : function calls
+DataAccess --> DB : parameterised SQL
+Services --> Settings : read
+DB ..> Backups : one-step backup
+Services ..> Notify : status alert
 @enduml

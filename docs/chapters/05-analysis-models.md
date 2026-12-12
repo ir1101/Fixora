@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Shravya Sinha (data modeller), with Aruhi Sharma for 5.4 and 5.5 | Dheeraj Rao | 3.1, 3.2, 3.3 | Weeks 5 to 6 | Sections 5.1 to 5.3, 5.6 and 5.7 done in Week 5 (13 December 2026, ahead of the baseline), brought in line with SRS v1.0. Sections 5.4 and 5.5 follow in Week 6 and the function point count (5.8) in Week 8 |
+| Shravya Sinha (data modeller), with Aruhi Sharma for 5.4 and 5.5 | Dheeraj Rao | 3.1, 3.2, 3.3 | Weeks 5 to 6 | Sections 5.1 to 5.3, 5.6 and 5.7 done in Week 5 and sections 5.4 and 5.5 in Week 6 (13 December 2026, ahead of the baseline), in line with SRS v1.0. The function point count (5.8) follows in Week 8 |
 
 The analysis models describe what RSMS does with its data, before the design (chapter 6) decides how. They cover the whole system, all three increments, because the Incremental model designs everything before Increment 1 is finished. Every name in this chapter comes from `docs/data-dictionary.md` (version 0.2), and every process traces to the use cases and business rules in chapter 4.
 
@@ -100,11 +100,27 @@ Process 2.0 is broken down because it holds most of the business rules of Increm
 
 ## 5.4 Use case diagram
 
-Figure 5.4: `diagrams/05-use-case.puml`. Six actors and 15 use cases, with include and extend links. Create job card includes register customer and device and print receipt. The owner specialises both front desk and technician, because in a small shop the owner covers the counter and the bench (chapter 4, section 4.2.2). Each use case is described in chapter 4, section 4.5.
+![Figure 5.4: Use case diagram](../../diagrams/png/05-use-case.png)
+
+Figure 5.4: Use case diagram (`diagrams/05-use-case.puml`).
+
+Six actors and 15 use cases, with include and extend links. Create job card includes register customer and device and print receipt; record warranty return extends create job card, and send status alert extends update job status. The owner specialises both front desk and technician, because in a small shop the owner covers the counter and the bench (chapter 4, section 4.2.2, BR3). Each use case is described in chapter 4, section 4.5. The decisions in SRS v1.0 changed no use case, so the diagram drawn in Week 3 stands; the technician filter (change log C7) widens UC7 without adding a use case.
 
 ## 5.5 Activity diagram
 
-Figure 5.5: `diagrams/05-activity-repair-job.puml`. Swimlanes for front desk, technician, owner and customer.
+![Figure 5.5: Activity diagram](../../diagrams/png/05-activity-repair-job.png)
+
+Figure 5.5: Activity diagram with swimlanes (`diagrams/05-activity-repair-job.puml`), Aruhi Sharma, WBS 3.3.
+
+The activity diagram follows one repair job from the customer's arrival to collection, across four swimlanes: customer, front desk, technician and owner. It joins the use cases into one flow and shows where the business rules act:
+
+- Intake looks the phone number up first, so a returning customer's earlier devices are offered (BR1, finding P1).
+- Diagnosis cannot start until a technician is assigned (BR6).
+- Sending the quote reserves parts; a part without free stock sends the job to Awaiting parts once approved, and the owner reorders it (BR11, UC11).
+- Repair and test form a loop; parts leave stock when the job enters Testing (BR11), and a failed test needs a note (BR7).
+- The bill is a tax invoice filled in from the approved quote, paid in one or more payments (BR15, BR16).
+- A device returned unrepaired may be billed for diagnosis, or the charge waived, before it closes (BR17).
+- The alerts of BR19 go out at Quote sent, Awaiting parts, Ready for pickup and Returned unrepaired.
 
 ## 5.6 ER diagram
 

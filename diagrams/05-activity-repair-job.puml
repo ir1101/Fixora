@@ -1,51 +1,77 @@
 @startuml
-' Figure 5.5: Activity diagram with swimlanes. Owner: Aruhi Sharma. WBS 3.3
+' Figure 5.5: Activity diagram with swimlanes: one repair job from intake to collection.
+' Owner: Aruhi Sharma. WBS 3.3. Follows UC2 to UC14 and the business rules of SRS v1.0
 title Repair job from intake to collection
 |Customer|
 start
-:Bring device and describe fault;
+:Bring device and describe the fault;
 |Front desk|
-:Register customer and device;
-:Create job card;
+:Find customer by phone number;
+if (Returning customer?) then (yes)
+  :Pick an earlier device or add a new one;
+else (no)
+  :Register customer and device;
+endif
+:Enter fault and promised date;
+:Assign technician (or leave for later);
+:Save job card: status Received;
 :Print receipt with job number;
-|Owner|
-:Assign technician;
+|Customer|
+:Keep receipt;
+|Front desk|
+if (Technician assigned?) then (no)
+  :Assign technician (UC5);
+else (yes)
+endif
 |Technician|
-:Diagnose fault;
+:Start diagnosis: status Diagnosing;
 if (Can it be repaired?) then (yes)
   :Prepare quote from parts and labour;
+  :Send quote: parts reserved,\nstatus Quote sent, alert;
   |Customer|
   if (Approve quote?) then (yes)
-    |Technician|
-    if (Parts in stock?) then (yes)
+    |Front desk|
+    :Record approval and how the customer answered;
+    if (All quoted parts reserved?) then (yes)
     else (no)
+      :Status Awaiting parts, alert;
       |Owner|
-      :Add parts to reorder list;
-      :Receive parts from supplier;
+      :Add parts to the reorder list\nand send it to the supplier;
+      :Record delivery: parts reserved\nfor the oldest waiting job;
     endif
     |Technician|
+    :Status In repair;
     repeat
       :Repair device;
+      :Status Testing: reserved parts used;
       :Test device;
-    repeat while (Test passes?) is (no) not (yes)
-    |Front desk|
-    :Mark ready for pickup;
-    :Generate bill with GST;
+    repeat while (Test passes?) is (no: back to In repair, with a note)
+    :Status Ready for pickup, alert;
     |Customer|
-    :Pay and collect device;
+    :Come to collect;
+    |Front desk|
+    :Fill in bill from the approved quote;
+    :Choose warranty period;
+    :Check and issue bill (tax invoice);
+    |Customer|
+    :Pay by cash, UPI or card,\nin one or more payments;
+    |Front desk|
+    :Record payments;
   else (no)
     |Front desk|
-    :Mark returned unrepaired;
-    |Customer|
-    :Collect device;
+    :Record rejection: parts released,\nstatus Returned unrepaired, alert;
   endif
 else (no)
-  |Front desk|
-  :Mark returned unrepaired;
-  |Customer|
-  :Collect device;
+  |Technician|
+  :Status Returned unrepaired, with a note, alert;
 endif
 |Front desk|
-:Close job card;
+if (Returned unrepaired and diagnosis charge above zero?) then (yes)
+  :Bill the diagnosis charge,\nor waive it with a note;
+else (no)
+endif
+:Status Closed;
+|Customer|
+:Collect device;
 stop
 @enduml
