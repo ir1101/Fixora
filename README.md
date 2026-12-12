@@ -44,7 +44,7 @@ diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document
 prototype/                 Timebox 1 code and its README
-tools/                     build_feasibility_docs.py: rebuilds the Week 2 Word files from the Markdown
+tools/                     build_feasibility_docs.py rebuilds the Week 2 Word files; export_diagrams.py exports the diagram images
 README.md
 ```
 
@@ -74,10 +74,12 @@ Parth Bagwe and Shravya Sinha share the project lead and data modeller roles, an
 
 ## Rendering the diagrams
 
-Each `.puml` file in `diagrams/` renders with PlantUML, for example with the VS Code PlantUML extension or:
+Each `.puml` file in `diagrams/` renders with PlantUML. Preview it with the VS Code PlantUML extension while editing, then export the images from the repository root:
 
 ```
-java -jar plantuml.jar -tpng -o png diagrams/*.puml
+python tools/export_diagrams.py
 ```
 
-Commit the exported PNG files to `diagrams/png/`.
+The script needs Java and `tools/plantuml.jar` (not committed; the download link and checksum are at the top of the script). Pass diagram names to export only those, for example `python tools/export_diagrams.py 06-class-diagram`. The styled WBS image `diagrams/png/02-wbs.png` matches the Phase One document, so the script leaves it alone unless given `--include-wbs`.
+
+Commit the exported PNG files to `diagrams/png/` in the same commit as the `.puml` change.

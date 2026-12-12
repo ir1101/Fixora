@@ -180,4 +180,5 @@ The rule that matters most: cut scope, never the deadline.
 - [x] Add member names in the first lab session.
 - [ ] Refine the Gantt chart and activity network in Week 8 (WBS 1.2).
 - [ ] Fill reviewers for chapters 3 and 10 (agenda item for the Week 1 check-in).
-- [ ] Export every diagram to `diagrams/png/` before M3 (Week 7).
+- [x] Export every diagram to `diagrams/png/` (`python tools/export_diagrams.py`; first export 11 December 2026).
+- [ ] Re-export any changed diagram before M3 (Week 7), and tidy the use case diagram layout.
