@@ -13,7 +13,7 @@ The project uses no field work: the team does not visit repair shops or work wit
 | Step | What is done | Output |
 | --- | --- | --- |
 | Desk study | Review the project plan and estimates, current prices for hardware and bulk SMS, and the law on personal data | Technical, economic, schedule and legal assessments |
-| Prototype check | Run the Timebox 1 prototype and its automated tests | Technical evidence |
+| Prototype check | Run the Increment 1 prototype and its automated tests | Technical evidence |
 | Secondary research | Read published studies of repair in India and the feature and price pages of three repair shop products (RepairDesk, RepairShopr and PhoneMistri) | Research notes (Appendix A) |
 | Analysis | Compare the products with FR1 to FR15, rate each type of feasibility and list candidate changes to the requirements | This chapter; input to the SRS |
 
@@ -60,7 +60,7 @@ Question: can RSMS be built and run with the technology and skills available?
 | --- | --- | --- |
 | Is suitable technology available? | Yes. RSMS is a three-layer web application (browser client, application server, database) built with Python, Flask and SQLite, all free | Desk study |
 | Does the team have the skills? | Yes. The team already knows Python, which keeps risk R6 low (change log C2) | Desk study |
-| Can the core be built? | Yes. The three Timebox 1 flows (create a job card, update its status, search jobs) already run, and all 146 automated tests passed on 11 December 2026 | Prototype |
+| Can the core be built? | Yes. The three Increment 1 flows (create a job card, update its status, search jobs) already run, and all 146 automated tests passed on 11 December 2026 | Prototype |
 | Can staff use it on a phone? | Yes. It is a web application, so a phone on the shop Wi-Fi opens it in a browser and no native app is needed (NFR6) | Prototype |
 | Can SQLite hold the data? | Yes. NFR1 sets 10,000 stored jobs. One shop with up to 5 staff makes very little traffic, and SQLite's own guidance says it suits most low to medium traffic websites (SQLite, n.d.) | Desk study |
 | Is this kind of system proven? | Yes. Existing products already offer job tickets, statuses, parts stock and alerts for repair shops, including an Indian product built for phone repair shops (PhoneMistri, 2026) | Published source |
@@ -109,7 +109,7 @@ If a shop used RSMS, its cash costs would be small.
 | --- | --- | --- |
 | Hardware | ₹0 to about ₹3,500 one-off | A receipt printer only if the shop has none |
 | Hosting | ₹0 | Runs on the shop's own PC |
-| SMS alerts (Timebox 3) | About ₹0.10 to ₹0.30 per SMS, plus 18% GST | Published DLT bulk SMS rates (Fast2SMS, 2026; Message Central, 2026) |
+| SMS alerts (Increment 3) | About ₹0.10 to ₹0.30 per SMS, plus 18% GST | Published DLT bulk SMS rates (Fast2SMS, 2026; Message Central, 2026) |
 | Support and maintenance | Not costed | Would need a support arrangement; see chapter 9 |
 
 Worked example, with assumed figures: at 10 new jobs a day, 26 working days a month and 3 alerts per job, a shop sends about 780 SMS a month. That costs about ₹78 to ₹234 a month before GST.
@@ -162,7 +162,7 @@ Question: would shop staff use RSMS, and does it fit the way a shop works?
 | Billing | Bills with GST and the payment mode (FR11) | The Indian product prints GST invoices with HSN and SAC codes | Fits; field list to set in the SRS |
 | Equipment at the counter | A PC or phone at the counter during intake | None | Assumption |
 | Daily backup | Someone runs the backup every day (NFR3) | None | Assumption; the backup must be one simple step |
-| User reviews of prototypes | Weekly prototype reviews from Week 5 (risk R5) | The project uses no field work, so no real shop owner takes part (change log C5) | A team member acts as the shop owner, with a persona drawn from this research |
+| User reviews of prototypes | A check of the Week 3 paper prototype and a review of Increment 1 at the M4 demo in Week 9 (risk R5) | The project uses no field work, so no real shop owner takes part (change log C5) | A team member acts as the shop owner, with a persona drawn from this research |
 | Attitude to change | Staff see a gain, not extra work | Vendors report that shops juggle several separate tools (RepairDesk, 2026d) | One system in place of several is a gain; not tested with real staff |
 
 Known from the prototype:
@@ -171,7 +171,7 @@ Known from the prototype:
 - Search accepts part of a phone number, so staff can find a job while the customer is still speaking.
 - Only valid next statuses are offered, so staff cannot skip a stage by mistake.
 
-**Rating: Feasible with conditions**, with low confidence. The design follows what existing products and studies show, but no shop staff have tried it. The conditions are simple screens, a one-step daily backup and prototype reviews by a stand-in user from Week 5.
+**Rating: Feasible with conditions**, with low confidence. The design follows what existing products and studies show, but no shop staff have tried it. The conditions are simple screens, a one-step daily backup and reviews by a stand-in user of the Week 3 paper prototype and of Increment 1.
 
 ## 3.6 Schedule feasibility
 
@@ -179,11 +179,11 @@ Known from the prototype:
 | --- | --- |
 | Effort for the full system | 15.75 person-months (Basic COCOMO, chapter 7) |
 | Effort available | 2.84 person-months (18%) |
-| Timebox 1 alone | 6.3 person-months, still more than twice the capacity |
-| Prototype progress | The three core flows were built in Week 1 (change log C3), ahead of the planned Week 5 start |
-| Decision | Design all three timeboxes; build only the three Timebox 1 flows; build Timebox 2 only if the team is ahead |
+| Increment 1 alone | 6.3 person-months, still more than twice the capacity |
+| Prototype progress | The three core flows were built in Week 1 (change log C3), ahead of the planned Week 8 start |
+| Decision | Design all three increments; build only the three Increment 1 flows; build Increment 2 only if the team is ahead |
 
-Fixed timeboxes protect the dates: if work runs late, scope is cut, never the deadline. Week 11 is kept light as a buffer. Secondary research took the place of the shop visits within Week 2, so the schedule is unchanged.
+Each increment ends with a working build, so if work runs late the later increments are cut, never the deadline. Week 11 is kept light as a buffer. Secondary research took the place of the shop visits within Week 2, so the schedule is unchanged.
 
 **Rating: Not feasible for the full system in 12 weeks. Feasible for the reduced scope** already in the plan.
 
@@ -208,7 +208,7 @@ The full notes are in Appendix A. In short:
 | FR2 to FR8, FR11 to FR13, FR15 | Confirmed: offered by two or more of the three products | Keep as written |
 | FR1, FR9, FR10 | Partly confirmed: offered by one product | Keep; they follow from the shop's own work |
 | FR14 | Not seen in any product | Keep as a Could requirement; a possible reason to prefer RSMS |
-| NFR1 to NFR8 | No source confirms or contradicts the targets | Targets set by the team; test them in the prototype reviews |
+| NFR1 to NFR8 | No source confirms or contradicts the targets | Targets set by the team; test them in the Increment 1 review |
 
 Candidate changes for the team to vote on before the SRS is frozen (M2, Week 4). None is added yet; an agreed change goes in the change log.
 
@@ -225,8 +225,8 @@ Candidate changes for the team to vote on before the SRS is frozen (M2, Week 4).
 | --- | --- | --- | --- |
 | Technical | Feasible | A PC, a printer and Wi-Fi in the shop | Desk study, prototype and published sources; shop hardware assumed |
 | Economic | Feasible for the project; feasible with conditions for a shop | RSMS must offer something a free or low-cost package does not | Desk study and published prices; benefits not measured |
-| Operational | Feasible with conditions, low confidence | Simple screens, a one-step backup and prototype reviews by a stand-in user | Published sources and prototype; no shop staff consulted |
-| Schedule | Feasible for the reduced scope only | The prototype stays at three flows; Timebox 2 only if ahead | Desk study and prototype |
+| Operational | Feasible with conditions, low confidence | Simple screens, a one-step backup and a stand-in user's review of Increment 1 | Published sources and prototype; no shop staff consulted |
+| Schedule | Feasible for the reduced scope only | The prototype stays at three flows; Increment 2 only if ahead | Desk study and prototype |
 | Legal | Feasible with conditions | Minimum personal data, privacy notice, retention period, GST invoice fields | Desk study |
 
 ## 3.10 Limitations
@@ -243,7 +243,7 @@ Candidate changes for the team to vote on before the SRS is frozen (M2, Week 4).
 - As a student project it spends no cash. A custom build at commercial rates would not pay for one shop, because free and low-cost packages exist, so RSMS must earn its place through fit: GST bills, price-change flags on quotes and data kept in the shop.
 - It is feasible in 12 weeks only at the reduced scope already in the plan.
 - It is legally feasible if it keeps personal data to a minimum and prints correct GST bills.
-- It is operationally feasible with conditions, but with low confidence, because no shop staff were consulted. The prototype reviews from Week 5 are the next test.
+- It is operationally feasible with conditions, but with low confidence, because no shop staff were consulted. The stand-in shop owner's review of Increment 1 at the M4 demo in Week 9 is the next test.
 
 Recommendation: proceed to the use cases and paper prototype (Week 3) and the SRS (Week 4). Keep FR1 to FR15 as they are, and put the four candidate changes to a team vote before the SRS is frozen.
 

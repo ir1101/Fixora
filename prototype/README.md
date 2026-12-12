@@ -1,6 +1,6 @@
-# Core prototype (Timebox 1)
+# Core prototype (Increment 1)
 
-Owner: Ishu Raj (UI designer and developer), with Shravya Sinha for the database. WBS 5.1 to 5.3. Construction started early, in Week 1, at the team's request (change log C3). A team member acting as the shop owner reviews it weekly from Week 5 (change log C5), and it is finished for the M4 demo in Week 9.
+Owner: Ishu Raj (UI designer and developer), with Shravya Sinha for the database. WBS 5.1 to 5.3. Construction started early, in Week 1, at the team's request (change log C3). In Weeks 8 and 9 it is checked against the frozen design and finished for the M4 demo in Week 9, where a team member acting as the shop owner reviews it (change log C5, C6).
 
 ## Scope
 
@@ -48,8 +48,8 @@ To use it from a phone on the same Wi-Fi, run `flask --app rsms run --host 0.0.0
 | --- | --- | --- |
 | Login (FR1) | Staff pick their name from a list ("working as") so status changes record who made them. Seed accounts get random, unusable password hashes | Username and hashed password login with role checks (NFR4) |
 | Technician assignment (FR5) | A technician can be chosen at intake or when a job moves to Diagnosing, because that transition's trigger is "Assigned to a technician" | A separate assignment screen for the owner and front desk |
-| Quote sent and later states | Recorded as statuses only, with a note | Driven by the quote, parts and billing modules (Timebox 2) |
-| Alerts (FR13) | None | Simulated SMS or email on status change (Timebox 3) |
+| Quote sent and later states | Recorded as statuses only, with a note | Driven by the quote, parts and billing modules (Increment 2) |
+| Alerts (FR13) | None | Simulated SMS or email on status change (Increment 3) |
 | Form security | No CSRF tokens, because there is no login yet | CSRF tokens on every form, added with login (NFR4) |
 | Job numbers | Four-digit sequence per year, so at most 9,999 jobs a year (`job_number` is Text (12)) | Enough for one shop: 10 jobs a day is about 3,100 a year |
 

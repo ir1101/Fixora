@@ -51,7 +51,7 @@ A stand-alone web system for one shop. The notification service is external and 
 
 ## 4.3 Functional requirements
 
-| ID | Requirement | Priority | Timebox |
+| ID | Requirement | Priority | Increment |
 | --- | --- | --- | --- |
 | FR1 | Staff log in with a role: owner, front desk or technician | Must | 1 |
 | FR2 | Front desk registers a customer and a device (brand, model, serial or IMEI number, condition notes) | Must | 1 |

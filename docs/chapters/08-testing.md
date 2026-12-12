@@ -6,7 +6,7 @@
 
 ## 8.1 Test approach
 
-Test cases are written beside each requirement, an idea borrowed from the V-model. Under RAD, each weekly prototype iteration in Weeks 5 to 7 is also reviewed by a stand-in shop owner (a team member who did not build the screen) and checked against usability heuristics (Nielsen and Molich, 1990). The findings are logged as informal acceptance feedback.
+Test cases are written beside each requirement, an idea borrowed from the V-model. At the end of Increment 1 (the M4 demo in Week 9), the build is also reviewed by a stand-in shop owner (a team member who did not build the screen) and checked against usability heuristics (Nielsen and Molich, 1990). The findings are logged as informal acceptance feedback and feed the Increment 2 design through the change log. Because each increment adds to a working build, the automated tests are rerun after every change as regression tests.
 
 | Level or technique | What it covers | WBS |
 | --- | --- | --- |
@@ -14,16 +14,16 @@ Test cases are written beside each requirement, an idea borrowed from the V-mode
 | Black-box: equivalence partitioning | Valid and invalid input classes for the three prototype flows | 6.2 |
 | Black-box: boundary value analysis | Edges of each input, such as dates and field lengths | 6.2 |
 | White-box: basis path testing | One module, with a control flow graph and cyclomatic complexity | 6.3 |
-| Prototype reviews | Stand-in shop owner walkthrough and heuristic review of each weekly prototype iteration | 5.2 |
-| Automated tests | The three prototype flows | 5.2 |
+| Increment review | Stand-in shop owner walkthrough and heuristic review of Increment 1 at the M4 demo | 5.2 |
+| Automated tests | The three prototype flows, rerun after every change as regression tests | 5.2 |
 
 ## 8.2 Test plan
 
 | Item | Detail |
 | --- | --- |
-| Items under test | Timebox 1 prototype: create a job card, update its status, search jobs |
+| Items under test | Increment 1 prototype: create a job card, update its status, search jobs |
 | Requirements covered | FR2, FR3, FR4, FR6, and NFR1, NFR2, NFR5 where measurable |
-| Not tested | Timeboxes 2 and 3, which are design only |
+| Not tested | Increments 2 and 3, which are design only |
 | Environment | Lab PC or member's laptop, desktop and phone browser |
 | Entry criteria | Prototype build complete (M4) |
 | Exit criteria | All Must test cases run; no open high-severity defect |

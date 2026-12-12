@@ -1,4 +1,4 @@
--- RSMS prototype schema (Timebox 1 tables only).
+-- RSMS prototype schema (Increment 1 tables only).
 -- Table and column names follow docs/data-dictionary.md exactly.
 
 DROP TABLE IF EXISTS StatusLog;

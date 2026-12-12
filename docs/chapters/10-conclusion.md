@@ -12,18 +12,18 @@ To write in Week 12: what was delivered against the five objectives, and how the
 | --- | --- |
 | 1. Unique job number and receipt at intake | |
 | 2. Defined stages visible to all staff | |
-| 3. Quotes from current prices with approval | Designed (Timebox 2) |
-| 4. Parts stock, reservation and reorders | Designed (Timebox 2) |
-| 5. Bills, warranty records and owner reports | Designed (Timeboxes 2 and 3) |
+| 3. Quotes from current prices with approval | Designed (Increment 2) |
+| 4. Parts stock, reservation and reorders | Designed (Increment 2) |
+| 5. Bills, warranty records and owner reports | Designed (Increments 2 and 3) |
 
 ## 10.2 Lessons learned
 
-To write in Week 12. Include how well the RAD model worked: the weekly prototype reviews with a stand-in shop owner, and the fixed timeboxes.
+To write in Week 12. Include how well the Incremental model worked: the early start on Increment 1 (change log C3), the stand-in shop owner's review at the M4 demo, and whether Increment 2 could be started. Also say why the team tried RAD for a few days and returned to Incremental (change log C1, C6).
 
 ## 10.3 Future scope
 
-- Build Timebox 2: quotes and approval, parts stock, part reservation, reorder list, billing with GST.
-- Build Timebox 3: warranty, status alerts, price-change flags on open quotes, owner reports.
+- Build Increment 2: quotes and approval, parts stock, part reservation, reorder list, billing with GST.
+- Build Increment 3: warranty, status alerts, price-change flags on open quotes, owner reports.
 - Items out of scope for this project: online payments, more than one branch, GST filing and accounting, links to supplier systems and a native mobile app.
 
 ## References

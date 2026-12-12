@@ -2,16 +2,16 @@
 ' Figure 2.2: Gantt chart. Source: docs/project-plan.md (WBS 1.2)
 ' Week 1 is assumed to start on Monday 2026-12-07. Change the dates if the team's Week 1 differs.
 ' The bars are the agreed baseline. 5.1 and 5.2.1 to 5.2.3 were built early, in Week 1 (change log C3);
-' their baseline weeks are the prototype reviews and refinement.
-title RSMS 12-week schedule (RAD)
+' in their baseline weeks (8 and 9) the code is checked against the frozen design and finished.
+title RSMS 12-week schedule (Incremental)
 printscale weekly
 Project starts 2026-12-07
 
--- RAD phases --
-[Requirements planning] starts 2026-12-07 and lasts 28 days
-[User design] starts 2026-12-21 and lasts 35 days
-[Construction] starts 2027-01-25 and lasts 21 days
-[Cutover] starts 2027-02-15 and lasts 14 days
+-- Incremental phases --
+[Requirements] starts 2026-12-07 and lasts 28 days
+[Analysis and design] starts 2027-01-04 and lasts 21 days
+[Increment 1 build and test] starts 2027-01-25 and lasts 21 days
+[Final delivery] starts 2027-02-15 and lasts 14 days
 
 -- 1 Project management --
 [1 Project management] starts 2026-12-07 and lasts 84 days
@@ -43,18 +43,18 @@ Project starts 2026-12-07
 [M3 Design frozen] happens at [4.4 Design review]'s end
 
 -- 5 Prototype --
-[5 Prototype] starts 2027-01-04 and lasts 42 days
-[5.1 Environment set-up] starts 2027-01-04 and lasts 7 days
-[5.2 Core prototype build] starts 2027-01-04 and lasts 35 days
+[5 Prototype] starts 2027-01-25 and lasts 21 days
+[5.1 Environment set-up] starts 2027-01-25 and lasts 7 days
+[5.2 Increment 1 build] starts 2027-01-25 and lasts 14 days
 note bottom
-  Built early in Week 1 (change log C3);
-  Weeks 5 to 9 are prototype reviews and refinement
+  Code started early in Week 1 (change log C3);
+  Weeks 8 and 9 finish it against the frozen design
 end note
-[5.2.1 Build create job card flow] starts 2027-01-04 and lasts 7 days
-[5.2.2 Build update status flow] starts 2027-01-11 and lasts 7 days
-[5.2.3 Build search jobs flow] starts 2027-01-18 and lasts 21 days
+[5.2.1 Build create job card flow] starts 2027-01-25 and lasts 7 days
+[5.2.2 Build update status flow] starts 2027-02-01 and lasts 7 days
+[5.2.3 Build search jobs flow] starts 2027-02-01 and lasts 7 days
 [5.3 Defect fixes] starts 2027-02-08 and lasts 7 days
-[M4 Prototype demo] happens at [5.2 Core prototype build]'s end
+[M4 Prototype demo] happens at [5.2 Increment 1 build]'s end
 
 -- 6 Testing --
 [6 Testing] starts 2026-12-28 and lasts 49 days

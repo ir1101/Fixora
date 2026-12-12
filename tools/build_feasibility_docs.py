@@ -24,8 +24,8 @@ DOCS = ROOT / "docs"
 OUT = DOCS / "feasibility"
 AUTHOR = "RSMS project team"
 NAVY = RGBColor(0x1F, 0x38, 0x64)
-DATE_TEXT = "11 December 2026"
-VERSION = "Version 0.2 (draft for review)"
+DATE_TEXT = "12 December 2026"
+VERSION = "Version 0.3 (draft for review)"
 
 TEAM = [
     ("1", "Parth Bagwe", "24BDS0284", "Project lead and data modeller"),
@@ -367,7 +367,7 @@ def build_report():
     render_markdown(doc, research, research_map, table_size=9)
     doc.add_page_break()
     references(doc, ch3 + research)
-    properties(doc, "RSMS Feasibility Study Report", "RSMS, feasibility study, secondary research, RAD")
+    properties(doc, "RSMS Feasibility Study Report", "RSMS, feasibility study, secondary research, Incremental")
     out = OUT / "RSMS_Feasibility_Report.docx"
     doc.save(out)
     print("saved", out)
