@@ -1,0 +1,26 @@
+@startsalt
+' Figure 4.4: Paper prototype, sketch 4 (after review): job board and job page (FR4, FR5, FR6). Owner: Ishu Raj. WBS 2.2
+' Changes after the stand-in review: findings P7 to P10 (chapter 4, Appendix C).
+!option handwritten true
+title Sketch 4: Job board and job page (after review)
+{+
+  { <b>Fixora</b> | . | <b>Job board</b> | . | New job | . | Parts | . | Log out }
+  ---
+  { Search | "job no. or phone  " | Status | ^All open^ | [Search] }
+  { [Late (1)] | [Due today (0)] | <i>sorted by promised date, late jobs first }
+  ---
+  {#
+    <b>Job no. | <b>Customer | <b>Device | <b>Status | <b>Technician | <b>Promised
+    RS-2026-0035 | P. Shah, 98xxx xx210 | iPhone 13 | Testing | Ravi | <b>11/12 LATE
+    RS-2026-0038 | S. Iyer, 97xxx xx876 | ThinkPad E14 | Awaiting parts | Meena | 13/12
+    RS-2026-0041 | A. Kumar, 98450 12345 | Galaxy A54 | Received | not assigned | 16/12
+  }
+  <i>Tap a row to open its job page
+  ---
+  <b>Job page: RS-2026-0041, A. Kumar, Galaxy A54, Received
+  { Next status | [Diagnosing] | <i>only the allowed next statuses are shown }
+  { Technician * | ^Ravi (4 open jobs)^ | <i>needed before Diagnosing }
+  { Note | "                  " | [Save] }
+  <i>History: Received, 12/12 10:32, Anita (front desk)
+}
+@endsalt
