@@ -247,7 +247,7 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 | 2 | Feasibility study (technical, economic, operational, schedule, legal); secondary research on existing repair shop software and published studies, in place of shop visits (change log C4) | Feasibility report, secondary research notes | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (feasibility report v0.3, 12 December 2026); team review at the Week 2 check-in |
 | 3 | Use cases and user stories; paper prototype of five key screens; check them against a shop owner persona drawn from the Week 2 research | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Done ahead of the baseline (12 December 2026): chapter 4, sections 4.5 to 4.8 and Appendices B and C; team review at the Week 3 check-in |
 | 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (13 December 2026): SRS v1.0 in chapter 4, with issues S1 to S12 settled as business rules, acceptance criteria (WBS 6.1) and the traceability matrix; candidate changes decided (change log C7). Team sign-off (M2) at the Week 4 check-in |
-| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Not started |
+| 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.1 to 5.3, 5.6 and 5.7; data dictionary version 0.2 with three new entities (change log C8) |
 | 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Not started |
 | 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Not started |
 | 8 | Increment 1 build starts: set up the environment and bring the early core flows in line with the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Parth Bagwe, Shravya Sinha, Ishu Raj | Not started |
@@ -323,11 +323,11 @@ FR6 and FR13 were widened when the SRS was frozen (change log C7). SRS v1.0 (cha
 
 The document needs 16 diagrams and models; tick each one off once it is drawn and reviewed.
 
-- [ ] Context diagram (DFD level 0): RSMS with customer, front desk, technician, owner, supplier and notification service
-- [ ] DFD level 1: six processes (register job, diagnose and quote, manage parts, repair and test, bill and deliver, report) and five data stores (customers, jobs, parts, suppliers, invoices)
-- [ ] DFD level 2 for the diagnose and quote process
-- [ ] ER diagram: Customer, Device, JobCard, Staff, Quote, QuoteItem, Part, Supplier, PurchaseOrder, Invoice, Payment, Warranty, StatusLog
-- [ ] Data dictionary for every entity and attribute
+- [x] Context diagram (DFD level 0): RSMS with customer, front desk, technician, owner, supplier and notification service
+- [x] DFD level 1: six processes (register job, diagnose and quote, manage parts, repair and test, bill and deliver, report) and five data stores (customers, jobs, parts, suppliers, invoices)
+- [x] DFD level 2 for the diagnose and quote process
+- [x] ER diagram: Customer, Device, JobCard, Staff, Quote, QuoteItem, Part, Supplier, PurchaseOrder, Invoice, Payment, Warranty, StatusLog, and since change log C8 InvoiceItem, PurchaseOrderItem and StatusAlert
+- [x] Data dictionary for every entity and attribute
 - [ ] Use case diagram: six actors and 15 use cases, with include and extend links (create job card includes print receipt); the owner specialises front desk and technician
 - [ ] Class diagram with attributes, methods and multiplicities (one customer owns many devices; one device has many job cards)
 - [ ] Three sequence diagrams: create a job card; prepare and approve a quote with part reservation; bill and deliver
