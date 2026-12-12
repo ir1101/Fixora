@@ -1,20 +1,21 @@
 @startuml
 ' Figure 5.2: DFD level 1. Owner: Shravya Sinha. WBS 3.1
-' Six processes and five data stores from docs/project-plan.md
-' Flows balance with the context diagram (05-context-diagram.puml)
+' Six processes and five data stores; entity names from docs/data-dictionary.md (version 0.2)
+' Flows balance with the context diagram (05-context-diagram.puml). To keep the lines short, an
+' external entity is drawn next to each process that uses it, so some appear more than once
+' under the same name. Each data store appears once.
 title RSMS DFD level 1
-left to right direction
 skinparam rectangle {
   BackgroundColor White
   BorderColor Black
 }
-
-rectangle "Customer" as Customer
-rectangle "Front desk" as FrontDesk
-rectangle "Technician" as Technician
-rectangle "Owner" as Owner
-rectangle "Parts supplier" as Supplier
-rectangle "Notification service" as Notify
+skinparam usecase {
+  BackgroundColor #EEF2F8
+  BorderColor Black
+}
+skinparam database {
+  BackgroundColor #F7F7F7
+}
 
 usecase "1.0\nRegister job" as P1
 usecase "2.0\nDiagnose and quote" as P2
@@ -29,48 +30,73 @@ database "D3 Parts" as D3
 database "D4 Suppliers" as D4
 database "D5 Invoices" as D5
 
-Customer --> P1 : device details, fault
-FrontDesk --> P1 : customer and device details,\njob card, technician assignment
+rectangle "Customer" as C1
+rectangle "Front desk" as F1
+rectangle "Customer" as C2
+rectangle "Technician" as T2
+rectangle "Notification service" as N2
+rectangle "Owner" as O3
+rectangle "Parts supplier" as S3
+rectangle "Technician" as T4
+rectangle "Notification service" as N4
+rectangle "Customer" as C5
+rectangle "Front desk" as F5
+rectangle "Owner" as O6
+
+' 1.0 Register job (UC2 to UC5, UC13)
+C1 --> P1 : device details, fault
+P1 --> C1 : receipt
+F1 --> P1 : customer and device details,\njob details, technician assignment
+P1 --> F1 : receipt, job list
 P1 --> D1 : Customer, Device
-P1 --> D2 : new JobCard, StatusLog
-P1 --> Customer : receipt
-P1 --> FrontDesk : receipt
+D1 --> P1 : returning Customer, Device
+P1 --> D2 : JobCard, StatusLog
+D2 --> P1 : original JobCard, Warranty
 
-Technician --> P2 : diagnosis, quote items
-D2 --> P2 : JobCard
-P2 --> Technician : assigned jobs,\npart availability
-P2 --> Customer : quote
-D3 --> P2 : part prices, stock
-P2 --> D2 : Quote, QuoteItem, status
-P2 --> D3 : part reservation
-Customer --> P2 : quote decision
-P2 --> Notify : status alert
+' 2.0 Diagnose and quote (UC6, UC8, UC9, UC14)
+D2 --> P2 : JobCard, Quote
+P2 --> D2 : Quote, QuoteItem,\nStatusLog, StatusAlert
+T2 --> P2 : diagnosis, parts needed,\nquote items
+P2 --> T2 : assigned jobs,\npart availability
+D3 --> P2 : Part price, free stock
+P2 --> D3 : reservation, release
+P2 --> C2 : quote
+C2 --> P2 : quote decision
+P2 --> N2 : status alert
+N2 --> P2 : alert result
 
-Owner --> P3 : parts, prices,\nreorder levels, suppliers
+' 3.0 Manage parts (UC10, UC11)
+O3 --> P3 : parts, prices,\nreorder levels, suppliers
+P3 --> O3 : reorder list
 P3 --> D4 : Supplier
-P3 --> Owner : reorder list
-D4 --> P3 : supplier details
-P3 --> D3 : Part, PurchaseOrder
-P3 --> Supplier : reorder list
-Supplier --> P3 : parts delivered
+D4 --> P3 : Supplier
+D3 --> P3 : Part stock
+P3 --> D3 : Part, PurchaseOrder,\nPurchaseOrderItem
+D2 --> P3 : jobs Awaiting parts
+P3 --> D2 : price change flag
+P3 --> S3 : reorder list
+S3 --> P3 : delivery details
 
-Technician --> P4 : status updates,\nrepair and test results
-P4 --> FrontDesk : job list
-D2 --> P4 : job and quote details
-P4 --> D2 : status updates
+' 4.0 Repair and test (UC6, UC14)
+T4 --> P4 : status updates,\ntest results
+D2 --> P4 : JobCard, approved Quote
+P4 --> D2 : StatusLog, StatusAlert
 P4 --> D3 : parts used
+P4 --> N4 : status alert
+N4 --> P4 : alert result
 
-D2 --> P5 : approved quote
-FrontDesk --> P5 : payment details
-Customer --> P5 : payment
-P5 --> D5 : Invoice, Payment
-P5 --> D2 : Closed status, Warranty
-P5 --> Customer : bill
-P5 --> FrontDesk : bill
-P5 --> Notify : ready for pickup alert
+' 5.0 Bill and deliver (UC12)
+D2 --> P5 : approved Quote, QuoteItem
+P5 --> D2 : StatusLog (Closed),\nWarranty
+C5 --> P5 : payment
+P5 --> C5 : bill
+F5 --> P5 : payment details,\nwarranty period
+P5 --> F5 : bill
+P5 --> D5 : Invoice, InvoiceItem,\nPayment
 
-D2 --> P6 : jobs and status history
-D3 --> P6 : stock levels
-D5 --> P6 : revenue
-P6 --> Owner : owner reports
+' 6.0 Report (UC15)
+D2 --> P6 : JobCard, StatusLog
+D3 --> P6 : Part stock and use
+D5 --> P6 : Invoice, InvoiceItem,\nPayment
+P6 --> O6 : owner reports
 @enduml

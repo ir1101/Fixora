@@ -1,6 +1,7 @@
 @startuml
 ' Figure 5.6: ER diagram. Owner: Shravya Sinha. WBS 3.2
-' Entity and attribute names must match docs/data-dictionary.md exactly
+' Entity and attribute names must match docs/data-dictionary.md exactly (version 0.2: 16 entities, change log C8)
+' Derived totals are not stored (third normal form); see the data dictionary
 title RSMS entity relationship diagram
 hide circle
 skinparam linetype ortho
@@ -9,9 +10,10 @@ entity Customer {
   * customer_id : INTEGER <<PK>>
   --
   * name : TEXT
-  * phone : TEXT <<unique>>
+  phone : TEXT <<unique>>
   email : TEXT
   * created_at : DATETIME
+  erased_at : DATETIME
 }
 
 entity Device {
@@ -68,12 +70,12 @@ entity Quote {
   * job_id : INTEGER <<FK>>
   * prepared_by : INTEGER <<FK>>
   * labour_charge : DECIMAL
-  * parts_total : DECIMAL
-  * total_amount : DECIMAL
+  * gst_rate : DECIMAL
   * valid_until : DATE
   * quote_status : TEXT
   * price_change_flag : BOOLEAN
   * created_at : DATETIME
+  sent_at : DATETIME
   decided_at : DATETIME
 }
 
@@ -92,6 +94,7 @@ entity Part {
   --
   * part_name : TEXT
   * supplier_id : INTEGER <<FK>>
+  * hsn_code : TEXT
   * unit_price : DECIMAL
   * stock_quantity : INTEGER
   * reserved_quantity : INTEGER
@@ -116,17 +119,38 @@ entity PurchaseOrder {
   * order_status : TEXT
 }
 
+entity PurchaseOrderItem {
+  * purchase_order_item_id : INTEGER <<PK>>
+  --
+  * purchase_order_id : INTEGER <<FK>>
+  * part_id : INTEGER <<FK>>
+  * quantity_ordered : INTEGER
+  * quantity_received : INTEGER
+}
+
 entity Invoice {
   * invoice_id : INTEGER <<PK>>
   --
   * invoice_number : TEXT <<unique>>
-  * job_id : INTEGER <<FK>>
+  * job_id : INTEGER <<FK, unique>>
   * issued_by : INTEGER <<FK>>
-  * subtotal : DECIMAL
-  * gst_rate : DECIMAL
-  * gst_amount : DECIMAL
-  * total_amount : DECIMAL
   * issued_at : DATETIME
+  recipient_name : TEXT
+  recipient_address : TEXT
+  recipient_gstin : TEXT
+}
+
+entity InvoiceItem {
+  * invoice_item_id : INTEGER <<PK>>
+  --
+  * invoice_id : INTEGER <<FK>>
+  * line_type : TEXT
+  part_id : INTEGER <<FK>>
+  * description : TEXT
+  * hsn_or_sac : TEXT
+  * quantity : INTEGER
+  * unit_price : DECIMAL
+  * gst_rate : DECIMAL
 }
 
 entity Payment {
@@ -142,10 +166,20 @@ entity Payment {
 entity Warranty {
   * warranty_id : INTEGER <<PK>>
   --
-  * job_id : INTEGER <<FK>>
+  * job_id : INTEGER <<FK, unique>>
   * start_date : DATE
   * end_date : DATE
   terms : TEXT
+}
+
+entity StatusAlert {
+  * status_alert_id : INTEGER <<PK>>
+  --
+  * status_log_id : INTEGER <<FK, unique>>
+  * channel : TEXT
+  * message : TEXT
+  * alert_status : TEXT
+  * sent_at : DATETIME
 }
 
 Customer ||--|{ Device : owns
@@ -161,10 +195,15 @@ Part ||--o{ QuoteItem : "appears in"
 Supplier ||--o{ Part : supplies
 Supplier ||--o{ PurchaseOrder : receives
 Staff ||--o{ PurchaseOrder : creates
+PurchaseOrder ||--|{ PurchaseOrderItem : contains
+Part ||--o{ PurchaseOrderItem : "appears in"
 JobCard ||--o| Invoice : "billed by"
 Staff ||--o{ Invoice : issues
+Invoice ||--|{ InvoiceItem : contains
+Part |o--o{ InvoiceItem : "appears in"
 Invoice ||--o{ Payment : "paid by"
 Staff ||--o{ Payment : receives
 JobCard ||--o| Warranty : "covered by"
 JobCard |o--o{ JobCard : "warranty return of"
+StatusLog ||--o| StatusAlert : causes
 @enduml
