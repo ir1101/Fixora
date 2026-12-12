@@ -41,7 +41,7 @@ Nine states, two early exits and one rework loop. These states are the statuses 
 | From | To | Trigger |
 | --- | --- | --- |
 | (start) | Received | Job card created |
-| Received | Diagnosing | Assigned to a technician |
+| Received | Diagnosing | The assigned technician starts diagnosis |
 | Diagnosing | Quote sent | Fault found, quote prepared |
 | Diagnosing | Returned unrepaired | Cannot be repaired |
 | Quote sent | In repair | Approved, parts in stock |

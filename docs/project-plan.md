@@ -32,7 +32,7 @@ The Repair Shop Management System (RSMS), product name Fixora, replaces paper jo
 
 **Scope**
 
-- In scope: one shop with up to 5 staff; customers and devices; job cards and status tracking; quotes; parts stock; supplier reorder lists; billing with GST; warranty; simulated SMS or email alerts; owner reports.
+- In scope: one shop with up to 5 staff; customers and devices; job cards and status tracking; quotes; parts stock; supplier reorder lists; billing with GST; warranty; simulated SMS, WhatsApp or email alerts (change log C7); owner reports.
 - Out of scope: online payments, more than one branch, GST filing and accounting, links to supplier systems, and a native mobile app (the web system works in a phone browser instead).
 
 **Actors**
@@ -246,7 +246,7 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 | 1 | Form the team, agree topic and roles, choose the life cycle model, make first-cut size, budget and duration estimates | Project plan v0.1 (M1: plan agreed) | Parth Bagwe with all members | Plan drafted; the M1 vote is to be recorded in the meeting log |
 | 2 | Feasibility study (technical, economic, operational, schedule, legal); secondary research on existing repair shop software and published studies, in place of shop visits (change log C4) | Feasibility report, secondary research notes | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (feasibility report v0.3, 12 December 2026); team review at the Week 2 check-in |
 | 3 | Use cases and user stories; paper prototype of five key screens; check them against a shop owner persona drawn from the Week 2 research | Use case list, screen sketches | Aruhi Sharma, Ishu Raj | Done ahead of the baseline (12 December 2026): chapter 4, sections 4.5 to 4.8 and Appendices B and C; team review at the Week 3 check-in |
-| 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Not started |
+| 4 | SRS in the IEEE 830 structure with MoSCoW priorities; start the traceability matrix; team review | SRS v1.0 (M2: SRS frozen) | Aruhi Sharma, Samriddhi Shaw | Done ahead of the baseline (13 December 2026): SRS v1.0 in chapter 4, with issues S1 to S12 settled as business rules, acceptance criteria (WBS 6.1) and the traceability matrix; candidate changes decided (change log C7). Team sign-off (M2) at the Week 4 check-in |
 | 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Not started |
 | 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Not started |
 | 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Not started |
@@ -280,7 +280,7 @@ The five constraints also shape the system itself, which gives the SRS and desig
 
 ## Requirements starter
 
-These 23 requirements give the SRS a head start; confirm or change them after the Week 2 secondary research (chapter 3, Appendix A). Write the SRS in the IEEE 830 structure unless the circulated template sets another.
+These 23 requirements gave the SRS a head start. The Week 2 secondary research (chapter 3, Appendix A) confirmed them, and SRS v1.0 froze them in Week 4 (M2). Write the SRS in the IEEE 830 structure unless the circulated template sets another.
 
 **Functional requirements**
 
@@ -291,18 +291,20 @@ These 23 requirements give the SRS a head start; confirm or change them after th
 | FR3 | Front desk creates a job card with the fault and a promised date, and prints a receipt with the job number | Must | 1 |
 | FR4 | Staff move a job through defined statuses, and each change records who made it and when | Must | 1 |
 | FR5 | Owner or front desk assigns each job to a technician | Must | 1 |
-| FR6 | Staff search jobs by job number, phone number or status | Must | 1 |
+| FR6 | Staff search jobs by job number, phone number, status or assigned technician | Must | 1 |
 | FR7 | Technician prepares a quote from parts and labour; front desk records approval or rejection | Should | 2 |
 | FR8 | Owner maintains parts stock with a reorder level for each part | Should | 2 |
 | FR9 | The system reserves parts when a quote is sent and releases them if the quote is rejected | Should | 2 |
 | FR10 | The system lists parts to reorder, grouped by supplier | Should | 2 |
 | FR11 | Front desk generates a bill with GST and records the payment mode | Should | 2 |
 | FR12 | The system records warranty periods and links a warranty return to its original job | Could | 3 |
-| FR13 | The system sends status alerts by SMS or email, simulated in the prototype | Could | 3 |
+| FR13 | The system sends status alerts by SMS, WhatsApp or email, simulated in the prototype | Could | 3 |
 | FR14 | The system flags open quotes when a part price changes | Could | 3 |
 | FR15 | Owner views reports on turnaround time, revenue, technician workload and slow-moving stock | Could | 3 |
 
-Will not have this time: online payments, more than one branch and a customer mobile app.
+Will not have this time: online payments, more than one branch, a customer mobile app, a tracking link for customers, barcode or QR labels, and photos or a condition checklist at intake (change log C7).
+
+FR6 and FR13 were widened when the SRS was frozen (change log C7). SRS v1.0 (chapter 4) adds business rules BR1 to BR22, which say exactly what each requirement means, and acceptance criteria for every requirement.
 
 **Non-functional requirements** (targets set by the team; no published source confirms them, chapter 3, section 3.8)
 
@@ -345,7 +347,7 @@ Nine states, two early exits and one rework loop. These states are the statuses 
 | From | To | Trigger |
 | --- | --- | --- |
 | (start) | Received | Job card created |
-| Received | Diagnosing | Assigned to a technician |
+| Received | Diagnosing | The assigned technician starts diagnosis |
 | Diagnosing | Quote sent | Fault found, quote prepared |
 | Diagnosing | Returned unrepaired | Cannot be repaired |
 | Quote sent | In repair | Approved, parts in stock |

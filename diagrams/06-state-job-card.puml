@@ -15,7 +15,7 @@ state "Returned unrepaired" as ReturnedUnrepaired
 state "Closed" as Closed
 
 [*] --> Received : Job card created
-Received --> Diagnosing : Assigned to a technician
+Received --> Diagnosing : The assigned technician\nstarts diagnosis
 Diagnosing --> QuoteSent : Fault found, quote prepared
 Diagnosing --> ReturnedUnrepaired : Cannot be repaired
 QuoteSent --> InRepair : Approved, parts in stock
