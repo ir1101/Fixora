@@ -12,10 +12,17 @@
     {% if g.staff %}
     <nav>
       <a href="{{ url_for('jobs.board') }}" {% if request.endpoint == 'jobs.board' %}aria-current="page"{% endif %}>Job board</a>
-      <a href="{{ url_for('jobs.new_job') }}" {% if request.endpoint == 'jobs.new_job' %}aria-current="page"{% endif %}>New job</a>
+      {% if may(g.staff, 'create_job') %}<a href="{{ url_for('jobs.new_job') }}" {% if request.endpoint == 'jobs.new_job' %}aria-current="page"{% endif %}>New job</a>{% endif %}
+      {% if may(g.staff, 'manage_staff') %}<a href="{{ url_for('staff.staff_list') }}" {% if request.endpoint in ('staff.staff_list', 'staff.new_staff', 'staff.edit_staff') %}aria-current="page"{% endif %}>Staff</a>{% endif %}
+      {% if may(g.staff, 'manage_settings') %}<a href="{{ url_for('staff.shop_settings') }}" {% if request.endpoint == 'staff.shop_settings' %}aria-current="page"{% endif %}>Settings</a>{% endif %}
     </nav>
-    <div class="who">{{ g.staff['name'] }}{% if g.staff['role']|lower not in g.staff['name']|lower %} <span class="role">{{ g.staff['role'] }}</span>{% endif %}
-      <a href="{{ url_for('staff.switch') }}">Switch</a></div>
+    <div class="who">{{ g.staff['name'] }} <span class="role">{{ g.staff['role'] }}</span>
+      <a href="{{ url_for('auth.change_password') }}">Password</a>
+      <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="link">Log out</button>
+      </form>
+    </div>
     {% endif %}
   </header>
   <main>

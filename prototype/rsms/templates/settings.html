@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, token with context %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<form method="post" class="card narrow">
+  <h1>Shop settings</h1>
+  {{ token() }}
+  <p class="hint">Printed on every receipt.</p>
+  <label for="shop_name">Shop name *</label>
+  <input id="shop_name" name="shop_name" value="{{ form.get('shop_name', '') }}" required maxlength="100">
+  {{ field_error(errors, 'shop_name') }}
+  <label for="shop_address">Address</label>
+  <input id="shop_address" name="shop_address" value="{{ form.get('shop_address', '') }}" maxlength="200">
+  {{ field_error(errors, 'shop_address') }}
+  <label for="shop_phone">Phone</label>
+  <input id="shop_phone" name="shop_phone" type="tel" value="{{ form.get('shop_phone', '') }}" maxlength="15">
+  {{ field_error(errors, 'shop_phone') }}
+  <label for="diagnosis_charge">Diagnosis charge (Rs)</label>
+  <input id="diagnosis_charge" name="diagnosis_charge" inputmode="decimal" value="{{ form.get('diagnosis_charge', '') }}" maxlength="12">
+  <p class="hint">Charged when a device cannot be repaired (BR17). Enter 0 for no charge.</p>
+  {{ field_error(errors, 'diagnosis_charge') }}
+  <div class="actions"><a href="{{ url_for('jobs.board') }}">Cancel</a><button type="submit">Save settings</button></div>
+</form>
+{% endblock %}

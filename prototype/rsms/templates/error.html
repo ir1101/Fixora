@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>{% if code == 403 %}Not allowed{% elif code == 404 %}Not found{% else %}Something went wrong{% endif %}</h1>
+  <p>{{ message }}</p>
+  <p><a href="{{ url_for('jobs.board') }}">Back to the job board</a></p>
+</div>
+{% endblock %}

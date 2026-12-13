@@ -5,3 +5,11 @@
 {% macro status_badge(status) -%}
   <span class="badge badge-{{ status|lower|replace(' ', '-') }}">{{ status }}</span>
 {%- endmacro %}
+
+{% macro token() -%}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}
+
+{% macro due_mark(job) -%}
+  {% if job['is_late'] %}<span class="badge badge-late">Late</span>{% elif job['due_today'] %}<span class="badge badge-today">Due today</span>{% endif %}
+{%- endmacro %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Staff{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Staff</h1>
+  <a class="button" href="{{ url_for('staff.new_staff') }}">Add staff</a>
+</div>
+<div class="table-wrap">
+<table class="jobs">
+  <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Skills</th><th>Can log in</th></tr></thead>
+  <tbody>
+  {% for s in staff %}
+    <tr>
+      <td data-label="Name"><a href="{{ url_for('staff.edit_staff', staff_id=s['staff_id']) }}">{{ s['name'] }}</a></td>
+      <td data-label="Username">{{ s['username'] }}</td>
+      <td data-label="Role">{{ s['role'] }}</td>
+      <td data-label="Skills">{{ s['skills'] or '' }}</td>
+      <td data-label="Can log in">{{ 'Yes' if s['is_active'] else 'No' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

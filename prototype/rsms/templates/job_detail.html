@@ -1,11 +1,13 @@
 {% extends "base.html" %}
-{% from "_macros.html" import field_error, status_badge %}
+{% from "_macros.html" import field_error, status_badge, token with context %}
 {% block title %}{{ job['job_number'] }}{% endblock %}
 {% block content %}
+{% set status_form = 'to_status' in form %}
 <div class="page-head">
   <h1>{{ job['job_number'] }} {{ status_badge(job['status']) }}</h1>
-  <a href="{{ url_for('jobs.receipt', job_id=job['job_id']) }}">Receipt</a>
+  {% if may(g.staff, 'print_receipt') %}<a href="{{ url_for('jobs.receipt', job_id=job['job_id']) }}">Print receipt</a>{% endif %}
 </div>
+<p class="lead">{{ job['customer_name'] }}, <a href="tel:{{ job['phone'] }}">{{ job['phone'] }}</a> &middot; {{ job['brand'] }} {{ job['model'] }}</p>
 <div class="two-col">
   <section class="card">
     <h2>Job</h2>
@@ -20,43 +22,72 @@
       {% if job['closed_at'] %}<dt>Closed</dt><dd>{{ job['closed_at'][:16] }}</dd>{% endif %}
     </dl>
   </section>
-  <section class="card">
-    <h2>Update status</h2>
-    {% if next_statuses %}
-    <form method="post" action="{{ url_for('jobs.update_status', job_id=job['job_id']) }}">
-      <label for="to_status">New status</label>
-      <select id="to_status" name="to_status" required>
-        {% for to, trigger in next_statuses %}
-          <option value="{{ to }}" {% if form.get('to_status') == to %}selected{% endif %}>{{ to }} ({{ trigger }})</option>
-        {% endfor %}
-      </select>
-      {{ field_error(errors, 'to_status') }}
-      {% if job['status'] == 'Received' %}
-      <label for="technician_id">Technician{% if not job['assigned_technician_id'] %} *{% endif %}</label>
-      <select id="technician_id" name="technician_id">
-        <option value="">{{ 'Keep ' ~ job['technician_name'] if job['technician_name'] else 'Choose a technician' }}</option>
-        {% for t in technicians %}<option value="{{ t['staff_id'] }}">{{ t['name'] }}</option>{% endfor %}
-      </select>
-      {{ field_error(errors, 'technician_id') }}
-      {% endif %}
-      <label for="note">Note</label>
-      <input id="note" name="note" maxlength="300" value="{{ form.get('note', '') }}" placeholder="Optional, for example which test failed">
-      {{ field_error(errors, 'note') }}
-      <button type="submit">Save status</button>
-    </form>
-    {% else %}
-    <p class="muted">This job is closed. No further status changes.</p>
+  <div>
+    {% if can_assign %}
+    <section class="card">
+      <h2>Technician</h2>
+      <form method="post" action="{{ url_for('jobs.assign', job_id=job['job_id']) }}">
+        {{ token() }}
+        <label for="assign_technician_id">Assign to</label>
+        <select id="assign_technician_id" name="technician_id" required>
+          {% for t in technicians %}<option value="{{ t['staff_id'] }}" {% if t['staff_id'] == job['assigned_technician_id'] %}selected{% endif %}>{{ t['name'] }} ({{ t['open_jobs'] }} open job{{ '' if t['open_jobs'] == 1 else 's' }})</option>{% endfor %}
+        </select>
+        {% if not status_form %}{{ field_error(errors, 'technician_id') }}{% endif %}
+        <button type="submit">{{ 'Change technician' if job['assigned_technician_id'] else 'Assign' }}</button>
+      </form>
+    </section>
     {% endif %}
-  </section>
+    <section class="card">
+      <h2>Update status</h2>
+      {% if next_statuses %}
+      <form method="post" action="{{ url_for('jobs.update_status', job_id=job['job_id']) }}">
+        {{ token() }}
+        <input type="hidden" name="last_log_id" value="{{ latest_log_id }}">
+        <label for="to_status">Move to</label>
+        <select id="to_status" name="to_status" required>
+          {% for to, trigger in next_statuses %}
+            <option value="{{ to }}" {% if form.get('to_status') == to %}selected{% endif %}>{{ to }} ({{ trigger }})</option>
+          {% endfor %}
+        </select>
+        {{ field_error(errors, 'to_status') }}
+        {% if job['status'] == 'Received' and not job['assigned_technician_id'] and may(g.staff, 'assign_technician') %}
+        <label for="technician_id">Technician *</label>
+        <select id="technician_id" name="technician_id">
+          <option value="">Choose a technician</option>
+          {% for t in technicians %}<option value="{{ t['staff_id'] }}" {% if form.get('technician_id') == t['staff_id']|string %}selected{% endif %}>{{ t['name'] }} ({{ t['open_jobs'] }} open)</option>{% endfor %}
+        </select>
+        {% endif %}
+        {% if status_form %}{{ field_error(errors, 'technician_id') }}{% endif %}
+        <label for="note">Note</label>
+        <input id="note" name="note" maxlength="300" value="{{ form.get('note', '') }}">
+        {% set needs_note = [] %}{% for to, trigger in next_statuses %}{% if (job['status'], to) in note_required %}{% set _ = needs_note.append(to) %}{% endif %}{% endfor %}
+        <p class="hint">Up to 300 characters.{% if needs_note %} Required for {{ needs_note|join(' and ') }}: say why.{% endif %}</p>
+        {{ field_error(errors, 'note') }}
+        <button type="submit">Save status</button>
+      </form>
+      {% else %}
+      <p class="muted">This job is closed. No further status changes.</p>
+      {% endif %}
+    </section>
+  </div>
 </div>
 <section class="card">
   <h2>Status history</h2>
-  <ol class="history">
+  <div class="table-wrap">
+  <table class="jobs history-table">
+    <thead><tr><th>When</th><th>From</th><th>To</th><th>By</th><th>Note</th></tr></thead>
+    <tbody>
     {% for h in history %}
-      <li><strong>{{ h['to_status'] }}</strong>{% if h['from_status'] %} <span class="muted">from {{ h['from_status'] }}</span>{% endif %}
-        <span class="muted">{{ h['changed_at'][:16] }} by {{ h['changed_by_name'] }}</span>
-        {% if h['note'] %}<br>{{ h['note'] }}{% endif %}</li>
+      <tr>
+        <td data-label="When">{{ h['changed_at'][:16] }}</td>
+        <td data-label="From">{{ h['from_status'] or '' }}</td>
+        <td data-label="To">{{ h['to_status'] }}</td>
+        <td data-label="By">{{ h['changed_by_name'] }}</td>
+        <td data-label="Note">{{ h['note'] or '' }}</td>
+      </tr>
     {% endfor %}
-  </ol>
+    </tbody>
+  </table>
+  </div>
 </section>
 {% endblock %}

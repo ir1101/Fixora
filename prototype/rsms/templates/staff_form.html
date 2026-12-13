@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, token with context %}
+{% block title %}{{ member['name'] if member else 'Add staff' }}{% endblock %}
+{% block content %}
+<h1>{{ member['name'] if member else 'Add staff' }}</h1>
+<div class="two-col">
+<form method="post" class="card">
+  {{ token() }}
+  <input type="hidden" name="action" value="details">
+  <label for="name">Name *</label>
+  <input id="name" name="name" value="{{ form.get('name', '') }}" required maxlength="100">
+  {{ field_error(errors, 'name') }}
+  {% if member %}
+  <p><span class="muted">Username:</span> {{ member['username'] }}</p>
+  {% else %}
+  <label for="username">Username *</label>
+  <input id="username" name="username" value="{{ form.get('username', '') }}" required maxlength="30" autocapitalize="none">
+  {{ field_error(errors, 'username') }}
+  {% endif %}
+  <label for="role">Role *</label>
+  <select id="role" name="role">
+    {% for r in roles %}<option {% if form.get('role') == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+  </select>
+  {{ field_error(errors, 'role') }}
+  <label for="skills">Skills</label>
+  <input id="skills" name="skills" value="{{ form.get('skills') or '' }}" maxlength="200" placeholder="For technicians, for example: phones, screens">
+  {{ field_error(errors, 'skills') }}
+  {% if member %}
+  <label class="check"><input type="checkbox" name="is_active" value="1" {% if form.get('is_active') %}checked{% endif %}> Can log in</label>
+  {% else %}
+  <label for="password">First password *</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+  <p class="hint">8 to 128 characters. Ask them to change it after logging in.</p>
+  {{ field_error(errors, 'password') }}
+  {% endif %}
+  <div class="actions"><a href="{{ url_for('staff.staff_list') }}">Cancel</a><button type="submit">Save</button></div>
+</form>
+{% if member %}
+<form method="post" class="card">
+  {{ token() }}
+  <input type="hidden" name="action" value="password">
+  <h2>Reset password</h2>
+  <label for="new_password">New password</label>
+  <input id="new_password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+  {{ field_error(errors, 'password') }}
+  <button type="submit">Reset password</button>
+</form>
+{% endif %}
+</div>
+{% endblock %}

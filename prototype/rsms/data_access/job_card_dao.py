@@ -3,7 +3,7 @@ from .db import get_db
 
 # One query shape for every job list, joining the customer, device and staff names.
 _JOB_SELECT = """
-    SELECT j.*, d.device_type, d.brand, d.model, d.serial_or_imei, d.condition_notes,
+    SELECT j.*, d.device_type, d.brand, d.model, d.serial_or_imei,
            c.customer_id, c.name AS customer_name, c.phone, c.email,
            r.name AS received_by_name, t.name AS technician_name
     FROM JobCard j
@@ -24,14 +24,14 @@ def next_sequence(year):
 
 
 def insert(job_number, device_id, received_by, assigned_technician_id, fault_description,
-           promised_date, status, created_at):
+           condition_notes, promised_date, status, created_at):
     """Insert a job card and return its job_id."""
     cur = get_db().execute(
         "INSERT INTO JobCard (job_number, device_id, received_by, assigned_technician_id,"
-        " fault_description, promised_date, status, created_at)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        " fault_description, condition_notes, promised_date, status, created_at)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (job_number, device_id, received_by, assigned_technician_id, fault_description,
-         promised_date, status, created_at),
+         condition_notes, promised_date, status, created_at),
     )
     return cur.lastrowid
 
@@ -61,8 +61,12 @@ def assign_technician(job_id, staff_id):
     )
 
 
-def search(job_number=None, phone=None, status=None, include_closed=True, limit=200):
-    """Return jobs matching every filter given, soonest promised date first."""
+def search(job_number=None, phone=None, status=None, technician_id=None, include_closed=True,
+           promised_before=None, promised_on=None, open_statuses=None, limit=200):
+    """Return jobs matching every filter given, soonest promised date first.
+
+    promised_before and promised_on, with open_statuses, pick out late jobs and jobs due today.
+    """
     where, params = [], []
     if job_number:
         where.append("j.job_number = ?")
@@ -73,6 +77,18 @@ def search(job_number=None, phone=None, status=None, include_closed=True, limit=
     if status:
         where.append("j.status = ?")
         params.append(status)
+    if technician_id:
+        where.append("j.assigned_technician_id = ?")
+        params.append(technician_id)
+    if promised_before:
+        where.append("j.promised_date < ?")
+        params.append(promised_before)
+    if promised_on:
+        where.append("j.promised_date = ?")
+        params.append(promised_on)
+    if open_statuses:
+        where.append("j.status IN (%s)" % ", ".join("?" * len(open_statuses)))
+        params.extend(open_statuses)
     if not include_closed:
         where.append("j.status != 'Closed'")
     sql = _JOB_SELECT
@@ -81,3 +97,27 @@ def search(job_number=None, phone=None, status=None, include_closed=True, limit=
     sql += " ORDER BY j.promised_date, j.job_number LIMIT ?"
     params.append(limit)
     return get_db().execute(sql, params).fetchall()
+
+
+def count_due(open_statuses, promised_before=None, promised_on=None):
+    """Count open jobs promised before a date (late) or on a date (due today)."""
+    sql = ("SELECT COUNT(*) FROM JobCard WHERE status IN (%s)" % ", ".join("?" * len(open_statuses)))
+    params = list(open_statuses)
+    if promised_before:
+        sql += " AND promised_date < ?"
+        params.append(promised_before)
+    if promised_on:
+        sql += " AND promised_date = ?"
+        params.append(promised_on)
+    return get_db().execute(sql, params).fetchone()[0]
+
+
+def open_job_counts(closed_statuses):
+    """Return {technician staff_id: number of open jobs assigned to them}."""
+    rows = get_db().execute(
+        "SELECT assigned_technician_id, COUNT(*) FROM JobCard"
+        " WHERE assigned_technician_id IS NOT NULL AND status NOT IN (%s)"
+        " GROUP BY assigned_technician_id" % ", ".join("?" * len(closed_statuses)),
+        list(closed_statuses),
+    ).fetchall()
+    return {r[0]: r[1] for r in rows}

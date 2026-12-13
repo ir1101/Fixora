@@ -1,5 +1,6 @@
-"""RSMS core prototype (Increment 1): create a job card, update its status, search jobs."""
+"""RSMS Increment 1: log in, create a job card, assign a technician, update status, search jobs."""
 import os
+from datetime import timedelta
 
 from flask import Flask
 
@@ -10,9 +11,13 @@ def create_app(test_config=None):
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("RSMS_SECRET_KEY") or os.urandom(24),
         DATABASE=os.path.join(app.instance_path, "rsms.sqlite"),
-        # Printed on the receipt; each shop sets its own name.
-        SHOP_NAME=os.environ.get("RSMS_SHOP_NAME") or "Repair shop",
+        # The shop's details and rates (services/settings.py); the owner edits them.
+        SETTINGS_FILE=os.path.join(app.instance_path, "settings.json"),
         PASSWORD_HASH_METHOD="scrypt",
+        # The session cookie: not readable by scripts, not sent by other sites' forms (NFR4).
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
     )
     if test_config:
         app.config.update(test_config)
@@ -27,7 +32,10 @@ def create_app(test_config=None):
     from . import cli
     cli.init_app(app)
 
-    from .routes import jobs, staff
+    from . import routes
+    from .routes import auth, jobs, staff
+    routes.init_app(app)
+    app.register_blueprint(auth.bp)
     app.register_blueprint(staff.bp)
     app.register_blueprint(jobs.bp)
     return app

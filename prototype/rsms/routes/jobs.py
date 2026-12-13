@@ -1,98 +1,146 @@
-"""Job pages: job board and search, new job, receipt, job detail and status update."""
+"""Job pages: job board and search, new job, job page, assignment, status update, receipt."""
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from . import staff_required
-from ..services import job_service, search_service, staff_service, status_service
-from ..services.errors import NotFoundError, ValidationError
+from . import login_required
+from ..services import (auth_service, clock, job_service, search_service, settings, staff_service,
+                        status_service)
+from ..services.errors import ForbiddenError, NotFoundError, ValidationError
 
 bp = Blueprint("jobs", __name__)
 
 
 @bp.route("/")
-@staff_required
+@login_required()
 def board():
-    """Job board with search by job number, phone number or status (FR6)."""
-    q = request.args.get("q", "")
-    status = request.args.get("status", "")
+    """Job board: search by job number, phone, status or technician; late jobs (FR6, BR8)."""
+    args = {k: request.args.get(k, "") for k in ("q", "status", "technician_id", "when")}
     show_closed = request.args.get("show_closed") == "1"
     errors = {}
     try:
-        jobs = search_service.search_jobs(q, status, show_closed)
+        jobs = search_service.search_jobs(args["q"], args["status"], show_closed,
+                                          args["technician_id"], args["when"])
     except ValidationError as exc:
         errors, jobs = exc.errors, []
-    exact_number = bool(q) and search_service.JOB_NUMBER_RE.match(q.strip().upper())
+    exact_number = bool(args["q"]) and search_service.JOB_NUMBER_RE.match(args["q"].strip().upper())
     if len(jobs) == 1 and exact_number and not errors:
         return redirect(url_for("jobs.detail", job_id=jobs[0]["job_id"]))
-    return render_template("job_board.html", jobs=jobs, q=q, status=status, show_closed=show_closed,
+    return render_template("job_board.html", jobs=jobs, args=args, show_closed=show_closed,
                            statuses=status_service.STATUSES, errors=errors,
+                           technicians=staff_service.list_technicians(),
+                           counts=search_service.due_counts(),
+                           filtered=any(args.values()) or show_closed,
                            capped=len(jobs) >= search_service.SEARCH_LIMIT)
 
 
 @bp.route("/jobs/new", methods=("GET", "POST"))
-@staff_required
+@login_required("create_job")
 def new_job():
-    """New job form (FR2, FR3)."""
-    form, errors = {}, {}
+    """New job form (FR2, FR3), with Find for a returning customer (finding P1, AC2.2)."""
+    form, errors, found = {}, {}, None
     if request.method == "POST":
         form = request.form
-        try:
-            job = job_service.create_job(form, g.staff["staff_id"])
-        except ValidationError as exc:
-            errors = exc.errors
+        if form.get("action") == "find":
+            try:
+                found = job_service.find_customer(form.get("phone", ""))
+            except ValidationError as exc:
+                errors = exc.errors
+            if found is None and not errors:
+                flash("New customer: this phone number is not registered yet.", "info")
         else:
-            flash(f"Job {job['job_number']} created.", "success")
-            if job_service.name_differs(form, job):
-                flash(f"Phone {job['phone']} is already registered to {job['customer_name']}, so the "
-                      "job was added to that customer. If this is a different person, use their "
-                      "own phone number.", "warning")
-            return redirect(url_for("jobs.receipt", job_id=job["job_id"]))
-    return render_template("new_job.html", form=form, errors=errors,
+            try:
+                job = job_service.create_job(form, g.staff["staff_id"])
+            except ValidationError as exc:
+                errors = exc.errors
+                found = _lookup_quietly(form.get("phone", ""))
+            else:
+                flash(f"Job {job['job_number']} created.", "success")
+                if job_service.name_differs(form, job):
+                    flash(f"Phone {job['phone']} is already registered to {job['customer_name']}, "
+                          "so the job was added to that customer. If this is a different person, "
+                          "use their own phone number.", "warning")
+                return redirect(url_for("jobs.receipt", job_id=job["job_id"]))
+    if found and not form.get("name"):
+        form = {**form, "name": found["customer"]["name"]}
+    return render_template("new_job.html", form=form, errors=errors, found=found,
                            device_types=job_service.DEVICE_TYPES,
-                           technicians=staff_service.list_technicians())
+                           technicians=staff_service.list_technicians(),
+                           today=clock.today()), (400 if errors else 200)
 
 
-def _render_detail(job_id, errors=None, form=None):
-    """Render the job detail page, with any errors from a failed status update."""
+def _lookup_quietly(phone):
+    """Return the returning customer for a phone number, or None if it is new or not valid."""
+    try:
+        return job_service.find_customer(phone)
+    except ValidationError:
+        return None
+
+
+def _render_detail(job_id, errors=None, form=None, status=200):
+    """Render the job page, with any errors from a failed update."""
     try:
         job = job_service.get_job(job_id)
     except NotFoundError:
         abort(404)
     return render_template("job_detail.html", job=job,
                            history=status_service.history(job_id),
+                           latest_log_id=status_service.latest_log_id(job_id),
                            next_statuses=status_service.allowed_next(job["status"]),
+                           note_required=status_service.NOTE_REQUIRED,
                            technicians=staff_service.list_technicians(),
-                           errors=errors or {}, form=form or {})
+                           can_assign=(auth_service.may(g.staff, "assign_technician")
+                                       and job["status"] not in job_service.NO_ASSIGNMENT),
+                           errors=errors or {}, form=form or {}), status
 
 
 @bp.route("/jobs/<int:job_id>")
-@staff_required
+@login_required()
 def detail(job_id):
-    """Job detail with status history and the status update form (FR4)."""
+    """Job page: details, technician, status update and history (FR4, FR5)."""
     return _render_detail(job_id)
 
 
+@bp.route("/jobs/<int:job_id>/assign", methods=("POST",))
+@login_required("assign_technician")
+def assign(job_id):
+    """Assign or replace the job's technician (FR5, UC5, BR6)."""
+    try:
+        job = job_service.assign_technician(job_id, request.form.get("technician_id"), g.staff)
+    except NotFoundError:
+        abort(404)
+    except ForbiddenError:
+        abort(403)
+    except ValidationError as exc:
+        return _render_detail(job_id, errors=exc.errors, form=request.form, status=400)
+    flash(f"{job['technician_name']} is now the technician for {job['job_number']}.", "success")
+    return redirect(url_for("jobs.detail", job_id=job_id))
+
+
 @bp.route("/jobs/<int:job_id>/status", methods=("POST",))
-@staff_required
+@login_required("update_status")
 def update_status(job_id):
-    """Apply a status change and log it (FR4)."""
+    """Apply a status change and log it (FR4, BR6, BR7)."""
     try:
         job = status_service.change_status(
             job_id, request.form.get("to_status", ""), g.staff["staff_id"],
-            note=request.form.get("note", ""), technician_id=request.form.get("technician_id"))
+            note=request.form.get("note", ""), technician_id=request.form.get("technician_id"),
+            expected_log_id=request.form.get("last_log_id"))
     except NotFoundError:
         abort(404)
+    except ForbiddenError:
+        abort(403)
     except ValidationError as exc:
-        return _render_detail(job_id, errors=exc.errors, form=request.form), 400
+        return _render_detail(job_id, errors=exc.errors, form=request.form, status=400)
     flash(f"Job {job['job_number']} is now {job['status']}.", "success")
     return redirect(url_for("jobs.detail", job_id=job_id))
 
 
 @bp.route("/jobs/<int:job_id>/receipt")
-@staff_required
+@login_required("print_receipt")
 def receipt(job_id):
-    """Printable intake receipt with the job number (FR3)."""
+    """Printable intake receipt (FR3, BR10)."""
     try:
         job = job_service.get_job(job_id)
     except NotFoundError:
         abort(404)
-    return render_template("receipt.html", job=job)
+    return render_template("receipt.html", job=job, shop=settings.get_settings(),
+                           privacy=settings.privacy_notice())
