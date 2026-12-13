@@ -4,6 +4,7 @@
 ' decisions (predicate nodes). The node numbers are used in chapter 8, section 8.6 and in
 ' prototype/tests/test_basis_path.py. Edges: 43. Nodes: 30. V(G) = 43 - 30 + 2 = 15.
 !pragma layout smetana
+left to right direction
 title Control flow graph of change_status (predicate nodes shaded)
 hide stereotype
 skinparam ArrowColor Black
@@ -95,7 +96,7 @@ n27 --> n29 : F
 n28 --> n29
 n29 --> nE
 
-legend right
+legend bottom
   <b>Nodes</b>
   1 job not found?  2 raise NotFoundError
   3 staff not found?  4 raise NotFoundError

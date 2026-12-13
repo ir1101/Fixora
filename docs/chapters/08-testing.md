@@ -242,9 +242,9 @@ WBS 6.3, Week 10. Module: `status_service.change_status` (`prototype/rsms/servic
 
 **Control flow graph.** Figure 8.1 draws one node for each block of statements and one for each `if` or `elif` decision, with a single exit E for the normal return and the six places where the function raises an error.
 
-Figure 8.1: Control flow graph of `change_status` (`diagrams/08-flow-graph-change-status.puml`).
-
 ![Figure 8.1: Control flow graph of change_status](../../diagrams/png/08-flow-graph-change-status.png)
+
+Figure 8.1: Control flow graph of `change_status` (`diagrams/08-flow-graph-change-status.puml`). Shaded nodes are decisions; the legend says what each node does.
 
 **Cyclomatic complexity.** Worked out three ways, which agree (Pressman and Maxim, 2020):
 

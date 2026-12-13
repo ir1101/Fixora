@@ -152,7 +152,8 @@ def build():
     doc.add_heading("Appendix E: Traceability matrix", 1)
     matrix = req.section(ch4, "## 4.10 Traceability matrix", "## 4.11 ")
     matrix = matrix.split("\n", 1)[1]
-    add_para(doc, "Copied from chapter 4, section 4.10, as it stands at M3.", italic=True)
+    add_para(doc, "Copied from chapter 4, section 4.10, as it stood when this file was "
+                  "built. The test column is filled in from Week 8.", italic=True)
     render_markdown(doc, matrix, appendix_map)
 
     doc.add_page_break()
