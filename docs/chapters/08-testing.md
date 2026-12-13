@@ -102,7 +102,7 @@ The job card state diagram (Figure 6.6) has nine statuses and 12 allowed moves. 
 
 ## 8.4 Black-box test cases
 
-Each case names the classes or limits it covers, the acceptance criterion it checks and the automated test that runs it (module and function in `prototype/tests`). All 59 cases were run on 13 December 2026 (Week 10 work, ahead of the baseline); the full output is in `docs/testing/test-run-2026-12-13.txt`.
+Each case names the classes or limits it covers, the acceptance criterion it checks and the automated test that runs it (module and function in `prototype/tests`). All 61 cases were run on 13 December 2026 (Week 10 work, ahead of the baseline); the full output is in `docs/testing/test-run-2026-12-13.txt`.
 
 | ID | Requirement and criterion | Technique | Input | Expected result | Automated test | Actual result | Pass or fail |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -165,6 +165,8 @@ Each case names the classes or limits it covers, the acceptance criterion it che
 | TC57 | NFR6, ACN6.1 | BVA: 360 pixels | Every Increment 1 page at 360 pixels wide | No sideways scrolling | test_phone_width: test_acn6_1_pages_fit_360_pixels | As expected | Pass |
 | TC58 | NFR7, ACN7.1 | Inspection by script | The prototype's imports and SQL | No route imports data access; only data access runs SQL | test_design: test_acn7_1_* | As expected | Pass |
 | TC59 | NFR8, ACN8.1, ACN8.2 | Inspection by script; EP | The Customer table; a receipt with no diagnosis charge | Only name, phone and email kept; the privacy notice printed | test_design: test_acn8_1_only_name_phone_and_email_are_kept_about_a_customer; test_create_job_card: test_acn8_2_receipt_with_no_charge_still_has_the_privacy_notice | As expected | Pass |
+| TC60 | FR1, AC1.4 | EP | Log out, then open the job board | Sent to the log in page | test_login: test_ac1_4_log_out_ends_the_session | As expected | Pass |
+| TC61 | NFR4, ACN4.1 | Inspection by script | The stored password of every account; a new install | Only a salted hash is stored, never the password; the real app uses scrypt | test_login: test_acn4_1_only_a_salted_hash_is_stored, test_acn4_1_real_app_uses_scrypt | As expected | Pass |
 
 ## 8.5 Increment 1 review at the M4 demo
 
@@ -288,7 +290,7 @@ V(G) = 15 is the upper bound on the number of independent paths, and so on the n
 
 ## 8.7 Defect log
 
-WBS 6.4. Every fault found from the start of Week 8, by a test or by looking at the pages, whether in the product or in the tests. The design review findings D1 to D13 (chapter 6, section 6.8) are gaps against the design, not faults, and are recorded there.
+WBS 6.4. Every fault found from the start of Week 8, by a test or by looking at the pages, whether in the product or in the tests. DEF-6 was added in Week 11. The design review findings D1 to D13 (chapter 6, section 6.8) are gaps against the design, not faults, and are recorded there.
 
 | ID | Found in | How found | Description | Origin | Severity | Status | Fixed by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -297,6 +299,7 @@ WBS 6.4. Every fault found from the start of Week 8, by a test or by looking at 
 | DEF-3 | Week 8 | Screenshots at 360 pixels | On a phone the menu links split across two lines, and the Log out button used a different font size from the other links (NFR6) | Code | Low | Fixed in `style.css` | Ishu Raj |
 | DEF-4 | Week 8 | Automated test | The NFR1 timing test put jobs in Closed without a closing time, which the new schema rule refuses | Test | Low | Fixed: the test data sets `closed_at` | Samriddhi Shaw |
 | DEF-5 | Week 8 | Full test run | The phone width test failed, instead of being skipped, on a PC where Playwright is installed but its browser is not | Test | Low | Fixed: the test is skipped with a reason | Samriddhi Shaw |
+| DEF-6 | Week 11 | Screenshots for the user manual | In the top bar, the Log out button sat lower than the Password link next to it | Code | Low | Fixed in `style.css`: the items line up on their text baseline | Ishu Raj |
 
 No defect is open. None was found by the black-box cases or the basis path tests in Weeks 9 and 10: the code they test had already been through the Week 8 tests, so they serve as the record that it meets the acceptance criteria and as regression tests from now on.
 
@@ -325,11 +328,11 @@ WBS 6.4, Week 10 (done on 13 December 2026, ahead of the baseline).
 | Item | Result |
 | --- | --- |
 | Build tested | Increment 1, `prototype/` on branch `claude/project-thread-w5z1l3` at the Week 10 commit |
-| Black-box test cases | 59 run, 59 passed |
+| Black-box test cases | 61 run, 61 passed; together with the three demo checks in section 8.5 they cover all 48 acceptance criteria of Increment 1 |
 | Basis path tests | 13 paths and 5 condition tests run, all passed; every statement and branch of `change_status` executed |
 | Automated tests in all | 344 run, 344 passed |
 | Acceptance criteria for Increment 1 | All automated criteria for FR1 to FR6 and NFR1, NFR3 to NFR8 pass. Three need the demo: ACN2.1 (timed trial), ACN3.2 (no internet) and ACN6.2 (four browsers), in section 8.5 |
-| Defects | 5 found, 5 fixed, none open (section 8.7): 1 high, 1 medium, 3 low; by origin 1 design, 2 code, 2 test |
+| Defects | 5 found, 5 fixed, none open (section 8.7): 1 high, 1 medium, 3 low; by origin 1 design, 2 code, 2 test. DEF-6, a low one, was found and fixed in Week 11 |
 | Coverage | 98% of the statements and branches of the prototype |
 | Exit criteria (section 8.2) | Met for the automated part: every case passes and no high-severity defect is open. Increment 1 is complete once the three demo checks pass and the team signs M4 |
 

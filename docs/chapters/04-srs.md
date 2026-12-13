@@ -787,7 +787,7 @@ WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case colu
 
 | Requirement | Use case | User stories | Business rules | Acceptance criteria | Design element | Test |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR1 | UC1 | US1, US2 | BR3 | AC1.1 to AC1.5 | auth, auth_service; Staff table (6.5) | TC01 to TC04, TC07 to TC10, TC54; test_login.py |
+| FR1 | UC1 | US1, US2 | BR3 | AC1.1 to AC1.5 | auth, auth_service; Staff table (6.5) | TC01 to TC04, TC07 to TC10, TC54, TC60; test_login.py |
 | FR2 | UC2 | US3 | BR1, BR2, BR9 | AC2.1 to AC2.5 | Figures 6.3, 6.7; job_service; Customer, Device tables | TC12, TC14 to TC20, TC23 to TC26; R1; test_create_job_card.py |
 | FR3 | UC3, UC4 | US4, US5 | BR4, BR5, BR10 | AC3.1 to AC3.5 | Figures 6.3, 6.12; job_service; JobCard table | TC12, TC13, TC21, TC22, TC27; R1; test_create_job_card.py |
 | FR4 | UC6 | US7, US8 | BR6, BR7 | AC4.1 to AC4.7 | Figures 6.6, 6.8; status_service; StatusLog table | TC28 to TC36; BP01 to BP13; R2, R4; test_update_status.py, test_basis_path.py |
@@ -805,7 +805,7 @@ WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case colu
 | NFR1 | UC7 | US9 | | ACN1.1 | search_service; indexes (6.5.3) | TC51; test_search_jobs.py (timing) |
 | NFR2 | UC3 | US4 | BR4 | ACN2.1 | Figure 6.7 | Timed trial at the M4 demo (section 8.5) |
 | NFR3 | | | | ACN3.1, ACN3.2 | Figure 6.14; cli backup command | TC55; test_backup.py; ACN3.2 at the M4 demo (section 8.5) |
-| NFR4 | UC1, UC15 | US1 | BR3 | ACN4.1 to ACN4.4 | Figure 6.1; auth_service | TC05 to TC07, TC10, TC11; test_login.py |
+| NFR4 | UC1, UC15 | US1 | BR3 | ACN4.1 to ACN4.4 | Figure 6.1; auth_service | TC05 to TC07, TC10, TC11, TC61; test_login.py |
 | NFR5 | UC6 | US8 | BR7 | ACN5.1, ACN5.2 | Figure 6.6; db.transaction; StatusLog triggers (6.5.3) | TC36, TC56; test_update_status.py, test_design.py |
 | NFR6 | All | US7 | | ACN6.1, ACN6.2 | Figures 6.7 to 6.12; style.css | TC57; test_phone_width.py; ACN6.2 at the M4 demo (section 8.5) |
 | NFR7 | | | | ACN7.1 | Figures 6.1, 6.13 | TC58; test_design.py |

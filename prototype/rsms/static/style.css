@@ -121,3 +121,4 @@ tr.late td:first-child { box-shadow: inset 4px 0 0 var(--error); }
 .topbar nav a { white-space: nowrap; }
 button.link { font-size: inherit; line-height: inherit; }
 .lead { margin-top: 0; }
+.who { align-items: baseline; }
