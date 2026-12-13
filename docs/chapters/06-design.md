@@ -142,7 +142,7 @@ Composite keys are then replaced by single generated keys (`quote_item_id` and s
 
 | Relation | Transitive dependency | Result |
 | --- | --- | --- |
-| JOB_SLIP | job → device → customer → customer name, phone, email | Customer and Device tables |
+| JOB_SLIP | job → device → customer → customer name, phone, email | Customer and Device tables. The condition notes stay with the job: they describe the device at one intake, not the device for ever (finding D13) |
 | JOB_SLIP | job → technician → technician name, skills | Staff table; JobCard keeps `assigned_technician_id` and `received_by` |
 | PART | part → supplier → supplier name, phone | Supplier table |
 | JOB_SLIP | job → status history → current status | Kept: `JobCard.status` is a fact about the job that the status rules check on every change, and the log records how it got there |
@@ -262,24 +262,25 @@ Flask's built-in server is meant for development only and "is not designed to be
 
 WBS 4.4, Week 7. Reviewer: Dheeraj Rao (system designer), with Shravya Sinha for the database. Done on 13 December 2026, ahead of the baseline. The review checks that the models agree with each other and with SRS v1.0 before the design is frozen at M3 (risk R2).
 
-**How names were checked.** `python tools/check_names.py` reads the data dictionary and compares it with the design schema, the ER diagram, the class diagram (keys aside, since associations show them) and every flow to or from a data store in the DFDs. Result: all 16 entities and 112 attributes match in all four models. To make sure the script catches mistakes, it was run once against a copy of the dictionary with one attribute misspelt and one entity left out of a data store; it reported both.
+**How names were checked.** `python tools/check_names.py` reads the data dictionary and compares it with the design schema, the ER diagram, the class diagram (keys aside, since associations show them) and every flow to or from a data store in the DFDs. Result: all 16 entities and 112 attributes match in all four models. Since Week 8 it also checks that the prototype's tables are the design's, word for word. To make sure the script catches mistakes, it was run once against a copy of the dictionary with one attribute misspelt and one entity left out of a data store; it reported both.
 
 | No. | Item checked | Result | Action | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| D1 | Prototype schema against the design schema | The five Increment 1 tables differ: older checks, and `Customer.erased_at` is missing | Replace the prototype's `schema.sql` with the Increment 1 part of the design schema; add the name check to the test suite | Shravya Sinha | Week 8 (WBS 5.1) |
-| D2 | State diagram against `status_service` | The Received to Diagnosing trigger in the code still reads "Assigned to a technician" (change log C7 changed it) | Change the text in the code and the prototype README | Ishu Raj | Week 8 |
-| D3 | BR6 against the prototype | A technician can be chosen only at intake or when moving to Diagnosing; there is no assignment on the job page, and assignment is not refused at Testing or later | Add assignment to the job page (Figure 6.8) with the BR6 checks | Ishu Raj | Week 8 |
-| D4 | BR7 against the prototype | The note is never required, and a change made by someone else after the page was opened is not detected | Require the note for the two moves in BR7; send the latest status log number with the form and refuse the change if it has moved on | Ishu Raj | Week 8 |
+| D1 | Prototype schema against the design schema | The five Increment 1 tables differ: older checks, and `Customer.erased_at` is missing | Replace the prototype's `schema.sql` with the Increment 1 part of the design schema; add the name check to the test suite | Shravya Sinha | Done in Week 8 (WBS 5.1); `test_design.py` runs the name check |
+| D2 | State diagram against `status_service` | The Received to Diagnosing trigger in the code still reads "Assigned to a technician" (change log C7 changed it) | Change the text in the code and the prototype README | Ishu Raj | Done in Week 8 |
+| D3 | BR6 against the prototype | A technician can be chosen only at intake or when moving to Diagnosing; there is no assignment on the job page, and assignment is not refused at Testing or later | Add assignment to the job page (Figure 6.8) with the BR6 checks | Ishu Raj | Done in Week 8 |
+| D4 | BR7 against the prototype | The note is never required, and a change made by someone else after the page was opened is not detected | Require the note for the two moves in BR7; send the latest status log number with the form and refuse the change if it has moved on | Ishu Raj | Done in Week 8 |
 | D5 | Revised quotes | The data dictionary had no status for a quote that a revised quote replaces, although BR11 releases its reservations | `Quote.quote_status` gains Replaced (data dictionary version 0.3); `Quote.revise()` added to Figure 6.2 | Shravya Sinha | Done |
 | D6 | QuoteItem lines | Two lines for the same part would reserve it twice | One line per part on a quote (unique key) | Shravya Sinha | Done |
 | D7 | Warranty with no period | A row for "none" would have a zero-length period | No Warranty row when no warranty is given | Shravya Sinha | Done |
 | D8 | Money in SQLite | No exact decimal type | Paise in INTEGER columns (section 6.5.3) | Shravya Sinha | Done |
 | D9 | Every functional and non-functional requirement has a design element | All 23 have one; the design element column of the traceability matrix (section 4.10) is now filled in | | Aruhi Sharma | Done |
-| D10 | Layering (NFR7) in the prototype | No route module imports data access; checked by reading the imports | Add an automatic test (ACN7.1) | Samriddhi Shaw | Week 8 |
-| D11 | Login and form tokens (FR1, NFR4) | The prototype has a "working as" name picker and no form tokens (change log C3 shortcut) | Build login with hashed passwords, roles, form tokens and a 12-hour session | Ishu Raj | Week 8 |
-| D12 | Receipt against BR10 | The prototype receipt lacks the shop's address and phone number, the diagnosis charge and the full privacy notice | Add a settings module and print every BR10 item (Figure 6.12) | Ishu Raj | Week 8 |
+| D10 | Layering (NFR7) in the prototype | No route module imports data access; checked by reading the imports | Add an automatic test (ACN7.1) | Samriddhi Shaw | Done in Week 8 |
+| D11 | Login and form tokens (FR1, NFR4) | The prototype has a "working as" name picker and no form tokens (change log C3 shortcut) | Build login with hashed passwords, roles, form tokens and a 12-hour session | Ishu Raj | Done in Week 8 |
+| D12 | Receipt against BR10 | The prototype receipt lacks the shop's address and phone number, the diagnosis charge and the full privacy notice | Add a settings module and print every BR10 item (Figure 6.12) | Ishu Raj | Done in Week 8 |
+| D13 | Condition notes on a returning customer's device (found in Week 8 while building finding P1, before the M3 sign-off) | `Device.condition_notes` would be overwritten at each intake of the same device, losing the record of earlier damage | Move `condition_notes` to `JobCard` (data dictionary version 0.3, Figures 5.6 and 6.2, schema) | Shravya Sinha | Done |
 
-Findings D1 to D4 and D10 to D12 are gaps in the Increment 1 code, not in the design, so they do not stop the design freeze; they are the first tasks of Week 8.
+Findings D1 to D4 and D10 to D12 are gaps in the Increment 1 code, not in the design, so they do not stop the design freeze; they were the first tasks of Week 8 and are fixed, with tests (`prototype/README.md`). Finding D13 was a design fault, found and fixed in Week 8 before the team's M3 sign-off. Week 8 also found one fault in the design schema: a date check written as `promised_date = date(promised_date)` lets a value that is not a date through, because `date()` then returns NULL and a CHECK that gives NULL passes. The checks now read `promised_date IS date(promised_date)`; this is defect DEF-1 in chapter 8.
 
 **M3 sign-off: design frozen.** To be completed by the team at the Week 7 meeting. After sign-off, a change to any model goes through the change log.
 

@@ -50,8 +50,7 @@ CREATE TABLE Device (
     device_type     TEXT    NOT NULL CHECK (device_type IN ('Phone', 'Laptop', 'Tablet')),
     brand           TEXT    NOT NULL CHECK (length(brand) BETWEEN 1 AND 50),
     model           TEXT    NOT NULL CHECK (length(model) BETWEEN 1 AND 50),
-    serial_or_imei  TEXT    CHECK (serial_or_imei IS NULL OR length(serial_or_imei) <= 30),
-    condition_notes TEXT    CHECK (condition_notes IS NULL OR length(condition_notes) <= 500)
+    serial_or_imei  TEXT    CHECK (serial_or_imei IS NULL OR length(serial_or_imei) <= 30)
 );
 
 CREATE TABLE JobCard (
@@ -62,7 +61,8 @@ CREATE TABLE JobCard (
     received_by            INTEGER NOT NULL REFERENCES Staff (staff_id),
     assigned_technician_id INTEGER REFERENCES Staff (staff_id),
     fault_description      TEXT    NOT NULL CHECK (length(fault_description) BETWEEN 1 AND 500),
-    promised_date          TEXT    NOT NULL CHECK (promised_date = date(promised_date)),
+    condition_notes        TEXT    CHECK (condition_notes IS NULL OR length(condition_notes) <= 500),
+    promised_date          TEXT    NOT NULL CHECK (promised_date IS date(promised_date)),
     status                 TEXT    NOT NULL CHECK (status IN (
                                'Received', 'Diagnosing', 'Quote sent', 'Awaiting parts', 'In repair',
                                'Testing', 'Ready for pickup', 'Returned unrepaired', 'Closed')),
@@ -117,7 +117,7 @@ CREATE TABLE Quote (
     prepared_by       INTEGER NOT NULL REFERENCES Staff (staff_id),
     labour_charge     INTEGER NOT NULL CHECK (labour_charge >= 0),
     gst_rate          INTEGER NOT NULL CHECK (gst_rate BETWEEN 0 AND 10000),
-    valid_until       TEXT    NOT NULL CHECK (valid_until = date(valid_until)),
+    valid_until       TEXT    NOT NULL CHECK (valid_until IS date(valid_until)),
     quote_status      TEXT    NOT NULL DEFAULT 'Draft'
                               CHECK (quote_status IN ('Draft', 'Sent', 'Approved', 'Rejected', 'Replaced')),
     price_change_flag INTEGER NOT NULL DEFAULT 0 CHECK (price_change_flag IN (0, 1)),
@@ -197,8 +197,8 @@ CREATE TABLE Payment (
 CREATE TABLE Warranty (
     warranty_id INTEGER PRIMARY KEY AUTOINCREMENT,
     job_id      INTEGER NOT NULL UNIQUE REFERENCES JobCard (job_id),
-    start_date  TEXT    NOT NULL CHECK (start_date = date(start_date)),
-    end_date    TEXT    NOT NULL CHECK (end_date = date(end_date) AND end_date > start_date),
+    start_date  TEXT    NOT NULL CHECK (start_date IS date(start_date)),
+    end_date    TEXT    NOT NULL CHECK (end_date IS date(end_date) AND end_date > start_date),
     terms       TEXT    CHECK (terms IS NULL OR length(terms) <= 300)
 );
 

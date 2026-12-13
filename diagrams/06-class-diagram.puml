@@ -25,7 +25,6 @@ class Device {
   - brand : String
   - model : String
   - serial_or_imei : String
-  - condition_notes : String
   + sacCode() : String
 }
 
@@ -33,6 +32,7 @@ class JobCard {
   - job_id : int
   - job_number : String
   - fault_description : String
+  - condition_notes : String
   - promised_date : Date
   - status : String
   - created_at : DateTime

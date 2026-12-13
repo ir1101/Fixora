@@ -22,13 +22,14 @@ Key: PK primary key, FK foreign key, M mandatory, O optional.
 
 ## Changes in version 0.3
 
-The Week 7 design review (chapter 6, section 6.8) checked every name against the database schema, the ER diagram, the class diagram and the DFDs with `tools/check_names.py`. All names matched. The review made four small changes, none of which adds or renames an attribute.
+The Week 7 design review (chapter 6, section 6.8) checked every name against the database schema, the ER diagram, the class diagram and the DFDs with `tools/check_names.py`. All names matched. The review made the five small changes below; one attribute moves to another entity and none is added or renamed.
 
 | Change | Reason |
 | --- | --- |
 | `Quote.quote_status` gains the value Replaced | A revised quote replaces the old one (relationship table below), and BR11 releases the old quote's reservations. The old quote needs a status that says it is no longer live, while it keeps the price the customer was first given. A job has at most one quote that is not Replaced |
 | `QuoteItem`: one line per part on a quote | Two lines for the same part would reserve it twice; the quantity is raised instead. `PurchaseOrderItem` already had this rule |
 | `Customer.phone` is stored as the 10 digits only | BR1 ignores spaces, dashes and a leading +91, 91 or 0, so the stored number is the cleaned one and search can match on it |
+| `condition_notes` moves from `Device` to `JobCard` (finding D13, Week 8) | The notes record the device's state at one intake. A returning customer's device is picked from a list (finding P1), so on `Device` the notes of a new intake would overwrite those of the last one, and with them the evidence for any dispute about earlier damage |
 | `Warranty`: no row when the period is none | BR20 lets the front desk choose no warranty, and a device returned unrepaired gets none, so a row with a zero-length period would mean nothing |
 
 ## Changes in version 0.2
@@ -92,7 +93,6 @@ Only the data the shop needs is stored (NFR8). A customer has a phone number unl
 | brand | Text (50) | | M | For example Samsung |
 | model | Text (50) | | M | For example Galaxy A54 |
 | serial_or_imei | Text (30) | | O | Serial number or IMEI number |
-| condition_notes | Text (500) | | O | Visible damage and accessories at intake; never an unlock code (BR9) |
 
 ### JobCard
 
@@ -104,6 +104,7 @@ Only the data the shop needs is stored (NFR8). A customer has a phone number unl
 | received_by | Integer | FK (Staff) | M | Front desk user who created the job card |
 | assigned_technician_id | Integer | FK (Staff) | O | Technician assigned to the job (FR5, BR6) |
 | fault_description | Text (500) | | M | Fault as reported by the customer |
+| condition_notes | Text (500) | | O | Visible damage and accessories at this intake; never an unlock code (BR9) |
 | promised_date | Date | | M | Date promised to the customer, today to 90 days ahead (BR4) |
 | status | Text (20) | | M | Current job status, one of the job statuses below |
 | original_job_id | Integer | FK (JobCard) | O | Set when this job is a warranty return (FR12) |
@@ -329,7 +330,7 @@ The allowed transitions are in chapter 4, section 4.3.1 and `diagrams/06-state-j
 
 ## Configuration settings
 
-The shop's own details and rates are one set of values, set when RSMS is installed and changed by the owner (BR3). They are kept in a settings file beside the database, not in a table, and the daily backup copies both (NFR3). Increment 1 needs only the first three.
+The shop's own details and rates are one set of values, set when RSMS is installed and changed by the owner (BR3). They are kept in a settings file beside the database, not in a table, and the daily backup copies both (NFR3). Increment 1 uses shop_name, shop_address, shop_phone and diagnosis_charge, which the owner edits on the Settings page, and retention_years and session_hours, which keep their defaults.
 
 | Setting | Type | Default | Used by |
 | --- | --- | --- | --- |

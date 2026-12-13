@@ -24,7 +24,6 @@ entity Device {
   * brand : TEXT
   * model : TEXT
   serial_or_imei : TEXT
-  condition_notes : TEXT
 }
 
 entity JobCard {
@@ -35,6 +34,7 @@ entity JobCard {
   * received_by : INTEGER <<FK>>
   assigned_technician_id : INTEGER <<FK>>
   * fault_description : TEXT
+  condition_notes : TEXT
   * promised_date : DATE
   * status : TEXT
   original_job_id : INTEGER <<FK>>
