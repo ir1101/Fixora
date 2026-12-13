@@ -783,14 +783,14 @@ WBS 6.1, written by Samriddhi Shaw beside each requirement, an idea borrowed fro
 
 ## 4.10 Traceability matrix
 
-WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case column; Week 4 adds the user stories, business rules and acceptance criteria. Week 7 fills the design element column from the frozen design (chapter 6): figures, modules and tables. Week 8 fills the test column for every Increment 1 requirement with the automated test modules in `prototype/tests` or the demonstration that checks it, and Week 9 adds the numbers of the test cases in chapter 8, section 8.4 (TC) and of the demo tasks in section 8.5 (R).
+WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case column; Week 4 adds the user stories, business rules and acceptance criteria. Week 7 fills the design element column from the frozen design (chapter 6): figures, modules and tables. Week 8 fills the test column for every Increment 1 requirement with the automated test modules in `prototype/tests` or the demonstration that checks it, Week 9 adds the numbers of the test cases in chapter 8, section 8.4 (TC) and of the demo tasks in section 8.5 (R), and Week 10 the basis paths in section 8.6 (BP). Every Increment 1 requirement now has at least one test case; FR7 to FR15 get theirs when their increments are built.
 
 | Requirement | Use case | User stories | Business rules | Acceptance criteria | Design element | Test |
 | --- | --- | --- | --- | --- | --- | --- |
 | FR1 | UC1 | US1, US2 | BR3 | AC1.1 to AC1.5 | auth, auth_service; Staff table (6.5) | TC01 to TC04, TC07 to TC10, TC54; test_login.py |
 | FR2 | UC2 | US3 | BR1, BR2, BR9 | AC2.1 to AC2.5 | Figures 6.3, 6.7; job_service; Customer, Device tables | TC12, TC14 to TC20, TC23 to TC26; R1; test_create_job_card.py |
 | FR3 | UC3, UC4 | US4, US5 | BR4, BR5, BR10 | AC3.1 to AC3.5 | Figures 6.3, 6.12; job_service; JobCard table | TC12, TC13, TC21, TC22, TC27; R1; test_create_job_card.py |
-| FR4 | UC6 | US7, US8 | BR6, BR7 | AC4.1 to AC4.7 | Figures 6.6, 6.8; status_service; StatusLog table | TC28 to TC36; R2, R4; test_update_status.py |
+| FR4 | UC6 | US7, US8 | BR6, BR7 | AC4.1 to AC4.7 | Figures 6.6, 6.8; status_service; StatusLog table | TC28 to TC36; BP01 to BP13; R2, R4; test_update_status.py, test_basis_path.py |
 | FR5 | UC3, UC5 | US6 | BR3, BR6 | AC5.1 to AC5.5 | Figures 6.7, 6.8; status_service, staff_service | TC37 to TC40; R5; test_update_status.py; test_create_job_card.py (at intake) |
 | FR6 | UC7 | US9, US10 | BR1, BR8 | AC6.1 to AC6.6 | Figure 6.8; search_service; job status index (6.5.3) | TC41 to TC50; R2, R3, R5; test_search_jobs.py |
 | FR7 | UC8, UC9 | US11, US13 | BR12, BR13, BR14 | AC7.1 to AC7.4 | Figures 6.4, 6.9; quote_service; Quote, QuoteItem tables | |

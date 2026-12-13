@@ -275,3 +275,34 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 10: 8 to 12 February 2027
+
+Agenda:
+
+- Record what the M4 demo found (chapter 8, section 8.5): log any new finding as a defect in section 8.7 or as a candidate change, and agree which to fix this week (WBS 5.3)
+- Review the black-box results (section 8.4), the basis path test of `change_status` (section 8.6, Figure 8.1, WBS 6.3) and the defect log (section 8.7)
+- Review and agree the test report (sections 8.8 and 8.9, WBS 6.4); confirm the exit criteria are met
+- Decide whether to start any Increment 2 work or keep the time as a buffer for Weeks 11 and 12
+- Assign the Week 11 work: quality metrics, maintenance plan, configuration management and user manual (WBS 7.1 to 7.4)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
