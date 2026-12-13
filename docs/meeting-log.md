@@ -306,3 +306,34 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 11: 15 to 19 February 2027
+
+Agenda:
+
+- Review the quality metrics (chapter 9, section 9.1, WBS 7.1) and fill in the effort hours and milestone rows from the team's records
+- Review the maintenance plan and change process (section 9.2, WBS 7.2) and the configuration items and baselines (section 9.3, WBS 7.3); the project lead tags the M2 and M3 baselines once `main` holds them
+- Try the user manual (`docs/user-manual/user-manual.md`, WBS 7.4) on someone who has not used RSMS, and note anything unclear
+- Catch up on any slipped work; check that every sign-off table has been filled in
+- Assign the Week 12 work: merge into the template, consistency check, slides and rehearsal (WBS 8.1 to 8.3)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
