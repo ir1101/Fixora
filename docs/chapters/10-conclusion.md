@@ -53,6 +53,8 @@ Government of India (2023) *The Digital Personal Data Protection Act, 2023* (No.
 
 IEEE (1998) *IEEE recommended practice for software requirements specifications* (IEEE Std 830-1998). New York: IEEE.
 
+IEEE (2008) *IEEE standard for software and system test documentation* (IEEE Std 829-2008). New York: IEEE.
+
 IFPUG (International Function Point Users Group) (2010) *Function point counting practices manual*. Release 4.3.1. Princeton Junction, NJ: International Function Point Users Group.
 
 IIBA (International Institute of Business Analysis) (2015) *A guide to the business analysis body of knowledge (BABOK guide)*. 3rd edn. Toronto: International Institute of Business Analysis.
@@ -66,6 +68,8 @@ MeitY (Ministry of Electronics and Information Technology) (2025) *Digital Perso
 Message Central (2026) *A2P SMS pricing in India*. Available at: https://www.messagecentral.com/blog/a2p-sms-pricing-india (Accessed: 10 December 2026).
 
 The News Minute (2026) 'Why Hyderabad's IT, household repair shops have become bad at fixing your devices: study', *The News Minute*, 22 March. Available at: https://www.thenewsminute.com/telangana/why-hyderabads-it-household-repair-shops-have-become-bad-at-fixing-your-devices-study (Accessed: 10 December 2026).
+
+Myers, G.J., Sandler, C. and Badgett, T. (2011) *The art of software testing*. 3rd edn. Hoboken, NJ: John Wiley & Sons.
 
 Nielsen, J. (1994a) *10 usability heuristics for user interface design*. Nielsen Norman Group, 24 April. Available at: https://www.nngroup.com/articles/ten-usability-heuristics/ (Accessed: 12 December 2026).
 
