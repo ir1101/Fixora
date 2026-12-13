@@ -244,3 +244,34 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 9: 1 to 5 February 2027 (M4 demo)
+
+Agenda:
+
+- Run the M4 demo of Increment 1 (WBS 5.2): the stand-in shop owner does tasks R1 to R6 in chapter 8, section 8.5, on the lab PC and a phone, while the developer watches
+- Fill in the section 8.5 tables at the demo: the Week 3 findings recheck, the timed trial (ACN2.1), the browser and no-internet checks (ACN6.2, ACN3.2) and any new findings (M1, M2 and so on)
+- Review the test plan and the black-box test cases (sections 8.2 to 8.4, WBS 6.2)
+- Vote on M4 and sign the table in section 8.5
+- Assign the Week 10 work: run every test case and record the results, basis path test of `change_status` (WBS 6.3), defect log and test report (WBS 6.4), fixes (WBS 5.3)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |

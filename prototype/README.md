@@ -139,7 +139,8 @@ python -m pytest
 | `tests/test_update_status.py` | Update its status and assign | 114 | Every allowed transition (12), every disallowed status pair (69) and an unknown status, rework loop, notes required (BR7), trigger text, stale page refused (AC4.6), assignment rules (AC5.1 to AC5.5), note length boundary, two staff changing one job at once |
 | `tests/test_search_jobs.py` | Search jobs | 23 | Job number, phone, status and technician partitions, invalid queries, closed jobs, late and due today filters, sort order, the 200-row limit, and NFR1 timing with 10,000 jobs |
 | `tests/test_design.py` | Design checks | 27 | Names match the data dictionary (check_names), layering (ACN7.1), rollback (ACN5.1), immutable StatusLog (ACN5.2), schema checks |
+| `tests/test_boundaries.py` | Boundary values | 18 | Limits the flow modules did not cover: email length, the phone's first digit, phone digits in a search, username and staff text lengths, diagnosis charge edges (chapter 8, section 8.3.2) |
 | `tests/test_backup.py` | Backup and restore | 3 | The backup command makes dated copies, and a restored copy starts with the same jobs and accepts a log in (ACN3.1) |
 | `tests/test_phone_width.py` | Phone layout | 1 | Every page at 360 pixels wide without sideways scrolling (ACN6.1); needs `pip install playwright` and `playwright install chromium`, otherwise skipped |
 
-Result on 13 December 2026 (Week 8 work, ahead of the baseline) with Python 3.13 and Flask 3.1: 302 passed, 0 failed (the phone width test run with a local Chromium). These results feed `docs/chapters/08-testing.md`.
+Result on 13 December 2026 (Weeks 8 and 9 work, ahead of the baseline) with Python 3.13 and Flask 3.1: 320 passed, 0 failed (the phone width test run with a local Chromium). These results feed `docs/chapters/08-testing.md`.

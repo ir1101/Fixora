@@ -783,16 +783,16 @@ WBS 6.1, written by Samriddhi Shaw beside each requirement, an idea borrowed fro
 
 ## 4.10 Traceability matrix
 
-WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case column; Week 4 adds the user stories, business rules and acceptance criteria. Week 7 fills the design element column from the frozen design (chapter 6): figures, modules and tables. Week 8 fills the test column for every Increment 1 requirement with the automated test modules in `prototype/tests` or the demonstration that checks it; the test cases themselves are listed in chapter 8 (Weeks 9 and 10).
+WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case column; Week 4 adds the user stories, business rules and acceptance criteria. Week 7 fills the design element column from the frozen design (chapter 6): figures, modules and tables. Week 8 fills the test column for every Increment 1 requirement with the automated test modules in `prototype/tests` or the demonstration that checks it, and Week 9 adds the numbers of the test cases in chapter 8, section 8.4 (TC) and of the demo tasks in section 8.5 (R).
 
 | Requirement | Use case | User stories | Business rules | Acceptance criteria | Design element | Test |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR1 | UC1 | US1, US2 | BR3 | AC1.1 to AC1.5 | auth, auth_service; Staff table (6.5) | test_login.py |
-| FR2 | UC2 | US3 | BR1, BR2, BR9 | AC2.1 to AC2.5 | Figures 6.3, 6.7; job_service; Customer, Device tables | test_create_job_card.py |
-| FR3 | UC3, UC4 | US4, US5 | BR4, BR5, BR10 | AC3.1 to AC3.5 | Figures 6.3, 6.12; job_service; JobCard table | test_create_job_card.py |
-| FR4 | UC6 | US7, US8 | BR6, BR7 | AC4.1 to AC4.7 | Figures 6.6, 6.8; status_service; StatusLog table | test_update_status.py |
-| FR5 | UC3, UC5 | US6 | BR3, BR6 | AC5.1 to AC5.5 | Figures 6.7, 6.8; status_service, staff_service | test_update_status.py; test_create_job_card.py (at intake) |
-| FR6 | UC7 | US9, US10 | BR1, BR8 | AC6.1 to AC6.6 | Figure 6.8; search_service; job status index (6.5.3) | test_search_jobs.py |
+| FR1 | UC1 | US1, US2 | BR3 | AC1.1 to AC1.5 | auth, auth_service; Staff table (6.5) | TC01 to TC04, TC07 to TC10, TC54; test_login.py |
+| FR2 | UC2 | US3 | BR1, BR2, BR9 | AC2.1 to AC2.5 | Figures 6.3, 6.7; job_service; Customer, Device tables | TC12, TC14 to TC20, TC23 to TC26; R1; test_create_job_card.py |
+| FR3 | UC3, UC4 | US4, US5 | BR4, BR5, BR10 | AC3.1 to AC3.5 | Figures 6.3, 6.12; job_service; JobCard table | TC12, TC13, TC21, TC22, TC27; R1; test_create_job_card.py |
+| FR4 | UC6 | US7, US8 | BR6, BR7 | AC4.1 to AC4.7 | Figures 6.6, 6.8; status_service; StatusLog table | TC28 to TC36; R2, R4; test_update_status.py |
+| FR5 | UC3, UC5 | US6 | BR3, BR6 | AC5.1 to AC5.5 | Figures 6.7, 6.8; status_service, staff_service | TC37 to TC40; R5; test_update_status.py; test_create_job_card.py (at intake) |
+| FR6 | UC7 | US9, US10 | BR1, BR8 | AC6.1 to AC6.6 | Figure 6.8; search_service; job status index (6.5.3) | TC41 to TC50; R2, R3, R5; test_search_jobs.py |
 | FR7 | UC8, UC9 | US11, US13 | BR12, BR13, BR14 | AC7.1 to AC7.4 | Figures 6.4, 6.9; quote_service; Quote, QuoteItem tables | |
 | FR8 | UC10 | US14 | BR3 | AC8.1 to AC8.4 | Figure 6.10; parts_service; Part table | |
 | FR9 | UC8, UC9 | US12 | BR11 | AC9.1 to AC9.5 | Figure 6.4; parts_service; QuoteItem.is_reserved | |
@@ -802,14 +802,14 @@ WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case colu
 | FR13 | UC14 | US17 | BR19 | AC13.1, AC13.2 | Figure 6.13; alert_service; StatusAlert table | |
 | FR14 | UC9, UC10 | US18 | BR21 | AC14.1, AC14.2 | Figures 6.9, 6.10; parts_service; Quote.price_change_flag | |
 | FR15 | UC15 | US19 | BR3, BR22 | AC15.1 to AC15.3 | Figure 6.13; report_service | |
-| NFR1 | UC7 | US9 | | ACN1.1 | search_service; indexes (6.5.3) | test_search_jobs.py (timing) |
-| NFR2 | UC3 | US4 | BR4 | ACN2.1 | Figure 6.7 | Timed trial at the M4 demo (Week 9) |
-| NFR3 | | | | ACN3.1, ACN3.2 | Figure 6.14; cli backup command | test_backup.py; ACN3.2 at the M4 demo |
-| NFR4 | UC1, UC15 | US1 | BR3 | ACN4.1 to ACN4.4 | Figure 6.1; auth_service | test_login.py |
-| NFR5 | UC6 | US8 | BR7 | ACN5.1, ACN5.2 | Figure 6.6; db.transaction; StatusLog triggers (6.5.3) | test_update_status.py, test_design.py |
-| NFR6 | All | US7 | | ACN6.1, ACN6.2 | Figures 6.7 to 6.12; style.css | test_phone_width.py; ACN6.2 at the M4 demo |
-| NFR7 | | | | ACN7.1 | Figures 6.1, 6.13 | test_design.py |
-| NFR8 | UC2, UC4 | | BR2, BR9, BR10, BR18 | ACN8.1, ACN8.2 | Figure 6.12; retention_service; Customer.erased_at | test_design.py, test_create_job_card.py; erasing old customers (BR18) comes in a later increment |
+| NFR1 | UC7 | US9 | | ACN1.1 | search_service; indexes (6.5.3) | TC51; test_search_jobs.py (timing) |
+| NFR2 | UC3 | US4 | BR4 | ACN2.1 | Figure 6.7 | Timed trial at the M4 demo (section 8.5) |
+| NFR3 | | | | ACN3.1, ACN3.2 | Figure 6.14; cli backup command | TC55; test_backup.py; ACN3.2 at the M4 demo (section 8.5) |
+| NFR4 | UC1, UC15 | US1 | BR3 | ACN4.1 to ACN4.4 | Figure 6.1; auth_service | TC05 to TC07, TC10, TC11; test_login.py |
+| NFR5 | UC6 | US8 | BR7 | ACN5.1, ACN5.2 | Figure 6.6; db.transaction; StatusLog triggers (6.5.3) | TC36, TC56; test_update_status.py, test_design.py |
+| NFR6 | All | US7 | | ACN6.1, ACN6.2 | Figures 6.7 to 6.12; style.css | TC57; test_phone_width.py; ACN6.2 at the M4 demo (section 8.5) |
+| NFR7 | | | | ACN7.1 | Figures 6.1, 6.13 | TC58; test_design.py |
+| NFR8 | UC2, UC4 | | BR2, BR9, BR10, BR18 | ACN8.1, ACN8.2 | Figure 6.12; retention_service; Customer.erased_at | TC23, TC59; test_design.py, test_create_job_card.py; erasing old customers (BR18) comes in a later increment |
 
 ## 4.11 Testability review and sign-off
 
