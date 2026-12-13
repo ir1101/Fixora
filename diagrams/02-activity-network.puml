@@ -9,8 +9,9 @@
 ' Critical path (12 weeks): 1.1, 2.1, 2.2, 2.3, 3.1 and 3.2, 4.1, 4.2 and 4.3, 4.4, 5.1, 5.2, 6.3,
 ' 5.3 and 6.4, 7, 8. 3.3 ends half a week before 4.4 needs it. Analysis and design end in Week 7,
 ' so 1.2 and 6.2 could start in Week 8; 6.2 is planned for Week 9, which leaves it one week of float.
-' To refine in Week 8 with earliest and latest start times for every node.
-title RSMS activity network, Incremental schedule (durations in weeks; critical path in bold)
+' Refined in Week 8: earliest and latest times for every node are in chapter 7, section 7.5;
+' the nodes off the critical path show their float.
+title RSMS activity network, Incremental schedule (durations and float in weeks; critical path in bold)
 left to right direction
 skinparam rectangle {
   BackgroundColor White
@@ -22,18 +23,18 @@ rectangle "<b>1.1 Project plan</b>\n1 week" as A11
 rectangle "<b>2.1 Feasibility</b>\n1 week" as A21
 rectangle "<b>2.2 Use cases and</b>\n<b>paper prototype</b>\n1 week" as A22
 rectangle "<b>2.3 SRS</b>\n1 week" as A23
-rectangle "6.1 Acceptance\ncriteria\n1 week" as A61
+rectangle "6.1 Acceptance\ncriteria\n1 week, float 4" as A61
 rectangle "<b>3.1 DFDs</b>\n1 week" as A31
 rectangle "<b>3.2 ER diagram and</b>\n<b>data dictionary</b>\n1 week" as A32
-rectangle "3.3 Use case and\nactivity diagrams\n1 week" as A33
+rectangle "3.3 Use case and\nactivity diagrams\n1 week, float 0.5" as A33
 rectangle "<b>4.1 Architecture</b>\n<b>and UML</b>\n1 week" as A41
 rectangle "<b>4.2 Schema and</b>\n<b>wireframes</b>\n0.5 week" as A42
 rectangle "<b>4.3 Component and</b>\n<b>deployment</b>\n0.5 week" as A43
 rectangle "<b>4.4 Design review</b>\n0.5 week" as A44
-rectangle "1.2 Estimation\nand risk\n1 week" as A12
+rectangle "1.2 Estimation\nand risk\n1 week, float 2" as A12
 rectangle "<b>5.1 Environment</b>\n<b>set-up</b>\n0.5 week" as A51
 rectangle "<b>5.2 Increment 1</b>\n<b>build</b>\n1.5 weeks" as A52
-rectangle "6.2 Test plan and\nblack-box cases\n1 week" as A62
+rectangle "6.2 Test plan and\nblack-box cases\n1 week, float 1" as A62
 rectangle "<b>6.3 White-box tests</b>\n<b>and execution</b>\n0.5 week" as A63
 rectangle "<b>5.3 Defect fixes</b>\n0.5 week" as A53
 rectangle "<b>6.4 Defect log and</b>\n<b>test report</b>\n0.5 week" as A64

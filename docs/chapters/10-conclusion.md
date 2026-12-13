@@ -53,6 +53,8 @@ Government of India (2023) *The Digital Personal Data Protection Act, 2023* (No.
 
 IEEE (1998) *IEEE recommended practice for software requirements specifications* (IEEE Std 830-1998). New York: IEEE.
 
+IFPUG (International Function Point Users Group) (2010) *Function point counting practices manual*. Release 4.3.1. Princeton Junction, NJ: International Function Point Users Group.
+
 IIBA (International Institute of Business Analysis) (2015) *A guide to the business analysis body of knowledge (BABOK guide)*. 3rd edn. Toronto: International Institute of Business Analysis.
 
 IndiaMART (2026) *Hoin H58 thermal receipt printer, 58 mm, USB*. Available at: https://m.indiamart.com/optimajaipur/thermal-receipt-printer.html (Accessed: 10 December 2026).

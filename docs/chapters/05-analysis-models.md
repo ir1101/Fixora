@@ -2,7 +2,7 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Shravya Sinha (data modeller), with Aruhi Sharma for 5.4 and 5.5 | Dheeraj Rao | 3.1, 3.2, 3.3 | Weeks 5 to 6 | Sections 5.1 to 5.3, 5.6 and 5.7 done in Week 5 and sections 5.4 and 5.5 in Week 6 (13 December 2026, ahead of the baseline), in line with SRS v1.0. The function point count (5.8) follows in Week 8 |
+| Shravya Sinha (data modeller), with Aruhi Sharma for 5.4 and 5.5 | Dheeraj Rao | 3.1, 3.2, 3.3 | Weeks 5 to 6 | Sections 5.1 to 5.3, 5.6 and 5.7 done in Week 5 and sections 5.4 and 5.5 in Week 6 (13 December 2026, ahead of the baseline), in line with SRS v1.0. The function point count (5.8) was done in Week 8 |
 
 The analysis models describe what RSMS does with its data, before the design (chapter 6) decides how. They cover the whole system, all three increments, because the Incremental model designs everything before Increment 1 is finished. Every name in this chapter comes from `docs/data-dictionary.md` (version 0.3), and every process traces to the use cases and business rules in chapter 4.
 
@@ -156,12 +156,124 @@ Version 0.2 (Week 5) brought it in line with SRS v1.0. The changes and their rea
 
 ## 5.8 Function point count
 
-Shravya Sinha with Parth Bagwe (WBS 1.2, Week 8). The result feeds chapter 7.
+Shravya Sinha with Parth Bagwe (WBS 1.2, Week 8, done on 13 December 2026, ahead of the baseline). The count covers the whole system in SRS v1.0 (FR1 to FR15), so that it can check the size estimate in chapter 7, and Increment 1 on its own, so that the result can be checked against the code already written. Each logical file and each elementary process was classed and rated with the complexity tables of the IFPUG counting rules (IFPUG, 2010): record types and data elements for files, files referenced and data elements for processes. The weights and the value adjustment factor are those in Pressman and Maxim (2020).
 
-| Function type | Count | Complexity | Weight | Total |
-| --- | --- | --- | --- | --- |
-| External inputs | | | | |
-| External outputs | | | | |
-| External inquiries | | | | |
-| Internal logical files | | | | |
-| External interface files | | | | |
+**Logical files.** A logical file is a group of data the user sees as one thing, so an entity that only exists inside another (a status log row inside its job card, a quote line inside its quote) is a record type of that file, not a file of its own. Data elements are the attributes in data dictionary version 0.3.
+
+| Internal logical file | Entities (record types) | Data elements | Complexity | Function points | Increment |
+| --- | --- | --- | --- | --- | --- |
+| Customer and device | Customer, Device (2) | 12 | Low | 7 | 1 |
+| Job card | JobCard, StatusLog (2) | 19 | Low | 7 | 1 |
+| Staff | Staff (1) | 7 | Low | 7 | 1 |
+| Shop settings | Settings file (1) | 14 | Low | 7 | 1 |
+| Quote | Quote, QuoteItem (2) | 17 | Low | 7 | 2 |
+| Part | Part (1) | 9 | Low | 7 | 2 |
+| Supplier | Supplier (1) | 4 | Low | 7 | 2 |
+| Purchase order | PurchaseOrder, PurchaseOrderItem (2) | 10 | Low | 7 | 2 |
+| Invoice | Invoice, InvoiceItem, Payment (3) | 23 | Average | 10 | 2 |
+| Warranty | Warranty (1) | 5 | Low | 7 | 3 |
+| Status alert | StatusAlert (1) | 6 | Low | 7 | 3 |
+| Total (11 files) | | | | 80 | |
+
+RSMS reads no data kept by another application: the SMS, WhatsApp and email alerts are simulated and send data out rather than read it in. So there are no external interface files.
+
+**External inputs** (processes that change stored data).
+
+| External input | Requirement | Files referenced | Complexity | Function points | Increment |
+| --- | --- | --- | --- | --- | --- |
+| Log in | FR1 | Staff | Low | 3 | 1 |
+| Add a staff account | FR1 | Staff | Low | 3 | 1 |
+| Change a staff account (role, skills, active) | FR1 | Staff | Low | 3 | 1 |
+| Set a password (own change or owner's reset) | FR1 | Staff | Low | 3 | 1 |
+| Change the shop settings | BR10, BR17 | Shop settings | Low | 3 | 1 |
+| Create a job card | FR2, FR3 | Customer and device, Job card, Staff | High | 6 | 1 |
+| Change a job's status | FR4 | Job card, Staff | Average | 4 | 1 |
+| Assign a technician | FR5 | Job card, Staff | Low | 3 | 1 |
+| Prepare a quote | FR7, FR9 | Quote, Part, Job card, Shop settings | High | 6 | 2 |
+| Revise a quote | FR7, FR9 | Quote, Part, Job card, Shop settings | High | 6 | 2 |
+| Record the customer's approval or rejection | FR7, FR9 | Quote, Part, Job card | High | 6 | 2 |
+| Add a part | FR8 | Part, Supplier | Average | 4 | 2 |
+| Change a part, including its price | FR8, FR14 | Part, Supplier, Quote | High | 6 | 2 |
+| Add a supplier | FR10 | Supplier | Low | 3 | 2 |
+| Change a supplier | FR10 | Supplier | Low | 3 | 2 |
+| Create a purchase order | FR10 | Purchase order, Part, Supplier | Average | 4 | 2 |
+| Record stock received | FR8, FR10 | Purchase order, Part | Low | 3 | 2 |
+| Generate a bill | FR11, FR12 | Invoice, Job card, Quote, Customer and device, Shop settings, Warranty | High | 6 | 2 |
+| Record a payment | FR11 | Invoice, Job card | Low | 3 | 2 |
+| Record a warranty return | FR12 | Warranty, Job card, Customer and device | High | 6 | 3 |
+| Total (20 inputs) | | | | 84 | |
+
+**External outputs** (results with calculated data, such as totals, tax or late marks).
+
+| External output | Requirement | Calculated data | Complexity | Function points | Increment |
+| --- | --- | --- | --- | --- | --- |
+| Job board with late marks and due counts | FR6 | Late and due today marks, counts | Average | 5 | 1 |
+| Quote with totals and GST | FR7 | Line totals, CGST, SGST, total | High | 7 | 2 |
+| Reorder list by supplier | FR10 | Quantity to order | Average | 5 | 2 |
+| Tax invoice | FR11 | Taxable value, CGST, SGST, total, warranty end date | High | 7 | 2 |
+| Status alert message | FR13 | Message text from the status | Average | 5 | 3 |
+| Turnaround report | FR15 | Days from Received to Ready for pickup | Average | 5 | 3 |
+| Revenue report | FR15 | Totals by day and payment mode | Low | 4 | 3 |
+| Technician workload report | FR15 | Open and finished jobs per technician | Average | 5 | 3 |
+| Slow-moving stock report | FR15 | Days since last use | Average | 5 | 3 |
+| Total (9 outputs) | | | | 48 | |
+
+**External inquiries** (data shown as stored, with nothing calculated).
+
+| External inquiry | Requirement | Files referenced | Complexity | Function points | Increment |
+| --- | --- | --- | --- | --- | --- |
+| Find a customer by phone, with earlier devices | FR2 | Customer and device, Job card | Average | 4 | 1 |
+| Job page with status history | FR4 | Job card, Customer and device, Staff | Average | 4 | 1 |
+| Job receipt | FR3 | Job card, Customer and device, Shop settings | Average | 4 | 1 |
+| Staff list | FR1 | Staff | Low | 3 | 1 |
+| Parts stock list | FR8 | Part, Supplier | Average | 4 | 2 |
+| Supplier list | FR10 | Supplier | Low | 3 | 2 |
+| Warranty check for a returning device | FR12 | Warranty, Job card, Customer and device | Average | 4 | 3 |
+| Alerts sent for a job | FR13 | Status alert | Low | 3 | 3 |
+| Quotes flagged after a price change | FR14 | Quote, Part | Average | 4 | 3 |
+| Total (9 inquiries) | | | | 33 | |
+
+Not counted: log out, the daily backup and the database set-up, which are technical steps rather than processes the user asks for, and the reservation of parts (FR9), which happens inside sending, approving and rejecting a quote.
+
+**Unadjusted total.**
+
+| Function type | Low | Average | High | Total | Of which Increment 1 |
+| --- | --- | --- | --- | --- | --- |
+| External inputs (3, 4, 6) | 10 | 3 | 7 | 84 | 28 |
+| External outputs (4, 5, 7) | 1 | 6 | 2 | 48 | 5 |
+| External inquiries (3, 4, 6) | 3 | 6 | 0 | 33 | 15 |
+| Internal logical files (7, 10, 15) | 10 | 1 | 0 | 80 | 28 |
+| External interface files (5, 7, 10) | 0 | 0 | 0 | 0 | 0 |
+| Unadjusted function points | | | | 245 | 76 |
+
+The numbers in brackets are the weights for low, average and high complexity.
+
+**Value adjustment factor.** Each of the 14 general system characteristics is rated from 0 (no influence) to 5 (essential).
+
+| No. | Characteristic | Rating | Reason |
+| --- | --- | --- | --- |
+| 1 | Data communications | 3 | Browsers on the counter PC and staff phones reach the server over the shop Wi-Fi |
+| 2 | Distributed data processing | 0 | One PC holds the data and does all the processing |
+| 3 | Performance | 2 | NFR1 sets a 2-second search target, met with indexes |
+| 4 | Heavily used configuration | 0 | An ordinary PC |
+| 5 | Transaction rate | 1 | Tens of jobs a day |
+| 6 | Online data entry | 5 | All data is entered on screen |
+| 7 | End-user efficiency | 3 | Phone layout, customer lookup, quick dates, filters (NFR2, NFR6) |
+| 8 | Online update | 3 | Files updated online; the backup protects them (NFR3) |
+| 9 | Complex processing | 2 | GST split, status rules, part reservations |
+| 10 | Reusability | 0 | Built for one shop |
+| 11 | Installation ease | 2 | Written install steps and a set-password command |
+| 12 | Operational ease | 2 | One-step backup |
+| 13 | Multiple sites | 0 | One shop |
+| 14 | Facilitate change | 2 | The owner changes the shop settings without a programmer |
+| | Total degree of influence | 25 | |
+
+Value adjustment factor = 0.65 + 0.01 × 25 = 0.90.
+
+| Scope | Unadjusted | Adjusted (× 0.90) |
+| --- | --- | --- |
+| Full system | 245 | 220.5 |
+| Increment 1 | 76 | 68.4 |
+| Increments 2 and 3 | 169 | 152.1 |
+
+Increment 1 is about 31% of the system by function points. Chapter 7, section 7.1 turns the count into lines of code with the size of the Increment 1 code, and checks the COCOMO estimate.

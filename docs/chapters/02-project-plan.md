@@ -127,7 +127,7 @@ The project breaks into 8 areas and 28 work packages, with three Level 4 tasks (
 
 Figure 2.2: Gantt chart (`diagrams/02-gantt-chart.puml`; image `diagrams/png/02-gantt-chart.png`).
 
-Figure 2.3: Activity network (`diagrams/02-activity-network.puml`). The critical path runs through 1.1, 2.1, 2.2, 2.3, 3.1 and 3.2, 4.1, 4.2 and 4.3, 4.4, 5.1, 5.2, 6.3, then 5.3 and 6.4, 7 and 8, and takes the full 12 weeks: Increment 1 cannot start until the design is frozen. The test plan (6.2) could start in Week 8 and is planned for Week 9, which gives it one week of float.
+Figure 2.3: Activity network (`diagrams/02-activity-network.puml`). The critical path runs through 1.1, 2.1, 2.2, 2.3, 3.1 and 3.2, 4.1, 4.2 and 4.3, 4.4, 5.1, 5.2, 6.3, then 5.3 and 6.4, 7 and 8, and takes the full 12 weeks: Increment 1 cannot start until the design is frozen. The test plan (6.2) could start in Week 8 and is planned for Week 9, which gives it one week of float. Chapter 7, section 7.5 lists the earliest and latest times and the float of every node (Week 8).
 
 | Week | Phase | Work | Deliverable |
 | --- | --- | --- | --- |
@@ -181,7 +181,7 @@ The rule that matters most: cut scope, never the deadline.
 ## To do
 
 - [x] Add member names in the first lab session.
-- [ ] Refine the Gantt chart and activity network in Week 8 (WBS 1.2).
+- [x] Refine the Gantt chart and activity network in Week 8 (WBS 1.2): forward and backward pass, float and progress in chapter 7, section 7.5; float added to Figure 2.3; the Gantt baseline is unchanged.
 - [ ] Fill reviewers for chapters 3 and 10 (agenda item for the Week 1 check-in).
 - [x] Export every diagram to `diagrams/png/` (`python tools/export_diagrams.py`; first export 11 December 2026).
 - [ ] Re-export any changed diagram before M3 (Week 7), and tidy the use case diagram layout.
