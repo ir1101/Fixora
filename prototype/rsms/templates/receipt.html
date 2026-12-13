@@ -6,18 +6,22 @@
   <button type="button" onclick="window.print()">Print receipt</button>
 </div>
 <article class="receipt card">
-  <h1>{{ config['SHOP_NAME'] }}</h1>
-  <p class="muted">Repair intake receipt</p>
+  <h1>{{ shop['shop_name'] }}</h1>
+  {% if shop['shop_address'] %}<p class="shop-line">{{ shop['shop_address'] }}</p>{% endif %}
+  {% if shop['shop_phone'] %}<p class="shop-line">Phone: {{ shop['shop_phone'] }}</p>{% endif %}
+  <p class="muted">Job receipt</p>
   <p class="job-number">{{ job['job_number'] }}</p>
   <dl>
+    <dt>Received</dt><dd>{{ job['created_at'][:16] }}</dd>
     <dt>Customer</dt><dd>{{ job['customer_name'] }}, {{ job['phone'] }}</dd>
-    <dt>Device</dt><dd>{{ job['device_type'] }}: {{ job['brand'] }} {{ job['model'] }}{% if job['serial_or_imei'] %} ({{ job['serial_or_imei'] }}){% endif %}</dd>
-    {% if job['condition_notes'] %}<dt>Condition</dt><dd>{{ job['condition_notes'] }}</dd>{% endif %}
+    <dt>Device</dt><dd>{{ job['device_type'] }}, {{ job['brand'] }} {{ job['model'] }}{% if job['serial_or_imei'] %}, serial or IMEI {{ job['serial_or_imei'] }}{% endif %}</dd>
+    <dt>Condition</dt><dd>{{ job['condition_notes'] or 'Not noted' }}</dd>
     <dt>Fault</dt><dd>{{ job['fault_description'] }}</dd>
-    <dt>Received</dt><dd>{{ job['created_at'][:16] }} by {{ job['received_by_name'] }}</dd>
-    <dt>Promised date</dt><dd>{{ job['promised_date'] }}</dd>
+    <dt><strong>Promised by</strong></dt><dd><strong>{{ job['promised_date'] }}</strong></dd>
   </dl>
-  <p class="small">Bring this receipt when you collect your device. Quote the job number when you call for an update.</p>
-  <p class="small">Privacy: the shop keeps only your name, phone number and email (if given) to handle this repair and contact you about it.</p>
+  <p class="small">{% if shop['diagnosis_charge'] > 0 %}If the device cannot be repaired, a diagnosis charge of Rs {{ '{:,.2f}'.format(shop['diagnosis_charge']) }} applies.{% else %}No charge if the device cannot be repaired.{% endif %}</p>
+  <p class="small">Please bring this receipt when you collect the device.{% if shop['shop_phone'] %} Call {{ shop['shop_phone'] }} to ask about your repair.{% endif %}</p>
+  <p class="small privacy"><strong>Privacy:</strong> {{ privacy }}</p>
+  <p class="small">Received by: {{ job['received_by_name'] }}</p>
 </article>
 {% endblock %}

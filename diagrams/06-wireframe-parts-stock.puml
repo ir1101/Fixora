@@ -1,18 +1,25 @@
 @startsalt
-' Figure 6.10: Wireframe: parts stock screen (FR8, FR10). Owner: Ishu Raj. WBS 4.2
-title Parts stock
+' Figure 6.10: Wireframe: parts stock screen (FR8, FR10, FR14; BR11, BR21). Owner: Ishu Raj. WBS 4.2
+' From sketch 8 (Figure 4.8) after the stand-in review (findings P17 to P20), with the HSN code
+' each bill line needs (BR15). Only the owner changes prices (BR3).
+title Wireframe: Parts stock
 {+
-  <b>RSMS | Job board | <b>Parts | Reports | Log out
+  { <b>RSMS</b> | . | Job board | . | <b>Parts</b> | . | Reports | . | Prakash (Owner) | [Log out] }
   ---
-  { Search part | "              " | Supplier | ^All^ | [Search] | [Add part] }
+  { Part | "              " | Supplier | ^All^ | [X] Low stock only | [Search] | [Add part] }
   ---
   {#
-    <b>Part | <b>Supplier | <b>Unit price (Rs) | <b>In stock | <b>Reserved | <b>Reorder level | <b>Action
-    Galaxy A54 screen | Mobile Spares Co | 4,200.00 | 3 | 1 | 2 | [Edit]
-    iPhone 13 battery | Mobile Spares Co | 2,100.00 | 1 | 1 | 2 | [Edit]
-    Laptop keyboard E14 | Laptop Parts Hub | 1,800.00 | 0 | 0 | 1 | [Edit]
+    <b>Part | <b>HSN | <b>Supplier | <b>Price (Rs) | <b>In stock | <b>Reserved | <b>Free | <b>Reorder at | . | .
+    iPhone 13 battery | 8507 | Mobile Spares Co | 2,100.00 | 1 | 1 | 0 | 2 | <b>LOW | [Edit]
+    ThinkPad E14 keyboard | 8473 | Laptop Parts Hub | 1,800.00 | 0 | 0 | 0 | 1 | <b>LOW | [Edit]
   }
+  <i>Free = in stock minus reserved. LOW = free stock at or below the reorder level
   ---
-  [Produce reorder list by supplier]
+  { [Receive stock] | [Reorder list by supplier] }
+  ---
+  <b>Edit price: Galaxy A54 screen
+  { New price (Rs) | "4,600.00  " | <i>was 4,200.00 }
+  <i>2 sent quotes use this part. Saving flags them for a new price (BR21)
+  { [Cancel] | [Save price] }
 }
 @endsalt

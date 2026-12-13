@@ -1,39 +1,51 @@
 @startuml
-' Figure 6.5: Sequence diagram: bill and deliver (FR4, FR11, FR12). Owner: Dheeraj Rao. WBS 4.1
+' Figure 6.5: Sequence diagram: bill and deliver (FR4, FR11, FR12; UC12). Owner: Dheeraj Rao.
+' WBS 4.1. Increment 2 (warranty: Increment 3): designed, not built.
 title Bill and deliver
 autonumber
+skinparam sequenceMessageAlign center
 
 actor "Front desk" as FD
 actor "Customer" as Cust
 boundary "Bill page" as UI
-control "BillingService" as BS
+control "billing_service" as BS
+control "status_service" as SS
 entity "JobCard" as J
-entity "Quote" as Q
-entity "Invoice" as I
+entity "Quote and QuoteItem" as Q
+entity "Invoice and InvoiceItem" as I
 entity "Payment" as Pay
 entity "Warranty" as W
-participant "Notification service" as N
 
-note over J : status is Ready for pickup
-BS -> N : ready for pickup alert (simulated)
-Cust -> FD : arrives to collect device
-FD -> UI : open job by job_number
-UI -> BS : generateBill(job_id)
-BS -> J : get job
-BS -> Q : get approved quote
-Q --> BS : total_amount
-BS -> I : new Invoice(job_id, subtotal, gst_rate)
-I -> I : calculateGst()
-BS --> UI : bill with GST
-UI --> FD : show bill
-FD -> Cust : present bill
-Cust -> FD : pays
-FD -> UI : record payment_mode and amount
-UI -> BS : recordPayment(invoice_id, amount, payment_mode)
-BS -> Pay : new Payment(invoice_id, amount, payment_mode)
-BS -> W : new Warranty(job_id, start_date, end_date)
-BS -> J : changeStatus(Closed)
-BS --> UI : payment recorded
-UI --> FD : print bill
-FD -> Cust : hand over device and bill
+note over J : status Ready for pickup\n(the alert was sent when Testing passed)
+Cust -> FD : comes to collect, gives job number or phone
+FD -> UI : find job (UC7), Bill
+UI -> BS : prepare_bill(job_id)
+BS -> J : status, device type
+alt Ready for pickup
+  BS -> Q : approved quote and its items
+  BS -> BS : lines: each part (HSN code) and labour (SAC by device type);\nGST per line, CGST = SGST = half (BR13, BR15)
+else Returned unrepaired and diagnosis charge above zero
+  BS -> BS : one Diagnosis line (BR17); no warranty
+end
+BS --> UI : draft bill: lines, taxable value, CGST, SGST, total
+FD -> UI : warranty period (BR20), payments\n(for example UPI 2,000.00 and cash 1,540.00)
+UI -> BS : check_bill(...)
+BS -> BS : payments add up to the total (BR16);\nname and address if total >= 50,000 (BR15)
+BS --> UI : confirmation page
+FD -> UI : Issue bill
+UI -> BS : issue_bill(job_id, lines, warranty, payments)
+group transaction (NFR5)
+  BS -> I : next invoice_number for the financial year\n(INV-2627-0001), insert Invoice and InvoiceItems
+  loop each payment
+    BS -> Pay : insert Payment(amount, payment_mode)
+  end
+  opt warranty period above zero
+    BS -> W : insert Warranty(start_date = bill date, end_date)
+  end
+  BS -> SS : change_status(job, Closed)
+  SS -> J : status Closed, closed_at; StatusLog row
+end
+BS --> UI : issued bill (never changed or deleted)
+UI --> FD : print the tax invoice
+FD -> Cust : device and bill
 @enduml

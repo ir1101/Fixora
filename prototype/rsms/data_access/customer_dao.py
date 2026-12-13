@@ -3,8 +3,10 @@ from .db import get_db
 
 
 def get_by_phone(phone):
-    """Return the customer with this phone number, or None."""
-    return get_db().execute("SELECT * FROM Customer WHERE phone = ?", (phone,)).fetchone()
+    """Return the current (not erased) customer with this phone number, or None."""
+    return get_db().execute(
+        "SELECT * FROM Customer WHERE phone = ? AND erased_at IS NULL", (phone,)
+    ).fetchone()
 
 
 def insert(name, phone, email, created_at):
@@ -22,3 +24,11 @@ def set_email_if_blank(customer_id, email):
         "UPDATE Customer SET email = ? WHERE customer_id = ? AND email IS NULL",
         (email, customer_id),
     )
+
+
+def count_jobs(customer_id):
+    """Return how many jobs the customer has had."""
+    return get_db().execute(
+        "SELECT COUNT(*) FROM JobCard j JOIN Device d ON d.device_id = j.device_id"
+        " WHERE d.customer_id = ?", (customer_id,)
+    ).fetchone()[0]

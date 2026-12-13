@@ -1,26 +1,33 @@
 @startsalt
-' Figure 6.9: Wireframe: quote screen (FR7, FR9). Owner: Ishu Raj. WBS 4.2
-title Quote
+' Figure 6.9: Wireframe: quote screen (FR7, FR9, FR14; BR11 to BR14, BR21). Owner: Ishu Raj. WBS 4.2
+' From sketch 6 (Figure 4.6) after the stand-in review (findings P12 to P16), with the SRS v1.0
+' decisions applied: GST split into CGST and SGST per line (BR13), 7-day validity (BR12).
+title Wireframe: Quote
 {+
-  <b>RSMS | Job board | <b>Quote | Log out
+  { <b>RSMS</b> | . | Job board | . | <b>Quote</b> | . | Ravi (Technician) | [Log out] }
   ---
-  Job RS-2027-0001 | Galaxy A54 | Fault: screen cracked
+  { <b>Quote for RS-2027-0041</b> | Samsung Galaxy A54 | Fault: screen cracked | Prepared by Ravi }
   ---
   {#
-    <b>Part | <b>Free stock | <b>Qty | <b>Unit price (Rs) | <b>Line total (Rs)
-    Galaxy A54 screen | 3 | "1" | 4,200.00 | 4,200.00
+    <b>Part | <b>Free | <b>Qty | <b>Unit price (Rs) | <b>Amount (Rs)
+    Galaxy A54 screen | 4 | "1 " | 4,200.00 | 4,200.00
+    Galaxy A54 back glass | <b>0, to order | "1 " | 650.00 | 650.00
     ^Add part^ | . | . | . | .
   }
-  ---
   {
-    Labour charge (Rs) | "800.00   "
-    Total before GST (Rs) | 5,000.00
-    Valid until | "dd/mm/yyyy"
+    Labour (Rs)          | "800.00    " | .
+    Taxable total        | 5,650.00 | .
+    CGST at 9%           | 508.50 | .
+    SGST at 9%           | 508.50 | .
+    <b>Customer pays</b> | <b>6,667.00</b> | .
+    Valid until          | "20/01/2027" | <i>7 days from sending unless changed (BR12)
   }
-  ---
+  <i>One part is not in stock, so on approval the job goes to Awaiting parts
   { [Save draft] | [Send quote] }
   ---
-  <b>Customer decision
-  { (X) Approved | () Rejected | [Record decision] }
+  <b>After the quote is sent (front desk)
+  <i>Price changed since sending: Galaxy A54 back glass, 650.00 is now 700.00 (BR21)
+  { [Customer approved] | [Customer rejected] | [Revise quote] }
+  { How they answered | "by phone, 2:15 pm      " | <i>kept as the status note (BR14) }
 }
 @endsalt

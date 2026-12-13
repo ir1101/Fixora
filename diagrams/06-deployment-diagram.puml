@@ -1,27 +1,44 @@
 @startuml
-' Figure 6.13: Deployment diagram. Owner: Ishu Raj. WBS 4.3
+' Figure 6.14: Deployment diagram. Owner: Ishu Raj. WBS 4.3
+' One shop PC serves every device over the shop's own Wi-Fi; nothing runs on the internet
+' (section 4.2.1, NFR3, NFR8).
 title RSMS deployment diagram
+skinparam linetype ortho
 
-node "Front desk PC" <<device>> {
-  artifact "Web browser" as B1
+node "Counter PC" <<device>> {
+  node "Chrome, Edge or Firefox" <<execution environment>> as B1
 }
-node "Staff phone" <<device>> {
-  artifact "Mobile browser" as B2
+node "Staff phone (Android)" <<device>> {
+  node "Chrome" <<execution environment>> as B2
 }
-node "Receipt printer" <<device>> as Printer
+node "58 mm thermal receipt printer" <<device>> as Printer
 
-node "Shop server\n(lab PC or member's laptop for the prototype)" <<device>> {
-  node "Application server" <<execution environment>> {
-    artifact "RSMS application" as App
+node "Shop server\n(the counter PC itself, or a\nmember's laptop for the demo)" <<device>> as Server {
+  node "Python 3.10 or later" <<execution environment>> {
+    node "Waitress WSGI server\n(Flask's own server for the demo)" <<execution environment>> {
+      artifact "rsms package\n(Flask application)" as App
+    }
   }
-  database "RSMS database" as DB
+  folder "instance" {
+    artifact "rsms.sqlite" as DBFile
+    artifact "settings.json" as Settings
+  }
+}
+node "USB drive" <<device>> {
+  folder "backups" {
+    artifact "rsms-YYYY-MM-DD.sqlite\nsettings.json" as Backup
+  }
 }
 
-cloud "Notification service\n(simulated)" as Notify
+B1 --> App : HTTP, port 8080,\nshop Wi-Fi only
+B2 --> App : HTTP, port 8080,\nshop Wi-Fi only
+B1 --> Printer : USB, browser print
+App --> DBFile : SQLite, same PC
+App --> Settings : read
+App ..> Backup : one-step backup\n(NFR3)
 
-B1 --> App : HTTP over shop network
-B2 --> App : HTTP over shop network
-B1 --> Printer : USB
-App --> DB : local connection
-App ..> Notify : status alerts (logged only)
+note bottom of Server
+  Status alerts are simulated: StatusAlert
+  rows only, no message leaves the PC (FR13).
+end note
 @enduml

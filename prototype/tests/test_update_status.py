@@ -1,10 +1,11 @@
 """Flow 2: update a job's status (FR4) against the job card state diagram."""
 import itertools
+import re
 
 import pytest
 
-from rsms.data_access import status_log_dao
-from rsms.services import status_service
+from rsms.data_access import staff_dao, status_log_dao
+from rsms.services import job_service, status_service
 from rsms.services.errors import NotFoundError, ValidationError
 from rsms.services.status_service import STATUSES, TRANSITIONS, change_status
 
@@ -19,25 +20,27 @@ def tech_job():
 
 
 def test_full_repair_with_rework_loop_is_logged():
-    job = make_job()
+    job = tech_job()
     tech = staff_id("Technician")
     path = ["Diagnosing", "Quote sent", "In repair", "Testing", "In repair", "Testing",
             "Ready for pickup", "Closed"]
     for i, to in enumerate(path):
-        job = change_status(job["job_id"], to, tech, technician_id=str(tech) if i == 0 else None)
+        job = change_status(job["job_id"], to, tech,
+                            note="Speaker test failed" if i == 4 else "")
     assert job["status"] == "Closed"
     assert job["closed_at"] == FIXED_NOW.isoformat(sep=" ")
     log = status_log_dao.list_for_job(job["job_id"])
     assert [r["to_status"] for r in log] == ["Received"] + path
     assert all(r["changed_by"] in (tech, staff_id("Front desk")) for r in log)
-    assert log[5]["note"] == "Test fails"     # default note is the trigger
+    assert log[5]["note"] == "Speaker test failed"     # the note BR7 asks for
+    assert log[4]["note"] == "Repair done"             # with no note, the trigger is logged
 
 
 @pytest.mark.parametrize("frm,to", sorted(TRANSITIONS))
 def test_every_allowed_transition_works(frm, to):
     job = tech_job()
     force_status(job["job_id"], frm)
-    updated = change_status(job["job_id"], to, staff_id("Technician"))
+    updated = change_status(job["job_id"], to, staff_id("Technician"), note="Reason given")
     assert updated["status"] == to
 
 
@@ -135,3 +138,135 @@ def test_status_form_rejects_invalid_move(client):
 
 def test_missing_job_page_is_404(client):
     assert client.get("/jobs/9999").status_code == 404
+
+
+# ---- BR7 notes and the job page (AC4.4, AC4.6, AC4.7) ----------------------------------------
+
+@pytest.mark.parametrize("frm,to", sorted(status_service.NOTE_REQUIRED))
+def test_ac4_4_moves_that_need_a_note_are_refused_without_one(frm, to):
+    job = tech_job()
+    force_status(job["job_id"], frm)
+    for note in ("", "   "):
+        with pytest.raises(ValidationError) as exc:
+            change_status(job["job_id"], to, staff_id("Technician"), note=note)
+        assert "A note is required" in exc.value.errors["note"]
+    assert len(status_log_dao.list_for_job(job["job_id"])) == 1
+
+
+def test_ac4_6_second_of_two_open_pages_is_refused(client):
+    job = tech_job()
+    page_a = status_service.latest_log_id(job["job_id"])       # both pages opened now
+    page_b = page_a
+    resp = client.post(f"/jobs/{job['job_id']}/status",
+                       data={"to_status": "Diagnosing", "last_log_id": page_a})
+    assert resp.status_code == 302
+    resp = client.post(f"/jobs/{job['job_id']}/status",
+                       data={"to_status": "Returned unrepaired", "note": "Not worth it",
+                             "last_log_id": page_b})
+    assert resp.status_code == 400 and "just changed this job" in resp.get_data(as_text=True)
+    assert [h["to_status"] for h in status_log_dao.list_for_job(job["job_id"])] == \
+        ["Received", "Diagnosing"]
+
+
+def test_ac4_6_same_status_reached_by_someone_else_is_still_refused():
+    """The page's log number catches a change even when the status looks the same again."""
+    job = tech_job()
+    seen = status_service.latest_log_id(job["job_id"])
+    force_status(job["job_id"], "Testing")
+    change_status(job["job_id"], "In repair", staff_id("Technician"), note="Fan noise")
+    change_status(job["job_id"], "Testing", staff_id("Technician"))
+    with pytest.raises(ValidationError):
+        change_status(job["job_id"], "Ready for pickup", staff_id("Technician"),
+                      expected_log_id=seen)
+
+
+def test_ac4_7_job_page_offers_only_the_next_statuses(client):
+    job = tech_job()
+    force_status(job["job_id"], "Testing")
+    page = client.get(f"/jobs/{job['job_id']}").get_data(as_text=True)
+    options = re.findall(r'<option value="([^"]+)"[^>]*>\1 \(', page)
+    assert options == ["In repair", "Ready for pickup"]
+    assert "Required for In repair: say why." in page
+
+
+def test_trigger_text_matches_the_srs():
+    """Finding D2: the Received to Diagnosing trigger (change log C7)."""
+    assert TRANSITIONS[("Received", "Diagnosing")] == "The assigned technician starts diagnosis"
+
+
+# ---- assigning a technician (FR5, BR6, AC5.1 to AC5.5) ---------------------------------------
+
+def test_ac5_1_front_desk_assigns_on_the_job_page(client):
+    job = make_job()
+    page = client.get(f"/jobs/{job['job_id']}").get_data(as_text=True)
+    assert "Technician 1 (0 open jobs)" in page
+    resp = client.post(f"/jobs/{job['job_id']}/assign",
+                       data={"technician_id": staff_id("Technician")}, follow_redirects=True)
+    assert "Technician 1 is now the technician" in resp.get_data(as_text=True)
+    assert "Technician 1" in client.get("/").get_data(as_text=True)
+
+
+@pytest.mark.parametrize("role", ["Owner", "Front desk"])
+def test_ac5_2_only_an_active_technician_can_be_assigned(role):
+    job = make_job()
+    for bad in (staff_id(role), "999", "", "x"):
+        with pytest.raises(ValidationError):
+            job_service.assign_technician(job["job_id"], bad, staff_dao.get_by_id(staff_id(role)))
+    assert job_service.get_job(job["job_id"])["assigned_technician_id"] is None
+
+
+def test_ac5_2_inactive_technician_cannot_be_assigned():
+    job = make_job()
+    tech = staff_dao.get_by_id(staff_id("Technician", 1))
+    staff_dao.update(tech["staff_id"], tech["name"], tech["role"], tech["skills"], False)
+    with pytest.raises(ValidationError):
+        job_service.assign_technician(job["job_id"], tech["staff_id"],
+                                      staff_dao.get_by_id(staff_id("Owner")))
+
+
+def test_ac5_3_a_new_technician_replaces_the_old_one():
+    job = tech_job()
+    owner = staff_dao.get_by_id(staff_id("Owner"))
+    updated = job_service.assign_technician(job["job_id"], staff_id("Technician", 1), owner)
+    assert updated["assigned_technician_id"] == staff_id("Technician", 1)
+
+
+@pytest.mark.parametrize("status", ["Testing", "Ready for pickup", "Returned unrepaired", "Closed"])
+def test_ac5_4_no_assignment_from_testing_on(client, status):
+    job = tech_job()
+    force_status(job["job_id"], status)
+    page = client.get(f"/jobs/{job['job_id']}").get_data(as_text=True)
+    assert "/assign" not in page
+    resp = client.post(f"/jobs/{job['job_id']}/assign",
+                       data={"technician_id": staff_id("Technician", 1)})
+    assert resp.status_code == 400
+    assert job_service.get_job(job["job_id"])["assigned_technician_id"] == staff_id("Technician")
+
+
+@pytest.mark.parametrize("status", ["Received", "Diagnosing", "In repair"])
+def test_ac5_4_assignment_allowed_before_testing(status):
+    job = tech_job()
+    force_status(job["job_id"], status)
+    owner = staff_dao.get_by_id(staff_id("Owner"))
+    job_service.assign_technician(job["job_id"], staff_id("Technician", 1), owner)
+
+
+def test_ac5_5_technician_cannot_assign(tech_client):
+    job = make_job()
+    page = tech_client.get(f"/jobs/{job['job_id']}").get_data(as_text=True)
+    assert "/assign" not in page and 'name="technician_id"' not in page
+    resp = tech_client.post(f"/jobs/{job['job_id']}/assign",
+                            data={"technician_id": staff_id("Technician")})
+    assert resp.status_code == 403
+    resp = tech_client.post(f"/jobs/{job['job_id']}/status",
+                            data={"to_status": "Diagnosing",
+                                  "technician_id": staff_id("Technician")})
+    assert resp.status_code == 403
+    assert job_service.get_job(job["job_id"])["assigned_technician_id"] is None
+
+
+def test_assigned_technician_starts_diagnosis(tech_client):
+    job = tech_job()
+    resp = tech_client.post(f"/jobs/{job['job_id']}/status", data={"to_status": "Diagnosing"})
+    assert resp.status_code == 302
+    assert job_service.get_job(job["job_id"])["status"] == "Diagnosing"

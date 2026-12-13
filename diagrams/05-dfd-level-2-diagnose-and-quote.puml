@@ -1,46 +1,68 @@
 @startuml
 ' Figure 5.3: DFD level 2 for process 2.0 Diagnose and quote. Owner: Shravya Sinha. WBS 3.1
-' Flows must balance with process 2.0 in 05-dfd-level-1.puml
+' Flows balance with process 2.0 in 05-dfd-level-1.puml; names from docs/data-dictionary.md
+' To keep the lines short, the Technician and the D2 Jobs store are drawn next to each
+' sub-process that uses them, so they appear more than once under the same name.
 title DFD level 2: 2.0 Diagnose and quote
 left to right direction
 skinparam rectangle {
   BackgroundColor White
   BorderColor Black
 }
+skinparam usecase {
+  BackgroundColor #EEF2F8
+  BorderColor Black
+}
+skinparam database {
+  BackgroundColor #F7F7F7
+}
 
-rectangle "Technician" as Technician
+rectangle "Technician" as T1
+rectangle "Technician" as T2
+rectangle "Technician" as T3
 rectangle "Customer" as Customer
 rectangle "Notification service" as Notify
 
 usecase "2.1\nRecord diagnosis" as P21
-usecase "2.2\nCheck part prices\nand stock" as P22
-usecase "2.3\nPrepare quote" as P23
-usecase "2.4\nReserve parts" as P24
-usecase "2.5\nRecord quote decision" as P25
+usecase "2.2\nPrice parts" as P22
+usecase "2.3\nPrepare and\nsend quote" as P23
+usecase "2.4\nReserve and\nrelease parts" as P24
+usecase "2.5\nRecord quote\ndecision" as P25
+usecase "2.6\nSend status alert" as P26
 
-database "D2 Jobs" as D2
+database "D2 Jobs" as D2a
+database "D2 Jobs" as D2b
+database "D2 Jobs" as D2c
+database "D2 Jobs" as D2d
 database "D3 Parts" as D3
 
-Technician --> P21 : diagnosis
-D2 --> P21 : JobCard
-P21 --> D2 : status Diagnosing or\nReturned unrepaired
-P21 --> Technician : assigned jobs
+D2a --> P21 : JobCard
+P21 --> T1 : assigned jobs
+T1 --> P21 : diagnosis
+P21 --> D2a : StatusLog (Diagnosing\nor Returned unrepaired)
+P21 --> P26 : new status
 
-Technician --> P22 : parts needed
+T2 --> P22 : parts needed
 D3 --> P22 : unit_price, stock_quantity,\nreserved_quantity
-P22 --> P23 : priced part list
-P22 --> Technician : part availability
+P22 --> T2 : part availability
+P22 --> P23 : priced parts
 
-Technician --> P23 : labour_charge
-P23 --> D2 : Quote, QuoteItem,\nstatus Quote sent
-P23 --> P24 : quote items
-P23 --> Notify : quote sent alert
+T3 --> P23 : quote items,\nlabour_charge
+P23 --> D2b : Quote, QuoteItem,\nStatusLog (Quote sent)
+P23 --> P24 : sent quote items
 P23 --> Customer : quote
+P23 --> P26 : new status
 
-P24 --> D3 : reserved_quantity increased
-P24 --> D2 : is_reserved set
+P24 --> D3 : reserved_quantity
+P24 --> D2b : is_reserved
 
-Customer --> P25 : approve or reject
-P25 --> D2 : quote_status, status
-P25 --> D3 : reservation released if rejected
+Customer --> P25 : quote decision
+D2c --> P25 : Quote
+P25 --> D2c : quote_status, decided_at,\nStatusLog
+P25 --> P24 : rejected quote
+P25 --> P26 : new status
+
+P26 --> Notify : status alert
+Notify --> P26 : alert result
+P26 --> D2d : StatusAlert
 @enduml

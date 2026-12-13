@@ -1,39 +1,57 @@
 @startuml
-' Figure 6.3: Sequence diagram: create a job card (FR2, FR3). Owner: Ishu Raj. WBS 4.1
-' This is prototype flow 1.
+' Figure 6.3: Sequence diagram: create a job card (FR2, FR3, FR5; UC2 to UC4). Owner: Ishu Raj. WBS 4.1
+' Increment 1 flow. Participants are the layers and modules of the prototype (prototype/rsms).
 title Create a job card
 autonumber
+skinparam sequenceMessageAlign center
 
 actor "Front desk" as FD
-boundary "New job page" as UI
-control "JobService" as JS
-entity "Customer" as C
-entity "Device" as D
-entity "JobCard" as J
-entity "StatusLog" as L
-database "Database" as DB
+boundary "New job page\n(browser)" as UI
+control "routes.jobs" as R
+control "job_service" as JS
+entity "customer_dao" as CD
+entity "device_dao" as DD
+entity "job_card_dao" as JD
+entity "status_log_dao" as LD
+database "SQLite" as DB
 
-FD -> UI : enter customer, device, fault, promised_date
-UI -> JS : createJob(details)
-JS -> JS : validate mandatory fields
-alt invalid input
-  JS --> UI : error messages
-  UI --> FD : show errors
-else valid input
-  JS -> DB : find Customer by phone
-  alt customer not found
-    JS -> C : new Customer(name, phone, email)
-    C -> DB : insert Customer
+FD -> UI : phone number, Find
+UI -> R : GET /jobs/new?phone=
+R -> JS : find_customer(phone)
+JS -> CD : get_by_phone(phone)
+CD -> DB : SELECT
+alt returning customer (BR1)
+  JS -> DD : list_for_customer(customer_id)
+  JS --> R : customer, earlier devices
+  R --> UI : "Returning customer", name, devices
+else new customer
+  JS --> R : none
+  R --> UI : empty customer fields
+end
+FD -> UI : device (earlier or new), fault,\npromised date, technician, Save
+UI -> R : POST /jobs/new (with form token)
+R -> R : check login, role and token (BR3, NFR4)
+R -> JS : create_job(form, received_by)
+JS -> JS : validate_job_input (BR1, BR2, BR4, BR6)
+alt input not valid
+  JS --> R : ValidationError(field messages)
+  R --> UI : form again, fields marked, input kept
+else valid
+  group transaction (BEGIN IMMEDIATE ... COMMIT, NFR5)
+    alt new customer
+      JS -> CD : insert(name, phone, email)
+    end
+    alt new device
+      JS -> DD : insert(customer_id, device details)
+    end
+    JS -> JD : next_sequence(year)
+    JS -> JD : insert(job_number RS-YYYY-NNNN, status Received, ...) (BR5)
+    JS -> LD : insert(job_id, to_status Received, changed_by)
+    JD -> DB : INSERT
   end
-  JS -> D : new Device(customer_id, device_type, brand, model, serial_or_imei, condition_notes)
-  D -> DB : insert Device
-  JS -> J : new JobCard(device_id, fault_description, promised_date)
-  J -> J : generate job_number, status = Received
-  J -> DB : insert JobCard
-  JS -> L : new StatusLog(job_id, to_status = Received, changed_by)
-  L -> DB : insert StatusLog
-  JS --> UI : job_number
-  UI --> FD : show receipt with job_number
-  FD -> UI : print receipt
+  JS --> R : job
+  R --> UI : redirect to the receipt
+  UI --> FD : receipt (BR10)
+  FD -> UI : Print
 end
 @enduml

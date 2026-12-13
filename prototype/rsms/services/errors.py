@@ -11,3 +11,7 @@ class ValidationError(Exception):
 
 class NotFoundError(Exception):
     """The requested record does not exist."""
+
+
+class ForbiddenError(Exception):
+    """The user's role may not do this (BR3)."""

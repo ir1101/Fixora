@@ -56,7 +56,8 @@ def init_db():
     schema = resources.files("rsms.data_access").joinpath("schema.sql").read_text(encoding="utf-8")
     db.executescript(schema)
     for name, username, role, skills in SEED_STAFF:
-        # Login (FR1) is not in the prototype, so each account gets an unusable random password.
+        # Each account starts with an unusable random password; the owner's is set with
+        # "flask --app rsms set-password owner", and the owner sets the others (FR1).
         db.execute(
             "INSERT INTO Staff (name, username, password_hash, role, skills)"
             " VALUES (?, ?, ?, ?, ?)",
@@ -65,6 +66,18 @@ def init_db():
              role, skills),
         )
     db.commit()
+
+
+def backup_to(path):
+    """Copy the whole database to `path` with SQLite's online backup (NFR3).
+
+    The copy is consistent even if a member of staff saves a job while it runs.
+    """
+    target = sqlite3.connect(path)
+    try:
+        get_db().backup(target)
+    finally:
+        target.close()
 
 
 def database_exists():
