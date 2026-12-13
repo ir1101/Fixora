@@ -63,6 +63,8 @@ IndiaMART (2026) *Hoin H58 thermal receipt printer, 58 mm, USB*. Available at: h
 
 ISO/IEC/IEEE (2018) *ISO/IEC/IEEE 29148:2018 Systems and software engineering: life cycle processes: requirements engineering*. Geneva: International Organization for Standardization.
 
+McCabe, T.J. (1976) 'A complexity measure', *IEEE Transactions on Software Engineering*, SE-2(4), pp. 308-320.
+
 MeitY (Ministry of Electronics and Information Technology) (2025) *Digital Personal Data Protection Rules, 2025*. New Delhi: Government of India. Available at: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf (Accessed: 10 December 2026).
 
 Message Central (2026) *A2P SMS pricing in India*. Available at: https://www.messagecentral.com/blog/a2p-sms-pricing-india (Accessed: 10 December 2026).
