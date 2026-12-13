@@ -188,9 +188,41 @@ Agenda:
 
 - Walk through the normalisation steps and the schema (chapter 6, section 6.5, `docs/design/rsms-schema.sql`, WBS 4.2), including the physical design decisions: money in paise, triggers that keep the status history and issued bills unchanged
 - Review the six wireframes against the paper prototype findings (section 6.6) and the component and deployment diagrams (section 6.7, WBS 4.3)
-- Go through the design review findings D1 to D12 (section 6.8, WBS 4.4) and the data dictionary version 0.3 changes
+- Go through the design review findings D1 to D13 (section 6.8, WBS 4.4) and the data dictionary version 0.3 changes
 - Vote on M3 (design frozen) and sign the table in section 6.8
 - Assign the Week 8 work: findings D1 to D4 and D10 to D12 in the Increment 1 code, function points and COCOMO, risk register update (WBS 1.2, 5.1, 5.2.1)
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
+
+## Week 8: 25 to 29 January 2027
+
+Agenda:
+
+- Check the Increment 1 code against the frozen design: findings D1 to D4 and D10 to D12 (chapter 6, section 6.8) and the updated prototype README (WBS 5.1, 5.2.1)
+- Try the new log in, roles, technician assignment, settings page and backup on a phone and the lab PC; set real passwords for the demo accounts
+- Review the function point count (chapter 5, section 5.8) and the refined size, COCOMO and schedule (chapter 7, sections 7.1, 7.2 and 7.5, WBS 1.2)
+- Review the risk register (section 7.6), including the new risk R9
+- Agree who plays the shop owner at the M4 demo next week, and who times the job card trial (ACN2.1)
+- Assign the Week 9 work: test plan and black-box cases (WBS 6.2), demo preparation (WBS 5.2.2, 5.2.3)
 
 Present:
 

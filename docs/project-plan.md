@@ -250,7 +250,7 @@ The Gantt chart image is `diagrams/png/02-gantt-chart.png`. Dark bars span each 
 | 5 | Context diagram, DFD levels 1 and 2, ER diagram, data dictionary | Analysis chapter | Shravya Sinha | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.1 to 5.3, 5.6 and 5.7; data dictionary version 0.2 with three new entities (change log C8) |
 | 6 | Architecture; use case, class, sequence, activity and state diagrams | Design chapter draft | Dheeraj Rao, Aruhi Sharma, Ishu Raj | Done ahead of the baseline (13 December 2026): chapter 5, sections 5.4 and 5.5; chapter 6, sections 6.1 to 6.4 |
 | 7 | Database schema, UI wireframes, component and deployment diagrams; design review | Design chapter v1.0 (M3: design frozen) | Shravya Sinha, Dheeraj Rao, Ishu Raj | Done ahead of the baseline (13 December 2026): chapter 6, sections 6.5 to 6.8, `docs/design/rsms-schema.sql`, data dictionary version 0.3. M3 sign-off to be recorded at the Week 7 meeting |
-| 8 | Increment 1 build starts: set up the environment and bring the early core flows in line with the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Parth Bagwe, Shravya Sinha, Ishu Raj | Not started |
+| 8 | Increment 1 build starts: set up the environment and bring the early core flows in line with the frozen design; refine size with function points and COCOMO; Gantt chart and activity network; risk register | Project management chapter | Parth Bagwe, Shravya Sinha, Ishu Raj | Done ahead of the baseline (13 December 2026): the Increment 1 code brought in line with the frozen design (findings D1 to D4, D10 to D12: login, roles, form tokens, assignment, settings, receipt, backup; 302 tests pass); function point count (chapter 5, section 5.8: 220.5 FP); size and COCOMO refined (5.9 KLOC, 15.47 person-months, budget unchanged); schedule check with float; risk register reviewed (R9 added) in chapter 7 |
 | 9 | Finish Increment 1 (core prototype); the stand-in shop owner reviews it at the demo; test plan; black-box test cases (equivalence partitioning, boundary values) | Prototype (M4: demo), test plan | Ishu Raj, Samriddhi Shaw | Not started |
 | 10 | Run tests, log and fix defects, white-box test one module (basis path); Increment 2 only if ahead | Test report | Samriddhi Shaw, Ishu Raj | Not started |
 | 11 | Quality metrics, maintenance plan, configuration management, user manual; catch up on slipped work | Quality and maintenance chapter | Samriddhi Shaw, Dheeraj Rao, Aruhi Sharma, Parth Bagwe | Not started |
@@ -337,8 +337,8 @@ The document needs 16 diagrams and models; tick each one off once it is drawn an
 - [x] Component and deployment diagrams
 - [x] Database schema normalised to third normal form (`docs/design/rsms-schema.sql`)
 - [x] Wireframes for five key screens: new job, job board, quote, parts stock, bill; and the printed receipt
-- [ ] Gantt chart and activity network (PERT or CPM) for the schedule
-- [ ] Traceability matrix linking FR1 to FR15 to design elements and test cases (design elements filled in Week 7; test cases in Weeks 8 to 10)
+- [x] Gantt chart and activity network (PERT or CPM) for the schedule (float for every node in chapter 7, section 7.5, Week 8)
+- [ ] Traceability matrix linking FR1 to FR15 to design elements and test cases (design elements filled in Week 7; test modules for Increment 1 in Week 8; test case numbers in Weeks 9 and 10)
 
 **Job card states and transitions**
 
@@ -375,6 +375,8 @@ Eight risks need watching. The most likely are a member dropping out during exam
 | R6 | The prototype stack is new to the team | Medium | Medium | Use a stack the team already knows; keep the prototype to three flows |
 | R7 | Members upload different versions of the final document | Low | High | Freeze the final file, share it once in the team group and confirm every upload matches |
 | R8 | The Increment 1 code, started before the design (change log C3), drifts from the documents | Medium | Medium | Design frozen at M3; in Weeks 8 and 9 the code is checked against the frozen design; changes after Week 7 go through the change log; names come from the data dictionary |
+
+This is the baseline register. It was reviewed in Week 8: R2 and R8 are now less likely and R9 (work finished ahead of its sign-off) was added. The current register is in chapter 7, section 7.6.
 
 ## Working on one common document
 

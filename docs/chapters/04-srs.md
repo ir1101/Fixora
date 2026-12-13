@@ -783,15 +783,15 @@ WBS 6.1, written by Samriddhi Shaw beside each requirement, an idea borrowed fro
 
 ## 4.10 Traceability matrix
 
-WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case column; Week 4 adds the user stories, business rules and acceptance criteria. Week 7 fills the design element column from the frozen design (chapter 6): figures, modules and tables. The test column names the test modules that exist now and is filled in further as the test cases are written (Weeks 8 to 10).
+WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case column; Week 4 adds the user stories, business rules and acceptance criteria. Week 7 fills the design element column from the frozen design (chapter 6): figures, modules and tables. Week 8 fills the test column for every Increment 1 requirement with the automated test modules in `prototype/tests` or the demonstration that checks it; the test cases themselves are listed in chapter 8 (Weeks 9 and 10).
 
 | Requirement | Use case | User stories | Business rules | Acceptance criteria | Design element | Test |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR1 | UC1 | US1, US2 | BR3 | AC1.1 to AC1.5 | auth, auth_service; Staff table (6.5) | |
+| FR1 | UC1 | US1, US2 | BR3 | AC1.1 to AC1.5 | auth, auth_service; Staff table (6.5) | test_login.py |
 | FR2 | UC2 | US3 | BR1, BR2, BR9 | AC2.1 to AC2.5 | Figures 6.3, 6.7; job_service; Customer, Device tables | test_create_job_card.py |
 | FR3 | UC3, UC4 | US4, US5 | BR4, BR5, BR10 | AC3.1 to AC3.5 | Figures 6.3, 6.12; job_service; JobCard table | test_create_job_card.py |
 | FR4 | UC6 | US7, US8 | BR6, BR7 | AC4.1 to AC4.7 | Figures 6.6, 6.8; status_service; StatusLog table | test_update_status.py |
-| FR5 | UC3, UC5 | US6 | BR3, BR6 | AC5.1 to AC5.5 | Figures 6.7, 6.8; status_service, staff_service | test_create_job_card.py (at intake) |
+| FR5 | UC3, UC5 | US6 | BR3, BR6 | AC5.1 to AC5.5 | Figures 6.7, 6.8; status_service, staff_service | test_update_status.py; test_create_job_card.py (at intake) |
 | FR6 | UC7 | US9, US10 | BR1, BR8 | AC6.1 to AC6.6 | Figure 6.8; search_service; job status index (6.5.3) | test_search_jobs.py |
 | FR7 | UC8, UC9 | US11, US13 | BR12, BR13, BR14 | AC7.1 to AC7.4 | Figures 6.4, 6.9; quote_service; Quote, QuoteItem tables | |
 | FR8 | UC10 | US14 | BR3 | AC8.1 to AC8.4 | Figure 6.10; parts_service; Part table | |
@@ -803,13 +803,13 @@ WBS 2.4, kept up to date from Week 4 to Week 10. Week 3 filled the use case colu
 | FR14 | UC9, UC10 | US18 | BR21 | AC14.1, AC14.2 | Figures 6.9, 6.10; parts_service; Quote.price_change_flag | |
 | FR15 | UC15 | US19 | BR3, BR22 | AC15.1 to AC15.3 | Figure 6.13; report_service | |
 | NFR1 | UC7 | US9 | | ACN1.1 | search_service; indexes (6.5.3) | test_search_jobs.py (timing) |
-| NFR2 | UC3 | US4 | BR4 | ACN2.1 | Figure 6.7 | |
-| NFR3 | | | | ACN3.1, ACN3.2 | Figure 6.14; cli backup command | |
-| NFR4 | UC1, UC15 | US1 | BR3 | ACN4.1 to ACN4.4 | Figure 6.1; auth_service | |
-| NFR5 | UC6 | US8 | BR7 | ACN5.1, ACN5.2 | Figure 6.6; db.transaction; StatusLog triggers (6.5.3) | test_update_status.py |
-| NFR6 | All | US7 | | ACN6.1, ACN6.2 | Figures 6.7 to 6.12; style.css | |
-| NFR7 | | | | ACN7.1 | Figures 6.1, 6.13 | |
-| NFR8 | UC2, UC4 | | BR2, BR9, BR10, BR18 | ACN8.1, ACN8.2 | Figure 6.12; retention_service; Customer.erased_at | |
+| NFR2 | UC3 | US4 | BR4 | ACN2.1 | Figure 6.7 | Timed trial at the M4 demo (Week 9) |
+| NFR3 | | | | ACN3.1, ACN3.2 | Figure 6.14; cli backup command | test_backup.py; ACN3.2 at the M4 demo |
+| NFR4 | UC1, UC15 | US1 | BR3 | ACN4.1 to ACN4.4 | Figure 6.1; auth_service | test_login.py |
+| NFR5 | UC6 | US8 | BR7 | ACN5.1, ACN5.2 | Figure 6.6; db.transaction; StatusLog triggers (6.5.3) | test_update_status.py, test_design.py |
+| NFR6 | All | US7 | | ACN6.1, ACN6.2 | Figures 6.7 to 6.12; style.css | test_phone_width.py; ACN6.2 at the M4 demo |
+| NFR7 | | | | ACN7.1 | Figures 6.1, 6.13 | test_design.py |
+| NFR8 | UC2, UC4 | | BR2, BR9, BR10, BR18 | ACN8.1, ACN8.2 | Figure 6.12; retention_service; Customer.erased_at | test_design.py, test_create_job_card.py; erasing old customers (BR18) comes in a later increment |
 
 ## 4.11 Testability review and sign-off
 
