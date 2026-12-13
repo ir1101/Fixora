@@ -2,23 +2,33 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Parth Bagwe (project lead) | (to agree) | 8.1, 8.2 | Week 12 | Starter |
+| Parth Bagwe (project lead) | (to agree) | 8.1, 8.2 | Week 12 | Draft, 13 December 2026: the objectives table and the lessons the project records show. The team adds its own lessons and agrees the final wording in Week 12 |
 
 ## 10.1 Conclusion
 
-To write in Week 12: what was delivered against the five objectives, and how the scope and time constraints were managed.
+The project set out to replace a repair shop's paper slips with one system that tracks every device from intake to delivery (chapter 1). It specified the whole system (FR1 to FR15, NFR1 to NFR8), designed all of it, and built and tested the first of its three increments.
 
 | Objective | Status at the end |
 | --- | --- |
-| 1. Unique job number and receipt at intake | |
-| 2. Defined stages visible to all staff | |
-| 3. Quotes from current prices with approval | Designed (Increment 2) |
-| 4. Parts stock, reservation and reorders | Designed (Increment 2) |
-| 5. Bills, warranty records and owner reports | Designed (Increments 2 and 3) |
+| 1. Unique job number and receipt at intake | Built and tested in Increment 1: job numbers RS-YYYY-NNNN, returning customers found by phone, a printed receipt with every BR10 item (FR2, FR3; test cases TC12 to TC27) |
+| 2. Defined stages visible to all staff | Built and tested in Increment 1: nine statuses and only the 12 allowed moves, a history that cannot be changed, a job board with late marks, search by number, phone, status or technician, and log in with three roles (FR1, FR4 to FR6; TC01 to TC11, TC28 to TC51) |
+| 3. Quotes from current prices with approval | Designed for Increment 2: business rules BR11 to BR14, the quote wireframe (Figure 6.9) and the Quote and QuoteItem tables |
+| 4. Parts stock, reservation and reorders | Designed for Increment 2: the parts wireframe (Figure 6.10) and the Part, Supplier and purchase order tables |
+| 5. Bills, warranty records and owner reports | Designed for Increments 2 and 3: a rule 46 tax invoice (Figure 6.11), warranty periods (BR20) and the report service |
+
+The two Must objectives are met; the other three are ready to build from a frozen design. The scope constraint was managed as the plan intended, by cutting scope rather than moving the deadline: only Increment 1 was built, and Increment 2 was not started even when time allowed, so that the M4 review could come first. Increment 1 passes all 344 automated tests and 61 black-box test cases; three acceptance criteria need the M4 demonstration (chapter 8, section 8.9).
 
 ## 10.2 Lessons learned
 
-To write in Week 12. Include how well the Incremental model worked: the early start on Increment 1 (change log C3), the stand-in shop owner's review at the M4 demo, and whether Increment 2 could be started. Also say why the team tried RAD for a few days and returned to Incremental (change log C1, C6).
+Draft from the project records, for the team to add to at the Week 12 meeting.
+
+- **Choose the life cycle model from the constraints.** The team moved to RAD for speed (change log C1) and back to Incremental three days later (C6). RAD rests on users reviewing prototypes every week, and with no real shop owner (C5) that could not happen as the model intends. The switch and the switch back cost rework across every chapter of the plan.
+- **Early code helps if it is checked against the design.** Starting Increment 1 in Week 1 (C3) gave a working build to learn from, but by Week 7 it had drifted from the design in seven places (findings D1 to D4 and D10 to D12, risk R8), which took the first part of Week 8 to fix. Building the returning-customer lookup also showed a design fault, condition notes kept on the device (D13).
+- **One data dictionary and a script keep the models in step.** Every name came from the data dictionary, and `tools/check_names.py` compared five models with it; once written, the check found differences in seconds that a reading would miss (risk R2).
+- **Tests find faults that reviews miss.** A test of the schema's own checks found that the date checks let a non-date through (defect DEF-1), after the design review had passed them.
+- **Acceptance criteria written with the SRS make testing quicker.** Because each requirement had acceptance criteria from Week 4, every test case could be traced to one, and a later check showed which two criteria had no test case yet.
+- **Estimates need local data.** Basic COCOMO gave 4.5 person-months for Increment 1 alone, more than the whole team's time; the function point count combined with the code already written gave a size estimate for the full system within 2% of the first cut (chapter 7).
+- **Published research and a stand-in user give a traceable basis, not proof.** Every requirement traces to a published source or the persona, but whether a real shop would work this way is still untested (risk R5).
 
 ## 10.3 Future scope
 

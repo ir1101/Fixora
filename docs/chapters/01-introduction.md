@@ -2,11 +2,13 @@
 
 | Owner | Reviewer | WBS | Due | Status |
 | --- | --- | --- | --- | --- |
-| Parth Bagwe (project lead) | Ishu Raj | 1.1 | Week 1 draft, Week 12 final | Starter |
+| Parth Bagwe (project lead) | Ishu Raj | 1.1 | Week 1 draft, Week 12 final | Version 0.9, 13 December 2026: background from the Week 2 research added. The check against the template headings is left for Week 12 (WBS 8.1) |
 
 ## 1.1 Background
 
-Small phone and laptop repair shops track jobs on paper slips, WhatsApp messages and memory.
+Small phone and laptop repair shops track jobs on paper slips, WhatsApp messages and memory. Most repair shops in India are small, informal set-ups, and most technicians learn on the job rather than through formal training (Toxics Link, 2026; The News Minute, 2026). Genuine spare parts are hard to get and their prices are not standard across the market (Toxics Link, 2026).
+
+Customers feel the effects. In a survey of customers leaving phone brands' service centres, about 4 in 10 needed more than one visit to get a repair done, and 43% thought the cost somewhat or very high (Counterpoint Research, 2025). Small shops mostly update customers by hand, often only when the customer calls first, and run several separate tools, such as a WhatsApp number for updates and a notebook for callbacks (RepairDesk, 2026c; RepairDesk, 2026d). These sources are published research and vendor material, not visits to shops; chapter 3, Appendix A sets out what each one can and cannot show.
 
 ## 1.2 Problem statement
 
@@ -63,5 +65,5 @@ The Repair Shop Management System (RSMS), product name Fixora, replaces paper jo
 
 ## To do
 
-- [ ] Add findings from the Week 2 secondary research (chapter 3, Appendix A) to the background.
+- [x] Add findings from the Week 2 secondary research (chapter 3, Appendix A) to the background.
 - [ ] Final check against the template headings in Week 12.
