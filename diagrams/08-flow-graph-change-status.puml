@@ -1,0 +1,118 @@
+@startuml
+' Figure 8.1: Control flow graph of status_service.change_status (WBS 6.3). Owner: Samriddhi Shaw.
+' One node per statement block or decision (if or elif); E is the single exit. Grey nodes are
+' decisions (predicate nodes). The node numbers are used in chapter 8, section 8.6 and in
+' prototype/tests/test_basis_path.py. Edges: 43. Nodes: 30. V(G) = 43 - 30 + 2 = 15.
+!pragma layout smetana
+title Control flow graph of change_status (predicate nodes shaded)
+hide stereotype
+skinparam ArrowColor Black
+skinparam usecase {
+  BorderColor Black
+  BackgroundColor White
+  FontSize 12
+}
+skinparam usecase<<decision>> {
+  BackgroundColor #D9D9D9
+}
+skinparam legend {
+  BackgroundColor White
+  BorderColor Black
+}
+
+usecase "1" as n1 <<decision>>
+usecase "2" as n2
+usecase "3" as n3 <<decision>>
+usecase "4" as n4
+usecase "5" as n5 <<decision>>
+usecase "6" as n6
+usecase "7" as n7 <<decision>>
+usecase "8" as n8
+usecase "9" as n9 <<decision>>
+usecase "10" as n10
+usecase "11" as n11 <<decision>>
+usecase "12" as n12
+usecase "13" as n13 <<decision>>
+usecase "14" as n14 <<decision>>
+usecase "15" as n15
+usecase "16" as n16 <<decision>>
+usecase "17" as n17
+usecase "18" as n18
+usecase "19" as n19 <<decision>>
+usecase "20" as n20
+usecase "21" as n21 <<decision>>
+usecase "22" as n22
+usecase "23" as n23 <<decision>>
+usecase "24" as n24
+usecase "25" as n25 <<decision>>
+usecase "26" as n26
+usecase "27" as n27 <<decision>>
+usecase "28" as n28
+usecase "29" as n29
+usecase "E" as nE
+
+n1 --> n2 : T
+n1 --> n3 : F
+n2 --> nE
+n3 --> n4 : T
+n3 --> n5 : F
+n4 --> nE
+n5 --> n6 : T
+n5 --> n7 : F
+n6 --> n9
+n7 --> n8 : T
+n7 --> n9 : F
+n8 --> n9
+n9 --> n10 : T
+n9 --> n11 : F
+n10 --> n13
+n11 --> n12 : T
+n11 --> n13 : F
+n12 --> n13
+n13 --> n14 : T
+n13 --> n19 : F
+n14 --> n15 : T
+n14 --> n16 : F
+n15 --> nE
+n16 --> n17 : T
+n16 --> n18 : F
+n17 --> n21
+n18 --> n21
+n19 --> n20 : T
+n19 --> n21 : F
+n20 --> n21
+n21 --> n22 : T
+n21 --> n23 : F
+n22 --> nE
+n23 --> n24 : T
+n23 --> n25 : F
+n24 --> nE
+n25 --> n26 : T
+n25 --> n27 : F
+n26 --> nE
+n27 --> n28 : T
+n27 --> n29 : F
+n28 --> n29
+n29 --> nE
+
+legend right
+  <b>Nodes</b>
+  1 job not found?  2 raise NotFoundError
+  3 staff not found?  4 raise NotFoundError
+  5 status unknown?  6 error: choose a valid status
+  7 move not allowed?  8 error: cannot move
+  9 note over 300?  10 error: note too long
+  11 note missing where BR7 needs one?  12 error: note required
+  13 no error, Diagnosing and a technician chosen?
+  14 user may not assign?  15 raise ForbiddenError
+  16 not an active technician?  17 error: choose a technician
+  18 assign_to = technician
+  19 no error, Diagnosing and no technician on the job?
+  20 error: assign a technician first
+  21 any error?  22 raise ValidationError
+  23 status changed meanwhile?  24 raise ValidationError (stale)
+  25 page shows an older history?  26 raise ValidationError (stale)
+  27 assign_to set?  28 assign the technician
+  29 save status and log row, return job
+endlegend
+@enduml
