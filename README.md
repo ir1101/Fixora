@@ -48,7 +48,7 @@ diagrams/
   *.puml                   one PlantUML file per diagram
   png/                     exported images for the final document
 prototype/                 Increment 1 code and its README
-tools/                     build_feasibility_docs.py, build_requirements_docs.py, build_srs_docs.py, build_design_docs.py, build_test_docs.py and build_quality_docs.py rebuild the Week 2, 3, 4, 7, 10 and 11 Word files; export_diagrams.py exports the diagram images; check_names.py checks that names match across the design
+tools/                     build_feasibility_docs.py, build_requirements_docs.py, build_srs_docs.py, build_design_docs.py, build_test_docs.py and build_quality_docs.py rebuild the Week 2, 3, 4, 7, 10 and 11 Word files; export_diagrams.py exports the diagram images; check_names.py checks that names match across the design; check_consistency.py checks citations, figures, section references, identifiers and the writing rules across the documents
 README.md
 ```
 

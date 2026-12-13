@@ -337,3 +337,34 @@ Actions:
 | Action | Owner | Due |
 | --- | --- | --- |
 | | | |
+
+## Week 12: 22 to 26 February 2027 (M5 final upload)
+
+Agenda:
+
+- Merge every chapter into the university template (WBS 8.1); the integrator alone edits the master file
+- Run `python tools/check_consistency.py` and `python tools/check_names.py` on the final sources, and check the merged file's figure and table numbers by eye (WBS 8.2)
+- Agree the conclusion and add the team's own lessons learned (chapter 10)
+- Rehearse the presentation with the slides; time it (WBS 8.3)
+- Freeze the final file, share it once in the team group and confirm that every member uploads the same file (risk R7); tag the M5 baseline
+
+Present:
+
+| Member | Finished | Next | Blockers |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+
+Decisions:
+
+- 
+
+Actions:
+
+| Action | Owner | Due |
+| --- | --- | --- |
+| | | |
