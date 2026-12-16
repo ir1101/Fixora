@@ -86,4 +86,4 @@ python tools/export_diagrams.py
 
 The script needs Java and `tools/plantuml.jar` (not committed; the download link and checksum are at the top of the script). Pass diagram names to export only those, for example `python tools/export_diagrams.py 06-class-diagram`. The styled WBS image `diagrams/png/02-wbs.png` matches the Phase One document, so the script leaves it alone unless given `--include-wbs`.
 
-Commit the exported PNG files to `diagrams/png/` in the same commit as the `.puml` change.
+Commit the exported PNG files to `diagrams/png/` in the same commit as the `.puml` change...
