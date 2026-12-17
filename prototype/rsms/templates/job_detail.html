@@ -3,9 +3,12 @@
 {% block title %}{{ job['job_number'] }}{% endblock %}
 {% block content %}
 {% set status_form = 'to_status' in form %}
+{# After a save the status sticker lands like a stamp; a job that is now ready also gets confetti. #}
+{% set stamped = get_flashed_messages(category_filter=['success'])|length > 0 %}
 <div class="page-head">
-  <h1>{{ job['job_number'] }} {{ status_badge(job['status']) }}</h1>
-  {% if may(g.staff, 'print_receipt') %}<a href="{{ url_for('jobs.receipt', job_id=job['job_id']) }}">Print receipt</a>{% endif %}
+  <h1>{{ job['job_number'] }} <span class="stamp{{ ' now' if stamped }}">{{ status_badge(job['status']) }}
+    {%- if stamped and job['status'] == 'Ready for pickup' %}<span class="confetti" aria-hidden="true">{% for i in range(16) %}<i style="--i: {{ i }}"></i>{% endfor %}</span>{% endif %}</span></h1>
+  {% if may(g.staff, 'print_receipt') %}<a class="button secondary" href="{{ url_for('jobs.receipt', job_id=job['job_id']) }}">Print receipt</a>{% endif %}
 </div>
 <p class="lead">{{ job['customer_name'] }}, <a href="tel:{{ job['phone'] }}">{{ job['phone'] }}</a> &middot; {{ job['brand'] }} {{ job['model'] }}</p>
 <div class="two-col">

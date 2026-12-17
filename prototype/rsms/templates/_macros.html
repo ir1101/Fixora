@@ -10,6 +10,17 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 {%- endmacro %}
 
+{% macro ticker(items) -%}
+  {# A moving strip of short messages. Two copies of three passes make the loop seamless; the copies
+     are hidden when the device asks for reduced motion. The same facts are on the page, so screen
+     readers skip the strip. #}
+  {% if items %}
+  <div class="ticker no-print" aria-hidden="true" style="--n: {{ items|length * 3 }}"><div class="ticker-track">
+    {%- for copy in range(2) %}{% for pass in range(3) %}{% for t in items %}<span{% if copy or pass %} class="dup"{% endif %}>{{ t }}</span>{% endfor %}{% endfor %}{% endfor -%}
+  </div></div>
+  {% endif %}
+{%- endmacro %}
+
 {% macro due_mark(job) -%}
   {% if job['is_late'] %}<span class="badge badge-late">Late</span>{% elif job['due_today'] %}<span class="badge badge-today">Due today</span>{% endif %}
 {%- endmacro %}
