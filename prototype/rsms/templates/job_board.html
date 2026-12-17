@@ -1,6 +1,14 @@
 {% extends "base.html" %}
-{% from "_macros.html" import field_error, status_badge, due_mark %}
+{% from "_macros.html" import field_error, status_badge, due_mark, ticker %}
 {% block title %}Job board{% endblock %}
+{% block ticker %}
+{# What needs doing, from the counts and the jobs on this page only. #}
+{% set items = [counts.late ~ (' job late' if counts.late == 1 else ' jobs late'), counts.today ~ ' due today'] %}
+{% for j in jobs if j['is_late'] %}{% set _ = items.append(j['job_number'] ~ ' for ' ~ j['customer_name'] ~ ' is late') %}{% endfor %}
+{% for j in jobs if j['status'] == 'Ready for pickup' %}{% set _ = items.append(j['customer_name'] ~ "'s " ~ j['brand'] ~ ' ' ~ j['model'] ~ ' is ready for pickup') %}{% endfor %}
+{% for j in jobs if j['status'] == 'Received' and not j['technician_name'] %}{% set _ = items.append(j['job_number'] ~ ' needs a technician') %}{% endfor %}
+{{ ticker(items[:10]) }}
+{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>Job board</h1>
@@ -41,7 +49,7 @@
 
 {% if jobs %}
 <p class="muted">{% if capped %}Showing the first {{ jobs|length }} jobs. Narrow the search to see the rest.{% else %}{{ jobs|length }} job{{ '' if jobs|length == 1 else 's' }}{% endif %}</p>
-<div class="table-wrap">
+<div class="table-wrap board">
 <table class="jobs">
   <thead><tr><th>Job number</th><th>Customer</th><th>Device</th><th>Status</th><th>Technician</th><th>Promised</th></tr></thead>
   <tbody>

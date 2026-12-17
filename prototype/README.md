@@ -20,6 +20,8 @@ Quotes, parts, billing, alerts and reports are Increment 2 and later; they stay 
 
 Python, Flask and SQLite, the stack the team already knows (risk R6, change log C2).
 
+The screens use the "Loud brutal" look (change log C9): a yellow page, black outlines, status stickers and short animations. Motion stops when the device asks for reduced motion, and receipts print plain. The fonts are kept in `rsms/static/fonts` under the SIL Open Font License, so the app works without internet.
+
 ## Run it
 
 Needs Python 3.10 or later.
