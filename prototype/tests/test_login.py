@@ -167,6 +167,14 @@ def test_acn4_1_real_app_uses_scrypt(tmp_path):
     ("/settings", {"shop_name": "x"}),
     ("/staff/new", {"name": "x"}),
     ("/account/password", {"current": PASSWORD}),
+    # Increment 2
+    ("/jobs/{job}/quote", {"labour_charge": "500", "action": "send"}),
+    ("/jobs/{job}/quote/decision", {"decision": "Approved", "how": "By phone"}),
+    ("/jobs/{job}/bill", {"amount_0": "1", "action": "issue", "confirmed": "yes"}),
+    ("/jobs/{job}/waive", {"waive_note": "x"}),
+    ("/parts/new", {"part_name": "x"}),
+    ("/suppliers/new", {"supplier_name": "x"}),
+    ("/reorders", {}),
 ])
 def test_acn4_3_form_without_token_is_refused(app, url, data):
     c = logged_in(app, "Owner")

@@ -9,7 +9,7 @@ def run(app, args, input=None):
 
 def test_seed_demo_adds_four_jobs_in_different_statuses(app):
     result = run(app, ["seed-demo"])
-    assert result.exit_code == 0 and "Added 4 sample jobs." in result.output
+    assert result.exit_code == 0 and "Added 4 sample jobs, 5 parts" in result.output
     with app.app_context():
         jobs = job_card_dao.search(limit=10)
         assert sorted(j["status"] for j in jobs) == ["Awaiting parts", "In repair",
@@ -28,3 +28,14 @@ def test_set_password_refuses_an_unknown_username_and_a_short_password(app):
     assert run(app, ["set-password", "nobody"]).exit_code != 0
     result = run(app, ["set-password", "owner"], input="short\nshort\n")
     assert result.exit_code != 0 and "8 to 128 characters" in result.output
+
+
+def test_seed_demo_jobs_have_quotes_and_one_is_ready_to_bill(app):
+    from rsms.services import billing_service, parts_service, quote_service
+    assert run(app, ["seed-demo"]).exit_code == 0
+    with app.app_context():
+        jobs = {j["status"]: j for j in job_card_dao.search(limit=10)}
+        assert quote_service.get_live_quote(jobs["Awaiting parts"]["job_id"])["to_order"]
+        assert billing_service.prepare_bill(jobs["Ready for pickup"]["job_id"])["total"] == 247800
+        low = [p["part_name"] for p in parts_service.list_parts() if p["is_low"]]
+        assert "Charging port, USB-C" in low

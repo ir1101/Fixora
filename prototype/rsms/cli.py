@@ -8,41 +8,77 @@ from flask import current_app
 from flask.cli import with_appcontext
 
 from .data_access import db, staff_dao
-from .services import auth_service, clock, job_service, staff_service, status_service
+from .services import (auth_service, clock, job_service, parts_service, quote_service,
+                       settings, staff_service, status_service)
 from .services.errors import ValidationError
 
 
 @click.command("seed-demo")
 @with_appcontext
 def seed_demo_command():
-    """Add a few sample jobs for demonstrations."""
-    staff = {s["role"]: s["staff_id"] for s in staff_service.list_staff()}
-    tech = staff_service.list_technicians()[0]["staff_id"]
+    """Add sample suppliers, parts and jobs for demonstrations.
+
+    The jobs go through the Increment 2 flow: a quote is sent, the customer's answer recorded,
+    and the parts reserved, so the quote, parts and bill pages all have something to show.
+    """
+    people = {s["role"]: s for s in staff_service.list_staff()}
+    owner, desk = people["Owner"], people["Front desk"]
+    tech = staff_service.list_technicians()[0]
+    if not settings.get_settings()["shop_gstin"]:
+        # A made-up GSTIN in the right format, so a demonstration bill can be issued.
+        settings.save_shop_details({**settings.get_settings(), "shop_gstin": "36ABCDE1234F1Z5",
+                                    "diagnosis_charge": "200.00"})
+        click.echo("Demo GSTIN 36ABCDE1234F1Z5 set: change it in Settings before real use.")
 
     def soon(days):
         return (clock.today() + timedelta(days=days)).isoformat()
 
+    spares = parts_service.save_supplier({"supplier_name": "Lamington Spares",
+                                          "phone": "9820012345"}, owner)
+    laptop = parts_service.save_supplier({"supplier_name": "Nehru Place Laptop Parts",
+                                          "phone": "9810054321"}, owner)
+    parts = {}
+    for name, supplier, hsn, price, stock, level in [
+            ("Screen, Galaxy A54", spares, "85177900", "2500", 3, 1),
+            ("Battery, iPhone 13", spares, "85076000", "1800", 2, 1),
+            ("Charging port, USB-C", spares, "85177900", "350", 1, 2),
+            ("Keyboard, ThinkPad E14", laptop, "84733020", "2200", 0, 1),
+            ("Fan, ThinkPad E14", laptop, "84733020", "950", 4, 1)]:
+        parts[name] = parts_service.save_part(
+            {"part_name": name, "supplier_id": str(supplier["supplier_id"]), "hsn_code": hsn,
+             "unit_price": price, "stock_quantity": str(stock), "reorder_level": str(level)},
+            owner)
+
     samples = [
         ({"name": "Anita Rao", "phone": "9876543210", "device_type": "Phone", "brand": "Samsung",
           "model": "Galaxy A54", "fault_description": "Cracked screen, touch not working",
-          "promised_date": soon(2)}, ["Diagnosing", "Quote sent", "In repair"]),
+          "promised_date": soon(2)}, ("Screen, Galaxy A54", "500", "By phone"), []),
         ({"name": "Ravi Kumar", "phone": "9123456780", "device_type": "Laptop", "brand": "Lenovo",
           "model": "ThinkPad E14", "fault_description": "Several keys not responding",
-          "promised_date": soon(4)}, ["Diagnosing", "Quote sent", "Awaiting parts"]),
+          "promised_date": soon(4)}, ("Keyboard, ThinkPad E14", "400", "In person"), []),
         ({"name": "Meena Shah", "phone": "9000011111", "device_type": "Phone", "brand": "Apple",
           "model": "iPhone 13", "fault_description": "Battery drains within two hours",
-          "promised_date": soon(1)},
-         ["Diagnosing", "Quote sent", "In repair", "Testing", "Ready for pickup"]),
+          "promised_date": soon(1)}, ("Battery, iPhone 13", "300", "On WhatsApp"),
+         ["Testing", "Ready for pickup"]),
         ({"name": "Joseph D'Souza", "phone": "9988776655", "device_type": "Tablet",
           "brand": "Xiaomi", "model": "Pad 6", "fault_description": "Does not charge",
-          "promised_date": soon(5)}, []),
+          "promised_date": soon(5)}, None, []),
     ]
-    for form, path in samples:
-        job = job_service.create_job({**form, "assigned_technician_id": str(tech) if path else ""},
-                                     staff["Front desk"])
-        for to in path:
-            status_service.change_status(job["job_id"], to, tech)
-    click.echo(f"Added {len(samples)} sample jobs.")
+    for form, quote, then in samples:
+        job = job_service.create_job(
+            {**form, "assigned_technician_id": str(tech["staff_id"]) if quote else ""},
+            desk["staff_id"])
+        if quote is None:
+            continue
+        part, labour, how = quote
+        status_service.request_change(job["job_id"], "Diagnosing", tech["staff_id"])
+        quote_service.save_quote(job["job_id"], {"part_0": str(parts[part]["part_id"]),
+                                                 "qty_0": "1", "labour_charge": labour},
+                                 tech, send=True)
+        quote_service.record_decision(job["job_id"], "Approved", how, "", desk)
+        for to in then:
+            status_service.request_change(job["job_id"], to, tech["staff_id"])
+    click.echo(f"Added {len(samples)} sample jobs, {len(parts)} parts and 2 suppliers.")
 
 
 @click.command("set-password")
