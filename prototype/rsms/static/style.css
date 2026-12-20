@@ -248,6 +248,9 @@ tr.low td:first-child { box-shadow: inset 7px 0 0 var(--pink); }
   .quote-line { grid-template-columns: minmax(0, 1fr) 5rem; }
   .sums { justify-content: stretch; grid-template-columns: 1fr max-content; }
   .jobs td.num { text-align: left; }
+  .jobs td.code::before { font-family: var(--body); }
+  .invoice-lines { font-size: .8rem; }
+  .invoice-lines th, .invoice-lines td { padding: .3rem .2rem; }
   .two-col, .form-grid, .login { grid-template-columns: 1fr; }
   .login { gap: 1.5rem; min-height: 0; }
   .who { margin-left: 0; width: 100%; }

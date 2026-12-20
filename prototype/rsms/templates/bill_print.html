@@ -20,6 +20,7 @@
     {% if bill['invoice']['recipient_gstin'] %}<dt>Customer GSTIN</dt><dd class="mono">{{ bill['invoice']['recipient_gstin'] }}</dd>{% endif %}
     <dt>Device</dt><dd>{{ job['device_type'] }}, {{ job['brand'] }} {{ job['model'] }}</dd>
   </dl>
+  <div class="table-wrap">
   <table class="invoice-lines">
     <thead><tr><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Taxable value</th></tr></thead>
     <tbody>
@@ -28,6 +29,7 @@
     {% endfor %}
     </tbody>
   </table>
+  </div>
   <dl class="sums">
     <dt>Taxable value</dt><dd>{{ bill['taxable']|rupees }}</dd>
     {% for tax in bill['taxes'] %}
