@@ -202,7 +202,52 @@ button.link:hover { background: var(--ink); color: var(--yellow); transform: non
 .shop-line { margin: .1rem 0; }
 .privacy { border-top: 2px solid var(--ink); padding-top: .5rem; }
 
+/* Increment 2: quotes, parts, reorder lists and bills */
+.num { text-align: right; white-space: nowrap; }
+.code, .mono { font-family: var(--mono); }
+.badge-quote-draft { background: var(--paper); }
+.badge-quote-sent { background: var(--orange); }
+.badge-quote-approved, .badge-part-reserved, .badge-order-received { background: var(--mint); }
+.badge-quote-rejected { background: var(--salmon); }
+.badge-part-to-order, .badge-order-sent { background: var(--orange); }
+.badge-part-used, .badge-part-released { background: var(--grey); }
+.badge-order-draft { background: var(--paper); }
+.badge-low { background: var(--pink); transform: rotate(-2deg); }
+tr.low td:first-child { box-shadow: inset 7px 0 0 var(--pink); }
+.money-card .page-head h2 { margin: 0; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.money-card .page-head { margin-bottom: .6rem; }
+.sums { display: grid; grid-template-columns: max-content max-content; justify-content: end; gap: .25rem 1.6rem;
+        margin: 0 0 1rem; }
+.sums dt { font-weight: 700; } .sums dd { margin: 0; text-align: right; font-family: var(--mono); }
+.sums .grand { font-family: var(--head); font-size: 1.35rem; border-top: var(--line); padding-top: .3rem; }
+.decision { border-top: var(--line); margin-top: 1rem; padding-top: .4rem; }
+.decision h3 { font-family: var(--head); font-weight: 400; margin: .6rem 0 0; }
+.quote-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; }
+.quote-line { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; gap: .6rem; }
+.form-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pay-row { gap: 0 1.6rem; }
+.pay-list { margin: 0 0 1rem; padding-left: 1.2rem; }
+.supplier-group { margin-bottom: 1.2rem; }
+.reorder-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 6rem; gap: .2rem 1rem; align-items: center;
+                border-bottom: 2px dashed var(--ink); padding: .3rem 0; }
+.reorder-line .check { margin: 0; }
+.reorder-line .qty { display: flex; align-items: center; gap: .4rem; }
+.reorder-line .qty label { margin: 0; }
+.reorder-line .error { grid-column: 1 / -1; }
+.qty-input { width: 6rem; text-align: right; }
+.invoice { max-width: 680px; }
+.doc-type { font-family: var(--head); font-size: 1.1rem; background: var(--ink); color: var(--yellow); display: inline-block;
+            padding: .1rem .6rem; margin: 0 0 .4rem; }
+.invoice-lines { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.invoice-lines th, .invoice-lines td { border-bottom: 2px solid var(--ink); padding: .35rem .4rem; text-align: left; vertical-align: top; }
+.invoice-lines th.num, .invoice-lines td.num { text-align: right; }
+.signature { margin-top: 2rem; text-align: right; }
+
 @media (max-width: 760px) {
+  .quote-lines, .form-grid.two, .reorder-line { grid-template-columns: 1fr; }
+  .quote-line { grid-template-columns: minmax(0, 1fr) 5rem; }
+  .sums { justify-content: stretch; grid-template-columns: 1fr max-content; }
+  .jobs td.num { text-align: left; }
   .two-col, .form-grid, .login { grid-template-columns: 1fr; }
   .login { gap: 1.5rem; min-height: 0; }
   .who { margin-left: 0; width: 100%; }
@@ -227,6 +272,8 @@ button.link:hover { background: var(--ink); color: var(--yellow); transform: non
 }
 @media print {
   .no-print { display: none !important; }
+  .doc-type { background: none; color: #000; border: 2px solid #000; }
+  .invoice { max-width: none; }
   html, body { background: #fff !important; }
   .card { border: none; box-shadow: none; padding: 0; }
   .badge { box-shadow: none; transform: none; }

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Suppliers{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Suppliers</h1>
+  <div class="quick-filters">
+    <a href="{{ url_for('parts.parts_list') }}">Parts</a>
+    <a class="button" href="{{ url_for('parts.edit_supplier') }}">Add supplier</a>
+  </div>
+</div>
+{% if suppliers %}
+<div class="table-wrap">
+<table class="jobs">
+  <thead><tr><th>Supplier</th><th>Phone</th><th>Email</th><th class="num">Parts</th></tr></thead>
+  <tbody>
+  {% for s in suppliers %}
+    <tr>
+      <td data-label="Supplier"><a href="{{ url_for('parts.edit_supplier', supplier_id=s['supplier_id']) }}">{{ s['supplier_name'] }}</a></td>
+      <td data-label="Phone"><a href="tel:{{ s['phone'] }}">{{ s['phone'] }}</a></td>
+      <td data-label="Email">{{ s['email'] or '' }}</td>
+      <td data-label="Parts" class="num">{{ s['part_count'] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="card empty">No suppliers yet.</p>
+{% endif %}
+{% endblock %}

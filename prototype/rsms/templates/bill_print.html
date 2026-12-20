@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Bill {{ bill['invoice']['invoice_number'] }}{% endblock %}
+{% block content %}
+{# A tax invoice under rule 46 of the CGST Rules 2017 for an intra-state sale (BR15, AC11.2). #}
+<div class="actions no-print">
+  <a href="{{ url_for('jobs.detail', job_id=job['job_id']) }}">Open job</a>
+  <button type="button" onclick="window.print()">Print bill</button>
+</div>
+<article class="receipt invoice card">
+  <p class="doc-type">Tax invoice</p>
+  <h1>{{ shop['shop_name'] }}</h1>
+  {% if shop['shop_address'] %}<p class="shop-line">{{ shop['shop_address'] }}</p>{% endif %}
+  {% if shop['shop_phone'] %}<p class="shop-line">Phone: {{ shop['shop_phone'] }}</p>{% endif %}
+  <p class="shop-line">GSTIN: <span class="mono">{{ shop['shop_gstin'] }}</span> &middot; State: {{ shop['shop_state'] }}</p>
+  <dl>
+    <dt>Invoice number</dt><dd class="mono">{{ bill['invoice']['invoice_number'] }}</dd>
+    <dt>Date</dt><dd>{{ bill['issued_on'].strftime('%d/%m/%Y') }}</dd>
+    <dt>Job</dt><dd class="mono">{{ job['job_number'] }}</dd>
+    {% if bill['invoice']['recipient_name'] %}<dt>Bill to</dt><dd>{{ bill['invoice']['recipient_name'] }}{% if bill['invoice']['recipient_address'] %}, {{ bill['invoice']['recipient_address'] }}{% endif %}</dd>{% endif %}
+    {% if bill['invoice']['recipient_gstin'] %}<dt>Customer GSTIN</dt><dd class="mono">{{ bill['invoice']['recipient_gstin'] }}</dd>{% endif %}
+    <dt>Device</dt><dd>{{ job['device_type'] }}, {{ job['brand'] }} {{ job['model'] }}</dd>
+  </dl>
+  <table class="invoice-lines">
+    <thead><tr><th>Description</th><th>HSN/SAC</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Taxable value</th></tr></thead>
+    <tbody>
+    {% for line in bill['lines'] %}
+      <tr><td>{{ line['description'] }}</td><td class="mono">{{ line['hsn_or_sac'] }}</td><td class="num">{{ line['quantity'] }}</td><td class="num">{{ line['unit_price']|rupees }}</td><td class="num">{{ line['taxable']|rupees }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <dl class="sums">
+    <dt>Taxable value</dt><dd>{{ bill['taxable']|rupees }}</dd>
+    {% for tax in bill['taxes'] %}
+    <dt>CGST @ {{ tax['rate']|half_rate }}</dt><dd>{{ tax['cgst']|rupees }}</dd>
+    <dt>SGST @ {{ tax['rate']|half_rate }}</dt><dd>{{ tax['sgst']|rupees }}</dd>
+    {% endfor %}
+    <dt class="grand">Total</dt><dd class="grand">{{ bill['total']|rupees }}</dd>
+  </dl>
+  <p class="small">Reverse charge: No</p>
+  <p class="small">Paid: {% for p in bill['payments'] %}{{ p['payment_mode'] }} {{ p['amount']|rupees }}{{ ', ' if not loop.last }}{% endfor %}</p>
+  <p class="signature">For {{ shop['shop_name'] }}<br><br>Authorised signatory</p>
+  <p class="small">Issued by: {{ bill['invoice']['issued_by_name'] }}</p>
+</article>
+{% endblock %}

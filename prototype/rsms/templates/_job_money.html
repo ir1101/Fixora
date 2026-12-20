@@ -1,0 +1,76 @@
+{# The job page's Quote and Bill sections (Increment 2: FR7, FR9, FR11). #}
+{% from "_macros.html" import field_error, token with context %}
+{% from "_money.html" import lines_table, sums with context %}
+{% if quote or job['status'] == 'Diagnosing' %}
+<section class="card money-card" id="quote">
+  <div class="page-head">
+    <h2>Quote{% if quote %} <span class="badge badge-quote-{{ quote['quote']['quote_status']|lower }}">{{ quote['quote']['quote_status'] }}</span>{% if quote['revision'] > 1 %} <span class="muted small">revision {{ quote['revision'] }}</span>{% endif %}{% endif %}</h2>
+    {% if can_prepare %}
+      <a class="button{{ ' secondary' if quote }}" href="{{ url_for('quotes.prepare', job_id=job['job_id']) }}">{% if not quote %}Prepare quote{% elif quote['quote']['quote_status'] == 'Draft' %}Edit and send{% else %}Revise quote{% endif %}</a>
+    {% endif %}
+  </div>
+  {% if quote %}
+    <p class="small">Prepared by {{ quote['quote']['prepared_by_name'] }}{% if quote['quote']['sent_at'] %}, sent {{ quote['quote']['sent_at'][:16] }}{% endif %}{% if quote['quote']['quote_status'] != 'Draft' %}. Valid until {{ quote['quote']['valid_until'] }}{% endif %}{% if quote['quote']['decided_at'] %}. Decided {{ quote['quote']['decided_at'][:16] }}{% endif %}.</p>
+    {% if quote['expired'] %}<p class="notice">This quote was valid until {{ quote['quote']['valid_until'] }}. The technician revises and sends it again before the customer can approve it (BR12).</p>{% endif %}
+    {{ lines_table(quote, show_state=quote['quote']['quote_status'] != 'Draft') }}
+    {% if quote['quote']['quote_status'] == 'Draft' %}<p class="hint">A draft reserves nothing and the customer has not seen it yet (AC7.4).</p>{% endif %}
+    {% if quote['to_order'] %}<p class="notice">To order: {{ quote['to_order']|map(attribute='description')|join(', ') }}. {% if quote['quote']['quote_status'] == 'Sent' %}If the customer approves, the job waits in Awaiting parts.{% else %}The owner records the delivery on the Parts page, which reserves it for this job.{% endif %}</p>{% endif %}
+    {% if quote['quote']['quote_status'] == 'Sent' and may(g.staff, 'record_decision') %}
+    <form method="post" action="{{ url_for('quotes.decision', job_id=job['job_id']) }}" class="decision">
+      {{ token() }}
+      <input type="hidden" name="quote_id" value="{{ quote['quote']['quote_id'] }}">
+      <h3>Customer's decision</h3>
+      <label for="how">How the customer answered *</label>
+      <select id="how" name="how" required>
+        <option value="">Choose</option>
+        {% for h in how_answered %}<option value="{{ h }}" {% if form.get('how') == h %}selected{% endif %}>{{ h }}</option>{% endfor %}
+      </select>
+      {{ field_error(errors, 'how') }}
+      <label for="decision_note">Note</label>
+      <input id="decision_note" name="decision_note" maxlength="200" value="{{ form.get('decision_note', '') }}">
+      {{ field_error(errors, 'decision_note') }}
+      {{ field_error(errors, 'decision') }}
+      <div class="actions">
+        <button type="submit" name="decision" value="Rejected" class="secondary">Rejected</button>
+        <button type="submit" name="decision" value="Approved">Approved</button>
+      </div>
+    </form>
+    {% endif %}
+  {% elif job['status'] == 'Diagnosing' %}
+    <p class="muted">No quote yet.{% if not can_prepare %} The technician prepares it once the fault is found.{% endif %}</p>
+  {% endif %}
+  {{ field_error(errors, 'quote') }}
+</section>
+{% endif %}
+{% if bill or billable or (bill_problem and job['status'] in ('Ready for pickup', 'Returned unrepaired')) %}
+<section class="card money-card" id="bill">
+  {% if bill %}
+    <div class="page-head">
+      <h2>Bill <span class="mono">{{ bill['invoice']['invoice_number'] }}</span></h2>
+      {% if may(g.staff, 'bill') %}<a class="button secondary" href="{{ url_for('bills.print_bill', job_id=job['job_id']) }}">Print bill</a>{% endif %}
+    </div>
+    <p>Issued {{ bill['invoice']['issued_at'][:16] }} by {{ bill['invoice']['issued_by_name'] }}. Total {{ bill['total']|rupees }}, paid by {{ bill['payments']|map(attribute='payment_mode')|join(' and ') }}.</p>
+    <p class="hint">An issued bill is never changed or deleted (BR16).</p>
+  {% elif billable %}
+    <div class="page-head">
+      <h2>Bill</h2>
+      <a class="button" href="{{ url_for('bills.bill', job_id=job['job_id']) }}">Bill the customer</a>
+    </div>
+    {{ sums(billable) }}
+    {% if job['status'] == 'Returned unrepaired' %}
+    <form method="post" action="{{ url_for('bills.waive', job_id=job['job_id']) }}">
+      {{ token() }}
+      <input type="hidden" name="last_log_id" value="{{ latest_log_id }}">
+      <label for="waive_note">Or waive the diagnosis charge: say why *</label>
+      <input id="waive_note" name="waive_note" maxlength="250" value="{{ form.get('waive_note', '') }}">
+      {{ field_error(errors, 'waive_note') }}
+      <button type="submit" class="secondary">Waive and close the job</button>
+    </form>
+    {% endif %}
+  {% else %}
+    <h2>Bill</h2>
+    <p class="muted">{{ bill_problem }}</p>
+  {% endif %}
+  {{ field_error(errors, 'bill') }}
+</section>
+{% endif %}

@@ -1,4 +1,5 @@
-"""RSMS Increment 1: log in, create a job card, assign a technician, update status, search jobs."""
+"""RSMS prototype. Increment 1: log in, create a job card, assign a technician, update status,
+search jobs. Increment 2: quotes, parts stock and reorder lists, bills."""
 import os
 from datetime import timedelta
 
@@ -28,14 +29,19 @@ def create_app(test_config=None):
     with app.app_context():
         if not db.database_exists():
             db.init_db()
+        else:
+            db.upgrade_db()     # an Increment 1 database gets the Increment 2 tables
 
     from . import cli
     cli.init_app(app)
 
     from . import routes
-    from .routes import auth, jobs, staff
+    from .routes import auth, bills, jobs, parts, quotes, staff
     routes.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(staff.bp)
     app.register_blueprint(jobs.bp)
+    app.register_blueprint(quotes.bp)
+    app.register_blueprint(parts.bp)
+    app.register_blueprint(bills.bp)
     return app

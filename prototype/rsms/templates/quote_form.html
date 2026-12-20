@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, status_badge, token with context %}
+{% from "_money.html" import lines_table with context %}
+{% block title %}Quote {{ job['job_number'] }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ 'Revise quote' if revising else 'Quote' }} <span class="mono">{{ job['job_number'] }}</span> {{ status_badge(job['status']) }}</h1>
+  <a href="{{ url_for('jobs.detail', job_id=job['job_id']) }}">Back to the job</a>
+</div>
+<p class="lead">{{ job['customer_name'] }} &middot; {{ job['brand'] }} {{ job['model'] }} &middot; {{ job['fault_description'] }}</p>
+{% if revising %}
+<section class="card">
+  <h2>The quote the customer has now</h2>
+  {{ lines_table(current, show_state=True) }}
+  <p class="notice">Sending the revised quote replaces this one and gives back its reserved parts first (UC8, flow 5b).</p>
+</section>
+{% endif %}
+<form method="post" class="card">
+  {{ token() }}
+  <h2>Parts</h2>
+  <p class="hint">Choose each part and how many. Free stock is stock not reserved for other jobs; a part without enough free stock is marked "to order" when the quote is sent (BR11).</p>
+  {{ field_error(errors, 'lines') }}
+  <div class="quote-lines">
+  {% for n in range(rows) %}
+    <div class="quote-line">
+      <div>
+        <label for="part_{{ n }}">Part {{ n + 1 }}</label>
+        <select id="part_{{ n }}" name="part_{{ n }}">
+          <option value="">None</option>
+          {% for p in parts %}<option value="{{ p['part_id'] }}" {% if form.get('part_' ~ n) == p['part_id']|string %}selected{% endif %}>{{ p['part_name'] }}: {{ p['unit_price']|rupees }}, {{ p['free_quantity'] }} free</option>{% endfor %}
+        </select>
+        {{ field_error(errors, 'part_' ~ n) }}
+      </div>
+      <div>
+        <label for="qty_{{ n }}">Qty</label>
+        <input id="qty_{{ n }}" name="qty_{{ n }}" inputmode="numeric" maxlength="3" value="{{ form.get('qty_' ~ n, '') }}">
+        {{ field_error(errors, 'qty_' ~ n) }}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+  {% if not parts %}<p class="notice">The parts list is empty. The owner adds parts on the Parts page (UC8, flow 2b); a quote with labour only can still be sent.</p>{% endif %}
+  <div class="form-grid two">
+    <div>
+      <label for="labour_charge">Labour charge (&#8377;)</label>
+      <input id="labour_charge" name="labour_charge" inputmode="decimal" maxlength="12" value="{{ form.get('labour_charge', '') }}">
+      {{ field_error(errors, 'labour_charge') }}
+    </div>
+    <div>
+      <label for="valid_until">Valid until</label>
+      <input id="valid_until" name="valid_until" type="date" value="{{ form.get('valid_until', '') }}">
+      <p class="hint">Leave blank for 7 days from the day it is sent ({{ valid_days }} if sent today, BR12).</p>
+      {{ field_error(errors, 'valid_until') }}
+    </div>
+  </div>
+  <p class="hint">GST is added per line at the shop's rate and split equally into CGST and SGST (BR13). The totals show on the job page once the quote is saved.</p>
+  {{ field_error(errors, 'quote') }}
+  <div class="actions">
+    <a href="{{ url_for('jobs.detail', job_id=job['job_id']) }}">Cancel</a>
+    {% if not revising %}<button type="submit" name="action" value="draft" class="secondary">Save draft</button>{% endif %}
+    <button type="submit" name="action" value="send">{{ 'Send revised quote' if revising else 'Send quote' }}</button>
+  </div>
+</form>
+{% endblock %}

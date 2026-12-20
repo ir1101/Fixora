@@ -16,6 +16,7 @@
     <nav>
       <a href="{{ url_for('jobs.board') }}" {% if request.endpoint == 'jobs.board' %}aria-current="page"{% endif %}>Job board</a>
       {% if may(g.staff, 'create_job') %}<a href="{{ url_for('jobs.new_job') }}" {% if request.endpoint == 'jobs.new_job' %}aria-current="page"{% endif %}>New job</a>{% endif %}
+      {% if may(g.staff, 'view_parts') %}<a href="{{ url_for('parts.parts_list') }}" {% if request.blueprint == 'parts' %}aria-current="page"{% endif %}>Parts</a>{% endif %}
       {% if may(g.staff, 'manage_staff') %}<a href="{{ url_for('staff.staff_list') }}" {% if request.endpoint in ('staff.staff_list', 'staff.new_staff', 'staff.edit_staff') %}aria-current="page"{% endif %}>Staff</a>{% endif %}
       {% if may(g.staff, 'manage_settings') %}<a href="{{ url_for('staff.shop_settings') }}" {% if request.endpoint == 'staff.shop_settings' %}aria-current="page"{% endif %}>Settings</a>{% endif %}
     </nav>

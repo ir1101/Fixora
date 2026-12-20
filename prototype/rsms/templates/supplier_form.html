@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, token with context %}
+{% block title %}{{ supplier['supplier_name'] if supplier else 'Add supplier' }}{% endblock %}
+{% block content %}
+<form method="post" class="card narrow">
+  <h1>{{ 'Edit supplier' if supplier else 'Add supplier' }}</h1>
+  {{ token() }}
+  <label for="supplier_name">Name *</label>
+  <input id="supplier_name" name="supplier_name" maxlength="100" required value="{{ form.get('supplier_name', '') }}">
+  {{ field_error(errors, 'supplier_name') }}
+  <label for="phone">Phone *</label>
+  <input id="phone" name="phone" type="tel" maxlength="15" required value="{{ form.get('phone', '') }}">
+  <p class="hint">Reorder lists are sent by phone or WhatsApp.</p>
+  {{ field_error(errors, 'phone') }}
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" maxlength="100" value="{{ form.get('email', '') }}">
+  {{ field_error(errors, 'email') }}
+  <div class="actions"><a href="{{ url_for('parts.suppliers') }}">Cancel</a><button type="submit">Save supplier</button></div>
+</form>
+{% endblock %}

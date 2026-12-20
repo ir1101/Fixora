@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import token with context %}
+{% from "_money.html" import lines_table with context %}
+{% block title %}Confirm bill {{ job['job_number'] }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Check and confirm</h1>
+</div>
+<p class="lead">Bill for {{ job['job_number'] }}, {{ job['customer_name'] }}. Once issued, the bill gets the next invoice number and can never be changed or deleted (BR16).</p>
+<section class="card confirm">
+  {{ lines_table(bill) }}
+  <h2>Payments</h2>
+  <ul class="pay-list">
+    {% for p in bill['payments'] %}<li>{{ p['payment_mode'] }}: <strong>{{ p['amount']|rupees }}</strong></li>{% endfor %}
+  </ul>
+  {% if bill['recipient_name'] or bill['recipient_address'] or bill['recipient_gstin'] %}
+  <h2>Customer details printed</h2>
+  <p>{{ bill['recipient_name'] or '' }}{% if bill['recipient_address'] %}, {{ bill['recipient_address'] }}{% endif %}{% if bill['recipient_gstin'] %}, GSTIN {{ bill['recipient_gstin'] }}{% endif %}</p>
+  {% endif %}
+</section>
+<form method="post" action="{{ url_for('bills.bill', job_id=job['job_id']) }}">
+  {{ token() }}
+  {% for key, value in form.items() if key not in ('csrf_token', 'action', 'confirmed') %}
+  <input type="hidden" name="{{ key }}" value="{{ value }}">
+  {% endfor %}
+  <input type="hidden" name="confirmed" value="yes">
+  <div class="actions">
+    <button type="submit" name="action" value="back" class="secondary">Go back and correct</button>
+    <button type="submit" name="action" value="issue">Issue bill</button>
+  </div>
+</form>
+{% endblock %}

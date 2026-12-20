@@ -5,7 +5,7 @@
 <form method="post" class="card narrow">
   <h1>Shop settings</h1>
   {{ token() }}
-  <p class="hint">Printed on every receipt.</p>
+  <p class="hint">Printed on every receipt and bill.</p>
   <label for="shop_name">Shop name *</label>
   <input id="shop_name" name="shop_name" value="{{ form.get('shop_name', '') }}" required maxlength="100">
   {{ field_error(errors, 'shop_name') }}
@@ -19,6 +19,14 @@
   <input id="diagnosis_charge" name="diagnosis_charge" inputmode="decimal" value="{{ form.get('diagnosis_charge', '') }}" maxlength="12">
   <p class="hint">Charged when a device cannot be repaired (BR17). Enter 0 for no charge.</p>
   {{ field_error(errors, 'diagnosis_charge') }}
+  <label for="shop_gstin">GSTIN</label>
+  <input id="shop_gstin" name="shop_gstin" value="{{ form.get('shop_gstin', '') }}" maxlength="15" autocapitalize="characters">
+  <p class="hint">Printed on every bill. A tax invoice cannot be issued without it (BR15).</p>
+  {{ field_error(errors, 'shop_gstin') }}
+  <label for="gst_rate">GST rate (%)</label>
+  <input id="gst_rate" name="gst_rate" inputmode="decimal" value="{{ form.get('gst_rate', '') }}" maxlength="6">
+  <p class="hint">Used for new quotes and diagnosis bills, split equally into CGST and SGST (BR13).</p>
+  {{ field_error(errors, 'gst_rate') }}
   <div class="actions"><a href="{{ url_for('jobs.board') }}">Cancel</a><button type="submit">Save settings</button></div>
 </form>
 {% endblock %}

@@ -1,4 +1,5 @@
 """Database connection, schema creation and seed data."""
+import re
 import secrets
 import sqlite3
 from contextlib import contextmanager
@@ -37,17 +38,30 @@ def transaction():
     """Commit everything done inside the block, or roll it all back on an error.
 
     BEGIN IMMEDIATE takes the write lock at the start, so two staff saving at the same moment
-    cannot both read the same next job number or the same old status.
+    cannot both read the same next job number or the same old status. A block inside another
+    block (sending a quote also changes the job's status) joins the outer one: only the
+    outermost block commits, so an error anywhere stores nothing (NFR5).
     """
     db = get_db()
+    depth = g.get("transaction_depth", 0)
+    if depth:
+        g.transaction_depth = depth + 1
+        try:
+            yield db
+        finally:
+            g.transaction_depth = depth
+        return
     if not db.in_transaction:
         db.execute("BEGIN IMMEDIATE")
+    g.transaction_depth = 1
     try:
         yield db
         db.commit()
-    except Exception:
+    except BaseException:
         db.rollback()
         raise
+    finally:
+        g.transaction_depth = 0
 
 
 def init_db():
@@ -66,6 +80,41 @@ def init_db():
              role, skills),
         )
     db.commit()
+
+
+_CREATE_RE = re.compile(
+    r"^CREATE\s+(?:UNIQUE\s+)?(TABLE|INDEX|TRIGGER)\s+(\w+)", re.IGNORECASE)
+
+
+def _schema_statements():
+    """Yield each complete statement of schema.sql, keeping a trigger's body in one piece."""
+    schema = resources.files("rsms.data_access").joinpath("schema.sql").read_text(encoding="utf-8")
+    buffer = ""
+    for line in schema.splitlines(keepends=True):
+        if not buffer and (not line.strip() or line.lstrip().startswith("--")):
+            continue
+        buffer += line
+        if sqlite3.complete_statement(buffer):
+            yield buffer.strip()
+            buffer = ""
+
+
+def upgrade_db():
+    """Add any table, index or trigger in schema.sql that the database does not have yet.
+
+    A database made by Increment 1 gets the Increment 2 tables this way when the shop moves to
+    the new version. Nothing is dropped and no row is changed. Returns the names added.
+    """
+    db = get_db()
+    present = {row[0] for row in db.execute("SELECT name FROM sqlite_master")}
+    added = []
+    for statement in _schema_statements():
+        match = _CREATE_RE.match(statement)
+        if match and match.group(2) not in present:
+            db.execute(statement)
+            added.append(match.group(2))
+    db.commit()
+    return added
 
 
 def backup_to(path):
