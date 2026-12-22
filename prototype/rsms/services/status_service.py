@@ -1,10 +1,13 @@
 """Update a job's status (FR4) using the job card state diagram.
 
-The states and transitions match diagrams/06-state-job-card.puml.
+The states and transitions match diagrams/06-state-job-card.puml. change_status() is the one
+place a status changes. From Increment 2 the job page calls request_change(), which leaves the
+moves that a quote or a bill makes to those pages and uses a job's reserved parts when its
+repair is done (BR11).
 """
-from ..data_access import job_card_dao, staff_dao, status_log_dao
+from ..data_access import job_card_dao, quote_dao, staff_dao, status_log_dao
 from ..data_access.db import transaction
-from . import auth_service, clock
+from . import auth_service, clock, parts_service, settings
 from .errors import ForbiddenError, NotFoundError, ValidationError
 
 STATUSES = (
@@ -118,3 +121,68 @@ def history(job_id):
 def latest_log_id(job_id):
     """Return the job's latest status log entry, which the job page sends back (AC4.6)."""
     return status_log_dao.latest_id(job_id)
+
+
+# ---- Increment 2: the job page's status form (FR7, FR9, FR11) ---------------------------------
+
+DECISION_MOVES = {("Quote sent", "In repair"), ("Quote sent", "Awaiting parts"),
+                  ("Quote sent", "Returned unrepaired")}
+
+
+def manual_block(job, to_status):
+    """Return why the job page may not make this move itself, or None when it may.
+
+    Sending a quote moves a job to Quote sent; the customer's decision moves it on; a bill
+    closes a repaired job, and a device returned unrepaired is closed by billing or waiving the
+    diagnosis charge (BR17). Jobs started before Increment 2 have no quote, so they keep the
+    Increment 1 moves.
+    """
+    move = (job["status"], to_status)
+    quote = quote_dao.get_live_for_job(job["job_id"])
+    status = quote["quote_status"] if quote is not None else None
+    if move == ("Diagnosing", "Quote sent"):
+        return "Prepare and send the quote below: sending it moves the job to Quote sent."
+    if move in DECISION_MOVES and status == "Sent":
+        return "Record the customer's decision on the quote below."
+    if move == ("Awaiting parts", "In repair") and status == "Approved":
+        missing = [i["part_name"] for i in quote_dao.list_items(quote["quote_id"])
+                   if not i["is_reserved"]]
+        if missing:
+            return ("Still waiting for " + ", ".join(missing) + ". The owner records the "
+                    "delivery on the Parts page, which reserves it for this job.")
+    if move == ("Ready for pickup", "Closed") and status == "Approved":
+        return "Bill the job below: issuing the bill closes it (UC12)."
+    if move == ("Returned unrepaired", "Closed") and settings.get_settings()["diagnosis_charge"] > 0:
+        return "Bill the diagnosis charge below, or waive it with a note (BR17)."
+    return None
+
+
+def manual_next(job):
+    """Return the statuses the job page offers, with each trigger (AC4.7)."""
+    return [(to, trigger) for to, trigger in allowed_next(job["status"])
+            if manual_block(job, to) is None]
+
+
+def request_change(job_id, to_status, changed_by, note="", technician_id=None,
+                   expected_log_id=None):
+    """Change a job's status from the job page.
+
+    Refuses a move that the quote or bill pages make. Moving from In repair to Testing uses the
+    job's reserved parts (AC9.4), and a job that ends Returned unrepaired gives back any parts
+    still reserved for it (AC9.3), in the same transaction as the status change (NFR5).
+    """
+    job = job_card_dao.get_by_id(job_id)
+    if job is None:
+        raise NotFoundError("Job not found.")
+    reason = manual_block(job, to_status) if can_move(job["status"], to_status) else None
+    if reason:
+        raise ValidationError({"to_status": reason})
+    quote = quote_dao.get_live_for_job(job_id)
+    with transaction():
+        changed = change_status(job_id, to_status, changed_by, note=note,
+                                technician_id=technician_id, expected_log_id=expected_log_id)
+        if quote is not None and (job["status"], to_status) == ("In repair", "Testing"):
+            parts_service.use_quote(quote["quote_id"])
+        elif quote is not None and to_status == "Returned unrepaired":
+            parts_service.release_quote(quote["quote_id"])
+    return changed

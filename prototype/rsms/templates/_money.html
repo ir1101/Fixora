@@ -1,0 +1,32 @@
+{# Tables for quotes and bills: one row per line, then the taxable total, CGST, SGST and the
+   amount to pay, worked out per line the BR13 way. #}
+{% macro lines_table(fig, show_state=False, show_code=True) -%}
+<div class="table-wrap">
+<table class="jobs money-table">
+  <thead><tr><th>Item</th>{% if show_code %}<th>HSN or SAC</th>{% endif %}<th class="num">Qty</th><th class="num">Unit price</th><th class="num">Taxable value</th>{% if show_state %}<th>Stock</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for line in fig['lines'] %}
+    <tr>
+      <td data-label="Item">{{ line.get('description') }}</td>
+      {% if show_code %}<td data-label="HSN or SAC" class="code">{{ line.get('hsn_or_sac') or line.get('code') or '' }}</td>{% endif %}
+      <td data-label="Qty" class="num">{{ line['quantity'] }}</td>
+      <td data-label="Unit price" class="num">{{ line['unit_price']|rupees }}</td>
+      <td data-label="Taxable value" class="num">{{ line['taxable']|rupees }}</td>
+      {% if show_state %}<td data-label="Stock">{% if line.get('state') %}<span class="badge badge-part-{{ line['state']|lower|replace(' ', '-') }}">{{ line['state'] }}</span>{% endif %}</td>{% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{{ sums(fig) }}
+{%- endmacro %}
+
+{% macro sums(fig) -%}
+{% set rate = fig['lines'][0]['gst_rate'] if fig['lines'] else 0 %}
+<dl class="sums">
+  <dt>Taxable total</dt><dd>{{ fig['taxable']|rupees }}</dd>
+  <dt>CGST{% if fig['lines'] %} {{ rate|half_rate }}{% endif %}</dt><dd>{{ fig['cgst']|rupees }}</dd>
+  <dt>SGST{% if fig['lines'] %} {{ rate|half_rate }}{% endif %}</dt><dd>{{ fig['sgst']|rupees }}</dd>
+  <dt class="grand">To pay</dt><dd class="grand">{{ fig['total']|rupees }}</dd>
+</dl>
+{%- endmacro %}

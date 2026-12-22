@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, token with context %}
+{% block title %}{{ part['part_name'] if part else 'Add part' }}{% endblock %}
+{% block content %}
+<div class="two-col">
+<form method="post" class="card">
+  <h1>{{ 'Edit part' if part else 'Add part' }}</h1>
+  {{ token() }}
+  <label for="part_name">Part name *</label>
+  <input id="part_name" name="part_name" maxlength="100" required value="{{ form.get('part_name', '') }}">
+  {{ field_error(errors, 'part_name') }}
+  <label for="supplier_id">Supplier *</label>
+  <select id="supplier_id" name="supplier_id" required>
+    <option value="">Choose a supplier</option>
+    {% for s in suppliers %}<option value="{{ s['supplier_id'] }}" {% if form.get('supplier_id') == s['supplier_id']|string %}selected{% endif %}>{{ s['supplier_name'] }}</option>{% endfor %}
+  </select>
+  {{ field_error(errors, 'supplier_id') }}
+  <label for="hsn_code">HSN code *</label>
+  <input id="hsn_code" name="hsn_code" inputmode="numeric" maxlength="8" required value="{{ form.get('hsn_code', '') }}">
+  <p class="hint">4 to 8 digits, printed on the bill (BR15).</p>
+  {{ field_error(errors, 'hsn_code') }}
+  <label for="unit_price">Price before GST (&#8377;) *</label>
+  <input id="unit_price" name="unit_price" inputmode="decimal" maxlength="12" required value="{{ form.get('unit_price', '') }}">
+  {{ field_error(errors, 'unit_price') }}
+  {% if not part %}
+  <label for="stock_quantity">Stock now</label>
+  <input id="stock_quantity" name="stock_quantity" inputmode="numeric" maxlength="5" value="{{ form.get('stock_quantity', '0') }}">
+  {{ field_error(errors, 'stock_quantity') }}
+  {% endif %}
+  <label for="reorder_level">Reorder level</label>
+  <input id="reorder_level" name="reorder_level" inputmode="numeric" maxlength="5" value="{{ form.get('reorder_level', '0') }}">
+  <p class="hint">The part is marked LOW when its free stock falls to this number.</p>
+  {{ field_error(errors, 'reorder_level') }}
+  <div class="actions"><a href="{{ url_for('parts.parts_list') }}">Cancel</a><button type="submit">Save part</button></div>
+</form>
+{% if part %}
+<div>
+  <section class="card">
+    <h2>Stock</h2>
+    <dl>
+      <dt>On the shelf</dt><dd>{{ part['stock_quantity'] }}</dd>
+      <dt>Reserved by sent quotes</dt><dd>{{ part['reserved_quantity'] }}</dd>
+      <dt>Free</dt><dd><strong>{{ part['free_quantity'] }}</strong>{% if part['is_low'] %} <span class="badge badge-low">LOW</span>{% endif %}</dd>
+      {% if part['price_changed_at'] %}<dt>Price changed</dt><dd>{{ part['price_changed_at'][:16] }}</dd>{% endif %}
+    </dl>
+  </section>
+  <form method="post" action="{{ url_for('parts.delivery', part_id=part['part_id']) }}" class="card">
+    <h2>Record a delivery</h2>
+    {{ token() }}
+    <label for="quantity">Quantity received *</label>
+    <input id="quantity" name="quantity" inputmode="numeric" maxlength="5" required>
+    <p class="hint">Stock goes up, and jobs waiting for this part get it, oldest job first (BR11). For a delivery that answers a reorder list, record it on that list instead.</p>
+    <button type="submit">Add to stock</button>
+  </form>
+</div>
+{% endif %}
+</div>
+{% endblock %}

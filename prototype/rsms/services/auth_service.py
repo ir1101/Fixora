@@ -13,7 +13,7 @@ ROLES = ("Owner", "Front desk", "Technician")
 PASSWORD_MIN, PASSWORD_MAX = 8, 128
 LOGIN_FAILED = "Wrong username or password."
 
-# Who may do what in Increment 1, from the role table in chapter 4, section 4.2.2 (BR3).
+# Who may do what, from the role table in chapter 4, section 4.2.2 (BR3).
 # The owner may do everything.
 PERMISSIONS = {
     "view_jobs": {"Owner", "Front desk", "Technician"},          # UC7, job pages
@@ -23,6 +23,13 @@ PERMISSIONS = {
     "assign_technician": {"Owner", "Front desk"},                # UC5, BR6
     "manage_staff": {"Owner"},                                   # FR1: staff accounts
     "manage_settings": {"Owner"},                                # shop details, BR17 charge
+    # Increment 2
+    "prepare_quote": {"Owner", "Technician"},                    # UC8
+    "record_decision": {"Owner", "Front desk"},                  # UC9
+    "view_parts": {"Owner", "Front desk", "Technician"},         # UC8 step 2: free stock
+    "manage_parts": {"Owner"},                                   # UC10, AC8.4
+    "manage_reorders": {"Owner"},                                # UC11
+    "bill": {"Owner", "Front desk"},                             # UC12
 }
 
 # A hash that check_password_hash accepts, made once, so that a wrong username takes about as

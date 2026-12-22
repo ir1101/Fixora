@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, token with context %}
+{% block title %}Reorder lists{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Reorder lists</h1>
+  <a href="{{ url_for('parts.parts_list') }}">Parts</a>
+</div>
+{% if candidates %}
+<form method="post" class="card">
+  {{ token() }}
+  <h2>To reorder, by supplier</h2>
+  <p class="hint">Low parts and parts that jobs in Awaiting parts are waiting for. Change any quantity, untick a line you do not need, then save: each supplier gets one Draft list (UC11).</p>
+  {{ field_error(errors, 'lines') }}
+  {% for group in candidates %}
+  <fieldset class="supplier-group">
+    <legend>{{ group['supplier_name'] }}</legend>
+    {% for line in group['lines'] %}{% set pid = line['part']['part_id'] %}
+    <div class="reorder-line">
+      <label class="check"><input type="checkbox" name="include_{{ pid }}" value="1" {% if not posted or form.get('include_' ~ pid) %}checked{% endif %}> {{ line['part']['part_name'] }}</label>
+      <span class="small">{{ line['reason'] }}{% if line['jobs'] %} ({{ line['jobs'] }}){% endif %}. Free {{ line['part']['free_quantity'] }}, reorder at {{ line['part']['reorder_level'] }}.</span>
+      <div class="qty">
+        <label for="qty_{{ pid }}">Order</label>
+        <input id="qty_{{ pid }}" name="qty_{{ pid }}" inputmode="numeric" maxlength="5" value="{{ form.get('qty_' ~ pid, line['suggested']) }}">
+      </div>
+      {{ field_error(errors, 'qty_' ~ pid) }}
+    </div>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <div class="actions"><button type="submit">Save reorder lists</button></div>
+</form>
+{% else %}
+<p class="card empty">Nothing needs reordering: no part is low and no job is waiting for parts.</p>
+{% endif %}
+<section class="card">
+  <h2>Saved lists</h2>
+  {% if orders %}
+  <div class="table-wrap">
+  <table class="jobs">
+    <thead><tr><th>List</th><th>Supplier</th><th>Made</th><th class="num">Lines</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+      <tr>
+        <td data-label="List"><a href="{{ url_for('parts.reorder', order_id=o['purchase_order_id']) }}">List {{ o['purchase_order_id'] }}</a></td>
+        <td data-label="Supplier">{{ o['supplier_name'] }}</td>
+        <td data-label="Made">{{ o['created_at'][:16] }}</td>
+        <td data-label="Lines" class="num">{{ o['line_count'] }}</td>
+        <td data-label="Status"><span class="badge badge-order-{{ o['order_status']|lower }}">{{ o['order_status'] }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">No reorder lists yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

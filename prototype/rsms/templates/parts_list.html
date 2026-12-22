@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Parts{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Parts{% if low_count %} <span class="badge badge-low">{{ low_count }} low</span>{% endif %}</h1>
+  {% if may(g.staff, 'manage_parts') %}
+  <div class="quick-filters">
+    <a href="{{ url_for('parts.suppliers') }}">Suppliers</a>
+    {% if may(g.staff, 'manage_reorders') %}<a href="{{ url_for('parts.reorders') }}">Reorder lists</a>{% endif %}
+    <a class="button" href="{{ url_for('parts.edit_part') }}">Add part</a>
+  </div>
+  {% endif %}
+</div>
+<p class="hint">Free stock is the stock on the shelf less the parts reserved by sent quotes (BR11). A part is LOW when its free stock is at or below its reorder level.</p>
+{% if parts %}
+<div class="table-wrap">
+<table class="jobs parts">
+  <thead><tr><th>Part</th><th>Supplier</th><th>HSN</th><th class="num">Price</th><th class="num">Stock</th><th class="num">Reserved</th><th class="num">Free</th><th class="num">Reorder at</th></tr></thead>
+  <tbody>
+  {% for p in parts %}
+    <tr{% if p['is_low'] %} class="low"{% endif %}>
+      <td data-label="Part">{% if may(g.staff, 'manage_parts') %}<a href="{{ url_for('parts.edit_part', part_id=p['part_id']) }}">{{ p['part_name'] }}</a>{% else %}{{ p['part_name'] }}{% endif %}{% if p['is_low'] %} <span class="badge badge-low">LOW</span>{% endif %}</td>
+      <td data-label="Supplier">{{ p['supplier_name'] }}</td>
+      <td data-label="HSN" class="code">{{ p['hsn_code'] }}</td>
+      <td data-label="Price" class="num">{{ p['unit_price']|rupees }}</td>
+      <td data-label="Stock" class="num">{{ p['stock_quantity'] }}</td>
+      <td data-label="Reserved" class="num">{{ p['reserved_quantity'] }}</td>
+      <td data-label="Free" class="num"><strong>{{ p['free_quantity'] }}</strong></td>
+      <td data-label="Reorder at" class="num">{{ p['reorder_level'] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="card empty">No parts yet.{% if may(g.staff, 'manage_parts') %} Add a supplier, then the parts you keep.{% else %} The owner adds them.{% endif %}</p>
+{% endif %}
+{% endblock %}

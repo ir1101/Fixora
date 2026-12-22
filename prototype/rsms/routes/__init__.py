@@ -11,7 +11,7 @@ from functools import wraps
 
 from flask import abort, flash, g, redirect, render_template, request, session, url_for
 
-from ..services import auth_service, clock, settings, staff_service
+from ..services import auth_service, clock, money, settings, staff_service
 
 
 def csrf_token():
@@ -80,6 +80,11 @@ def init_app(app):
     @app.context_processor
     def helpers():
         return {"csrf_token": csrf_token, "may": auth_service.may}
+
+    # Amounts are whole paise in the services; pages show them in rupees (BR13).
+    app.add_template_filter(money.rupees, "rupees")
+    app.add_template_filter(money.rate_text, "rate")
+    app.add_template_filter(money.half_rate_text, "half_rate")
 
     @app.errorhandler(400)
     def bad_request(error):

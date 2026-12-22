@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field_error, status_badge, token with context %}
+{% from "_money.html" import lines_table with context %}
+{% block title %}Bill {{ job['job_number'] }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Bill <span class="mono">{{ job['job_number'] }}</span> {{ status_badge(job['status']) }}</h1>
+  <a href="{{ url_for('jobs.detail', job_id=job['job_id']) }}">Back to the job</a>
+</div>
+<p class="lead">{{ job['customer_name'] }}, {{ job['phone'] }} &middot; {{ job['brand'] }} {{ job['model'] }}</p>
+{{ field_error(errors, 'bill') }}
+<form method="post">
+  {{ token() }}
+  <input type="hidden" name="last_log_id" value="{{ form.get('last_log_id') or latest_log_id }}">
+  <section class="card">
+    <h2>{{ 'From the approved quote' if job['status'] == 'Ready for pickup' else 'Diagnosis charge' }}</h2>
+    {{ lines_table(bill) }}
+  </section>
+  <section class="card">
+    <h2>Payment</h2>
+    <p class="hint">The payments must add up to {{ bill['total']|rupees }}. Record each part separately when the customer pays in two ways (BR16).</p>
+    {% for n in range(rows) %}
+    <div class="form-grid two pay-row">
+      <div>
+        <label for="amount_{{ n }}">Amount {{ n + 1 }} (&#8377;)</label>
+        <input id="amount_{{ n }}" name="amount_{{ n }}" inputmode="decimal" maxlength="12" value="{{ form.get('amount_' ~ n, '') }}">
+        {{ field_error(errors, 'amount_' ~ n) }}
+      </div>
+      <div>
+        <label for="mode_{{ n }}">Paid by</label>
+        <select id="mode_{{ n }}" name="mode_{{ n }}">
+          {% for m in modes %}<option value="{{ m }}" {% if form.get('mode_' ~ n) == m %}selected{% endif %}>{{ m }}</option>{% endfor %}
+        </select>
+        {{ field_error(errors, 'mode_' ~ n) }}
+      </div>
+    </div>
+    {% endfor %}
+    {{ field_error(errors, 'payments') }}
+  </section>
+  <section class="card">
+    <h2>Customer details on the bill</h2>
+    <p class="hint">{% if bill['total'] >= name_from %}This bill is &#8377;50,000 or more, so the customer's name and address must be printed (BR15).{% else %}Fill these in only if the customer asks, or gives a GSTIN for their business (BR15).{% endif %}</p>
+    <div class="form-grid">
+      <div>
+        <label for="recipient_name">Name{% if bill['total'] >= name_from %} *{% endif %}</label>
+        <input id="recipient_name" name="recipient_name" maxlength="100" value="{{ form.get('recipient_name', '') }}">
+        {{ field_error(errors, 'recipient_name') }}
+      </div>
+      <div>
+        <label for="recipient_address">Address{% if bill['total'] >= name_from %} *{% endif %}</label>
+        <input id="recipient_address" name="recipient_address" maxlength="200" value="{{ form.get('recipient_address', '') }}">
+        {{ field_error(errors, 'recipient_address') }}
+      </div>
+      <div>
+        <label for="recipient_gstin">GSTIN</label>
+        <input id="recipient_gstin" name="recipient_gstin" maxlength="15" autocapitalize="characters" value="{{ form.get('recipient_gstin', '') }}">
+        {{ field_error(errors, 'recipient_gstin') }}
+      </div>
+    </div>
+  </section>
+  <div class="actions">
+    <a href="{{ url_for('jobs.detail', job_id=job['job_id']) }}">Cancel</a>
+    <button type="submit" name="action" value="check">Check bill</button>
+  </div>
+</form>
+{% endblock %}

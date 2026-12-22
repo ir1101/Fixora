@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import token with context %}
+{% block title %}Reorder list {{ order['purchase_order_id'] }}{% endblock %}
+{% block content %}
+<div class="actions no-print">
+  <a href="{{ url_for('parts.reorders') }}">All reorder lists</a>
+  <button type="button" class="secondary" onclick="window.print()">Print</button>
+</div>
+<section class="card">
+  <h1>Reorder list {{ order['purchase_order_id'] }} <span class="badge badge-order-{{ order['order_status']|lower }}">{{ order['order_status'] }}</span></h1>
+  <p class="lead">{{ order['supplier_name'] }}, <a href="tel:{{ order['supplier_phone'] }}">{{ order['supplier_phone'] }}</a>{% if order['supplier_email'] %}, {{ order['supplier_email'] }}{% endif %}</p>
+  <p class="small">Made {{ order['created_at'][:16] }} by {{ order['created_by_name'] }}.</p>
+  {% if order['order_status'] == 'Sent' %}
+  <form method="post" action="{{ url_for('parts.reorder_receive', order_id=order['purchase_order_id']) }}">
+    {{ token() }}
+  {% endif %}
+  <div class="table-wrap">
+  <table class="jobs">
+    <thead><tr><th>Part</th><th>HSN</th><th class="num">Ordered</th><th class="num">Received</th></tr></thead>
+    <tbody>
+    {% for i in items %}
+      <tr>
+        <td data-label="Part">{{ i['part_name'] }}</td>
+        <td data-label="HSN" class="code">{{ i['hsn_code'] }}</td>
+        <td data-label="Ordered" class="num">{{ i['quantity_ordered'] }}</td>
+        <td data-label="Received" class="num">{% if order['order_status'] == 'Sent' %}<input class="qty-input" aria-label="Received of {{ i['part_name'] }}" name="received_{{ i['purchase_order_item_id'] }}" inputmode="numeric" maxlength="5" value="{{ i['quantity_ordered'] }}">{% else %}{{ i['quantity_received'] }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if order['order_status'] == 'Sent' %}
+    <p class="hint">Change a quantity if the supplier sent fewer. Stock goes up and waiting jobs get their parts, oldest job first (BR11).</p>
+    <div class="actions"><button type="submit">Record delivery</button></div>
+  </form>
+  {% elif order['order_status'] == 'Draft' %}
+  <p class="hint">Send this list to the supplier by phone or WhatsApp, then mark it Sent (UC11).</p>
+  <form method="post" action="{{ url_for('parts.reorder_sent', order_id=order['purchase_order_id']) }}" class="no-print">
+    {{ token() }}
+    <div class="actions"><button type="submit">Mark as sent</button></div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

@@ -43,6 +43,7 @@
     <section class="card">
       <h2>Update status</h2>
       {% if next_statuses %}
+      {% if blocked_reason %}<p class="hint">{{ blocked_reason }}</p>{% endif %}
       <form method="post" action="{{ url_for('jobs.update_status', job_id=job['job_id']) }}">
         {{ token() }}
         <input type="hidden" name="last_log_id" value="{{ latest_log_id }}">
@@ -68,12 +69,15 @@
         {{ field_error(errors, 'note') }}
         <button type="submit">Save status</button>
       </form>
-      {% else %}
+      {% elif job['status'] == 'Closed' %}
       <p class="muted">This job is closed. No further status changes.</p>
+      {% else %}
+      <p class="muted">{{ blocked_reason or 'No status change is available here.' }}</p>
       {% endif %}
     </section>
   </div>
 </div>
+{% include "_job_money.html" %}
 <section class="card">
   <h2>Status history</h2>
   <div class="table-wrap">

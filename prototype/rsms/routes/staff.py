@@ -64,9 +64,10 @@ def edit_staff(staff_id):
 @bp.route("/settings", methods=("GET", "POST"))
 @login_required("manage_settings")
 def shop_settings():
-    """The shop's name, address and phone number for the receipt, and the diagnosis charge."""
+    """The shop's name, address and phone number, the diagnosis charge, GSTIN and GST rate."""
     values = settings.get_settings()
-    form, errors = {k: values[k] for k in (*settings.EDITABLE, "diagnosis_charge")}, {}
+    form, errors = {k: values[k] for k in (*settings.EDITABLE, "diagnosis_charge",
+                                           *settings.TAX_SETTINGS)}, {}
     if request.method == "POST":
         form = request.form
         try:

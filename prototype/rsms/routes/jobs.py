@@ -2,8 +2,8 @@
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
 from . import login_required
-from ..services import (auth_service, clock, job_service, search_service, settings, staff_service,
-                        status_service)
+from ..services import (auth_service, billing_service, clock, job_service, quote_service,
+                        search_service, settings, staff_service, status_service)
 from ..services.errors import ForbiddenError, NotFoundError, ValidationError
 
 bp = Blueprint("jobs", __name__)
@@ -76,15 +76,33 @@ def _lookup_quietly(phone):
 
 
 def _render_detail(job_id, errors=None, form=None, status=200):
-    """Render the job page, with any errors from a failed update."""
+    """Render the job page, with any errors from a failed update. Other blueprints use it to
+    show their errors on the job page."""
     try:
         job = job_service.get_job(job_id)
     except NotFoundError:
         abort(404)
+    quote = quote_service.get_live_quote(job_id)
+    bill = billing_service.get_bill(job_id)
+    billable, bill_problem = None, None
+    if bill is None and job["status"] in ("Ready for pickup", "Returned unrepaired") \
+            and auth_service.may(g.staff, "bill"):
+        try:
+            billable = billing_service.prepare_bill(job_id)
+        except ValidationError as exc:
+            bill_problem = exc.errors.get("bill")
+    blocked = [status_service.manual_block(job, to)
+               for to, _ in status_service.allowed_next(job["status"])]
     return render_template("job_detail.html", job=job,
                            history=status_service.history(job_id),
                            latest_log_id=status_service.latest_log_id(job_id),
-                           next_statuses=status_service.allowed_next(job["status"]),
+                           next_statuses=status_service.manual_next(job),
+                           blocked_reason=next((b for b in blocked if b), None),
+                           quote=quote, bill=bill, billable=billable, bill_problem=bill_problem,
+                           how_answered=quote_service.HOW_ANSWERED,
+                           can_prepare=(auth_service.may(g.staff, "prepare_quote") and
+                                        quote_service.can_prepare(
+                                            job, quote["quote"] if quote else None)),
                            note_required=status_service.NOTE_REQUIRED,
                            technicians=staff_service.list_technicians(),
                            can_assign=(auth_service.may(g.staff, "assign_technician")
@@ -118,9 +136,10 @@ def assign(job_id):
 @bp.route("/jobs/<int:job_id>/status", methods=("POST",))
 @login_required("update_status")
 def update_status(job_id):
-    """Apply a status change and log it (FR4, BR6, BR7)."""
+    """Apply a status change and log it (FR4, BR6, BR7), leaving quote and bill moves to those
+    sections (Increment 2)."""
     try:
-        job = status_service.change_status(
+        job = status_service.request_change(
             job_id, request.form.get("to_status", ""), g.staff["staff_id"],
             note=request.form.get("note", ""), technician_id=request.form.get("technician_id"),
             expected_log_id=request.form.get("last_log_id"))

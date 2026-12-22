@@ -38,6 +38,9 @@ ENV_OVERRIDES = {"shop_name": "RSMS_SHOP_NAME", "shop_address": "RSMS_SHOP_ADDRE
 # The settings the owner changes on the Settings page in Increment 1.
 EDITABLE = {"shop_name": 100, "shop_address": 200, "shop_phone": 15}
 MAX_DIAGNOSIS_CHARGE = Decimal("100000.00")
+# Increment 2: the shop's GSTIN and GST rate, printed on quotes and bills (BR13, BR15).
+TAX_SETTINGS = ("shop_gstin", "gst_rate")
+GSTIN_RE = re.compile(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$")
 
 
 def _path():
@@ -90,13 +93,31 @@ def validate_shop_details(form):
         errors["diagnosis_charge"] = "Enter an amount in rupees from 0 to 1,00,000, with at most 2 decimal places."
     else:
         clean["diagnosis_charge"] = f"{charge:.2f}"
+    # A form without the tax fields keeps the stored values.
+    if form.get("shop_gstin") is not None:
+        gstin = form.get("shop_gstin").replace(" ", "").upper()
+        if gstin and not GSTIN_RE.match(gstin):
+            errors["shop_gstin"] = ("Enter the 15-character GSTIN, such as 36ABCDE1234F1Z5, or "
+                                    "leave it blank until the shop has one.")
+        clean["shop_gstin"] = gstin
+    if form.get("gst_rate") is not None:
+        raw = form.get("gst_rate").replace("%", "").strip()
+        try:
+            rate = Decimal(raw)
+            if not rate.is_finite() or rate < 0 or rate > 28 or rate != rate.quantize(Decimal("0.01")):
+                raise InvalidOperation
+        except InvalidOperation:
+            errors["gst_rate"] = "Enter a GST rate from 0 to 28, such as 18."
+        else:
+            clean["gst_rate"] = f"{rate:.2f}"
     if errors:
         raise ValidationError(errors)
     return clean
 
 
 def save_shop_details(form):
-    """Validate and store the shop's details and diagnosis charge (owner only, BR3, BR17)."""
+    """Validate and store the shop's details, diagnosis charge, GSTIN and GST rate (owner only,
+    BR3, BR13, BR15, BR17)."""
     clean = validate_shop_details(form)
     try:
         with open(_path(), encoding="utf-8") as f:

@@ -1,12 +1,29 @@
--- RSMS prototype schema: the Increment 1 tables of docs/design/rsms-schema.sql.
+-- RSMS prototype schema: the Increment 1 and Increment 2 tables of docs/design/rsms-schema.sql.
 -- Each CREATE TABLE below is copied from the design schema unchanged; tools/check_names.py and
 -- tests/test_design.py fail if the two drift apart (design review finding D1, risk R2).
--- The Increment 2 and 3 tables are designed there but not built in this project.
+-- The Increment 3 tables (Warranty, StatusAlert) are designed there but not built yet.
+-- db.upgrade_db() adds the Increment 2 tables, indexes and triggers to a database made by
+-- Increment 1, without touching its data.
 
 PRAGMA foreign_keys = ON;
 
+DROP TRIGGER IF EXISTS trg_payment_no_delete;
+DROP TRIGGER IF EXISTS trg_payment_no_update;
+DROP TRIGGER IF EXISTS trg_invoiceitem_no_delete;
+DROP TRIGGER IF EXISTS trg_invoiceitem_no_update;
+DROP TRIGGER IF EXISTS trg_invoice_no_delete;
+DROP TRIGGER IF EXISTS trg_invoice_no_update;
 DROP TRIGGER IF EXISTS trg_statuslog_no_update;
 DROP TRIGGER IF EXISTS trg_statuslog_no_delete;
+DROP TABLE IF EXISTS Payment;
+DROP TABLE IF EXISTS InvoiceItem;
+DROP TABLE IF EXISTS Invoice;
+DROP TABLE IF EXISTS PurchaseOrderItem;
+DROP TABLE IF EXISTS PurchaseOrder;
+DROP TABLE IF EXISTS QuoteItem;
+DROP TABLE IF EXISTS Quote;
+DROP TABLE IF EXISTS Part;
+DROP TABLE IF EXISTS Supplier;
 DROP TABLE IF EXISTS StatusLog;
 DROP TABLE IF EXISTS JobCard;
 DROP TABLE IF EXISTS Device;
@@ -77,15 +94,140 @@ CREATE TABLE StatusLog (
     note          TEXT    CHECK (note IS NULL OR length(note) <= 300)
 );
 
--- Indexes for job search (FR6, NFR1).
+-- Increment 2: quotes, parts, suppliers, reorder lists and bills.
+
+CREATE TABLE Supplier (
+    supplier_id   INTEGER PRIMARY KEY AUTOINCREMENT,
+    supplier_name TEXT NOT NULL CHECK (length(supplier_name) BETWEEN 1 AND 100),
+    phone         TEXT NOT NULL CHECK (length(phone) BETWEEN 1 AND 15),
+    email         TEXT CHECK (email IS NULL OR length(email) <= 100)
+);
+
+CREATE TABLE Part (
+    part_id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    part_name         TEXT    NOT NULL CHECK (length(part_name) BETWEEN 1 AND 100),
+    supplier_id       INTEGER NOT NULL REFERENCES Supplier (supplier_id),
+    hsn_code          TEXT    NOT NULL CHECK (length(hsn_code) BETWEEN 4 AND 8
+                                              AND hsn_code NOT GLOB '*[^0-9]*'),
+    unit_price        INTEGER NOT NULL CHECK (unit_price >= 0),
+    stock_quantity    INTEGER NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0),
+    reserved_quantity INTEGER NOT NULL DEFAULT 0
+                              CHECK (reserved_quantity BETWEEN 0 AND stock_quantity),
+    reorder_level     INTEGER NOT NULL DEFAULT 0 CHECK (reorder_level >= 0),
+    price_changed_at  TEXT    CHECK (price_changed_at IS NULL OR datetime(price_changed_at) IS NOT NULL)
+);
+
+CREATE TABLE Quote (
+    quote_id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    job_id            INTEGER NOT NULL REFERENCES JobCard (job_id),
+    prepared_by       INTEGER NOT NULL REFERENCES Staff (staff_id),
+    labour_charge     INTEGER NOT NULL CHECK (labour_charge >= 0),
+    gst_rate          INTEGER NOT NULL CHECK (gst_rate BETWEEN 0 AND 10000),
+    valid_until       TEXT    NOT NULL CHECK (valid_until IS date(valid_until)),
+    quote_status      TEXT    NOT NULL DEFAULT 'Draft'
+                              CHECK (quote_status IN ('Draft', 'Sent', 'Approved', 'Rejected', 'Replaced')),
+    price_change_flag INTEGER NOT NULL DEFAULT 0 CHECK (price_change_flag IN (0, 1)),
+    created_at        TEXT    NOT NULL CHECK (datetime(created_at) IS NOT NULL),
+    sent_at           TEXT    CHECK (sent_at IS NULL OR datetime(sent_at) IS NOT NULL),
+    decided_at        TEXT    CHECK (decided_at IS NULL OR datetime(decided_at) IS NOT NULL),
+    CHECK (quote_status = 'Draft' OR sent_at IS NOT NULL),
+    CHECK ((quote_status IN ('Approved', 'Rejected')) = (decided_at IS NOT NULL))
+);
+
+CREATE TABLE QuoteItem (
+    quote_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quote_id      INTEGER NOT NULL REFERENCES Quote (quote_id),
+    part_id       INTEGER NOT NULL REFERENCES Part (part_id),
+    quantity      INTEGER NOT NULL CHECK (quantity >= 1),
+    unit_price    INTEGER NOT NULL CHECK (unit_price >= 0),
+    is_reserved   INTEGER NOT NULL DEFAULT 0 CHECK (is_reserved IN (0, 1)),
+    UNIQUE (quote_id, part_id)
+);
+
+CREATE TABLE PurchaseOrder (
+    purchase_order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    supplier_id       INTEGER NOT NULL REFERENCES Supplier (supplier_id),
+    created_by        INTEGER NOT NULL REFERENCES Staff (staff_id),
+    created_at        TEXT    NOT NULL CHECK (datetime(created_at) IS NOT NULL),
+    order_status      TEXT    NOT NULL DEFAULT 'Draft'
+                              CHECK (order_status IN ('Draft', 'Sent', 'Received'))
+);
+
+CREATE TABLE PurchaseOrderItem (
+    purchase_order_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    purchase_order_id      INTEGER NOT NULL REFERENCES PurchaseOrder (purchase_order_id),
+    part_id                INTEGER NOT NULL REFERENCES Part (part_id),
+    quantity_ordered       INTEGER NOT NULL CHECK (quantity_ordered >= 1),
+    quantity_received      INTEGER NOT NULL DEFAULT 0 CHECK (quantity_received >= 0),
+    UNIQUE (purchase_order_id, part_id)
+);
+
+CREATE TABLE Invoice (
+    invoice_id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    invoice_number    TEXT    NOT NULL UNIQUE CHECK (length(invoice_number) BETWEEN 1 AND 16),
+    job_id            INTEGER NOT NULL UNIQUE REFERENCES JobCard (job_id),
+    issued_by         INTEGER NOT NULL REFERENCES Staff (staff_id),
+    issued_at         TEXT    NOT NULL CHECK (datetime(issued_at) IS NOT NULL),
+    recipient_name    TEXT    CHECK (recipient_name IS NULL OR length(recipient_name) <= 100),
+    recipient_address TEXT    CHECK (recipient_address IS NULL OR length(recipient_address) <= 200),
+    recipient_gstin   TEXT    CHECK (recipient_gstin IS NULL OR length(recipient_gstin) = 15)
+);
+
+CREATE TABLE InvoiceItem (
+    invoice_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    invoice_id      INTEGER NOT NULL REFERENCES Invoice (invoice_id),
+    line_type       TEXT    NOT NULL CHECK (line_type IN ('Part', 'Labour', 'Diagnosis')),
+    part_id         INTEGER REFERENCES Part (part_id),
+    description     TEXT    NOT NULL CHECK (length(description) BETWEEN 1 AND 100),
+    hsn_or_sac      TEXT    NOT NULL CHECK (length(hsn_or_sac) BETWEEN 4 AND 8
+                                            AND hsn_or_sac NOT GLOB '*[^0-9]*'),
+    quantity        INTEGER NOT NULL CHECK (quantity >= 1),
+    unit_price      INTEGER NOT NULL CHECK (unit_price >= 0),
+    gst_rate        INTEGER NOT NULL CHECK (gst_rate BETWEEN 0 AND 10000),
+    CHECK ((line_type = 'Part') = (part_id IS NOT NULL))
+);
+
+CREATE TABLE Payment (
+    payment_id   INTEGER PRIMARY KEY AUTOINCREMENT,
+    invoice_id   INTEGER NOT NULL REFERENCES Invoice (invoice_id),
+    amount       INTEGER NOT NULL CHECK (amount > 0),
+    payment_mode TEXT    NOT NULL CHECK (payment_mode IN ('Cash', 'UPI', 'Card')),
+    received_by  INTEGER NOT NULL REFERENCES Staff (staff_id),
+    paid_at      TEXT    NOT NULL CHECK (datetime(paid_at) IS NOT NULL)
+);
+
+-- Indexes for job search and the Increment 2 joins (FR6, NFR1).
 CREATE INDEX idx_device_customer   ON Device (customer_id);
 CREATE INDEX idx_jobcard_device    ON JobCard (device_id);
 CREATE INDEX idx_jobcard_status    ON JobCard (status, promised_date);
 CREATE INDEX idx_jobcard_tech      ON JobCard (assigned_technician_id);
 CREATE INDEX idx_statuslog_job     ON StatusLog (job_id);
+CREATE INDEX idx_part_supplier     ON Part (supplier_id);
+CREATE INDEX idx_quote_job         ON Quote (job_id);
+CREATE INDEX idx_quoteitem_part    ON QuoteItem (part_id);
+CREATE INDEX idx_poitem_part       ON PurchaseOrderItem (part_id);
+CREATE INDEX idx_invoiceitem_inv   ON InvoiceItem (invoice_id);
+CREATE INDEX idx_payment_invoice   ON Payment (invoice_id);
+
+-- A job has at most one quote that has not been replaced by a revised one.
+CREATE UNIQUE INDEX uq_quote_live_per_job ON Quote (job_id) WHERE quote_status <> 'Replaced';
 
 -- BR7 and FR4: the status history is a record of what happened.
 CREATE TRIGGER trg_statuslog_no_update BEFORE UPDATE ON StatusLog
 BEGIN SELECT RAISE(ABORT, 'Status history cannot be changed (BR7).'); END;
 CREATE TRIGGER trg_statuslog_no_delete BEFORE DELETE ON StatusLog
 BEGIN SELECT RAISE(ABORT, 'Status history cannot be deleted (BR7).'); END;
+
+-- BR16 and CGST Act section 36: an issued bill, its lines and its payments never change.
+CREATE TRIGGER trg_invoice_no_update BEFORE UPDATE ON Invoice
+BEGIN SELECT RAISE(ABORT, 'An issued bill cannot be changed (BR16).'); END;
+CREATE TRIGGER trg_invoice_no_delete BEFORE DELETE ON Invoice
+BEGIN SELECT RAISE(ABORT, 'An issued bill cannot be deleted (BR16).'); END;
+CREATE TRIGGER trg_invoiceitem_no_update BEFORE UPDATE ON InvoiceItem
+BEGIN SELECT RAISE(ABORT, 'An issued bill cannot be changed (BR16).'); END;
+CREATE TRIGGER trg_invoiceitem_no_delete BEFORE DELETE ON InvoiceItem
+BEGIN SELECT RAISE(ABORT, 'An issued bill cannot be deleted (BR16).'); END;
+CREATE TRIGGER trg_payment_no_update BEFORE UPDATE ON Payment
+BEGIN SELECT RAISE(ABORT, 'A recorded payment cannot be changed (BR16).'); END;
+CREATE TRIGGER trg_payment_no_delete BEFORE DELETE ON Payment
+BEGIN SELECT RAISE(ABORT, 'A recorded payment cannot be deleted (BR16).'); END;
