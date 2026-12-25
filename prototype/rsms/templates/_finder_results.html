@@ -1,0 +1,18 @@
+{# Results for the job finder in base.html. Fetched as the user types; the links work alone too. #}
+{% from "_macros.html" import status_badge, due_mark %}
+{% if text|length < min_length %}
+<p class="finder-note">Type at least {{ min_length }} characters of a job number or phone number.</p>
+{% elif jobs %}
+<p class="finder-note" role="status">{{ jobs|length }} job{{ '' if jobs|length == 1 else 's' }} found</p>
+<ul class="finder-list">
+  {% for j in jobs %}
+  <li><a class="finder-item" href="{{ url_for('jobs.detail', job_id=j['job_id']) }}">
+    <span class="mono">{{ j['job_number'] }}</span>
+    <span class="finder-who"><b>{{ j['customer_name'] }}</b><small>{{ j['brand'] }} {{ j['model'] }}, {{ j['phone'] }}</small></span>
+    <span class="finder-tags">{{ status_badge(j['status']) }}{{ due_mark(j) }}</span>
+  </a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="finder-note" role="status">No job number or phone number contains "{{ text }}".</p>
+{% endif %}

@@ -121,3 +121,29 @@ def open_job_counts(closed_statuses):
         list(closed_statuses),
     ).fetchall()
     return {r[0]: r[1] for r in rows}
+
+
+def count_by_status():
+    """Return {status: number of jobs in that status}, for the job board's filter stickers."""
+    rows = get_db().execute("SELECT status, COUNT(*) FROM JobCard GROUP BY status").fetchall()
+    return {r[0]: r[1] for r in rows}
+
+
+def find(number_part=None, phone_part=None, limit=8):
+    """Return jobs whose job number or customer phone contains the text given (job finder).
+
+    Open jobs come first, soonest promised date first; closed jobs come last.
+    """
+    where, params = [], []
+    if number_part:
+        where.append("j.job_number LIKE ?")
+        params.append(f"%{number_part}%")
+    if phone_part:
+        where.append("c.phone LIKE ?")
+        params.append(f"%{phone_part}%")
+    if not where:
+        return []
+    sql = (_JOB_SELECT + " WHERE " + " OR ".join(where)
+           + " ORDER BY j.status = 'Closed', j.promised_date, j.job_number LIMIT ?")
+    params.append(limit)
+    return get_db().execute(sql, params).fetchall()

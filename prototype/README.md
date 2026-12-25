@@ -32,7 +32,7 @@ Warranties (FR12), alerts (FR13), price change flags (FR14) and reports (FR15) a
 
 Python, Flask and SQLite, the stack the team already knows (risk R6, change log C2).
 
-The screens use the "Loud brutal" look (change log C9): a yellow page, black outlines, status stickers and short animations. Motion stops when the device asks for reduced motion, and receipts print plain. The fonts are kept in `rsms/static/fonts` under the SIL Open Font License, so the app works without internet.
+The screens use the "Loud brutal" look (change log C9): a yellow page, black outlines, status stickers and short animations. Motion stops when the device asks for reduced motion, and receipts print plain. The fonts are kept in `rsms/static/fonts` under the SIL Open Font License, so the app works without internet. Change C11 adds a job finder on every page (press `/`), filter stickers with counts on the job board, quotes and bills drawn as till roll with stamps, and stock bars on the Parts page.
 
 ## Run it
 

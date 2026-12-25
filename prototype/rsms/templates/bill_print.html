@@ -6,7 +6,9 @@
   <a href="{{ url_for('jobs.detail', job_id=job['job_id']) }}">Open job</a>
   <button type="button" onclick="window.print()">Print bill</button>
 </div>
-<article class="receipt invoice card">
+<div class="tape-wrap invoice-wrap">
+<article class="receipt invoice card tape">
+  <span class="tape-stamp stamp-paid no-print" aria-hidden="true">Paid</span>
   <p class="doc-type">Tax invoice</p>
   <h1>{{ shop['shop_name'] }}</h1>
   {% if shop['shop_address'] %}<p class="shop-line">{{ shop['shop_address'] }}</p>{% endif %}
@@ -43,4 +45,5 @@
   <p class="signature">For {{ shop['shop_name'] }}<br><br>Authorised signatory</p>
   <p class="small">Issued by: {{ bill['invoice']['issued_by_name'] }}</p>
 </article>
+</div>
 {% endblock %}

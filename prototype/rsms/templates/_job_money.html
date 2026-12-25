@@ -1,8 +1,12 @@
 {# The job page's Quote and Bill sections (Increment 2: FR7, FR9, FR11). #}
 {% from "_macros.html" import field_error, token with context %}
 {% from "_money.html" import lines_table, sums with context %}
+{# Both sections look like till roll (change log C11): a torn bottom edge, dashed rules and a big
+   total. A decided quote and an issued bill carry a rubber stamp, which lands with a thump just
+   after the action. The stamps are decoration; the badges and text say the same thing. #}
 {% if quote or job['status'] == 'Diagnosing' %}
-<section class="card money-card" id="quote">
+<div class="tape-wrap">
+<section class="card money-card tape" id="quote">
   <div class="page-head">
     <h2>Quote{% if quote %} <span class="badge badge-quote-{{ quote['quote']['quote_status']|lower }}">{{ quote['quote']['quote_status'] }}</span>{% if quote['revision'] > 1 %} <span class="muted small">revision {{ quote['revision'] }}</span>{% endif %}{% endif %}</h2>
     {% if can_prepare %}
@@ -10,6 +14,7 @@
     {% endif %}
   </div>
   {% if quote %}
+    {% if quote['quote']['quote_status'] in ('Approved', 'Rejected') %}<span class="tape-stamp stamp-{{ quote['quote']['quote_status']|lower }}{{ ' now' if stamped }}" aria-hidden="true">{{ quote['quote']['quote_status'] }}</span>{% endif %}
     <p class="small">Prepared by {{ quote['quote']['prepared_by_name'] }}{% if quote['quote']['sent_at'] %}, sent {{ quote['quote']['sent_at'][:16] }}{% endif %}{% if quote['quote']['quote_status'] != 'Draft' %}. Valid until {{ quote['quote']['valid_until'] }}{% endif %}{% if quote['quote']['decided_at'] %}. Decided {{ quote['quote']['decided_at'][:16] }}{% endif %}.</p>
     {% if quote['expired'] %}<p class="notice">This quote was valid until {{ quote['quote']['valid_until'] }}. The technician revises and sends it again before the customer can approve it (BR12).</p>{% endif %}
     {{ lines_table(quote, show_state=quote['quote']['quote_status'] != 'Draft') }}
@@ -41,14 +46,17 @@
   {% endif %}
   {{ field_error(errors, 'quote') }}
 </section>
+</div>
 {% endif %}
 {% if bill or billable or (bill_problem and job['status'] in ('Ready for pickup', 'Returned unrepaired')) %}
-<section class="card money-card" id="bill">
+<div class="tape-wrap">
+<section class="card money-card tape" id="bill">
   {% if bill %}
     <div class="page-head">
       <h2>Bill <span class="mono">{{ bill['invoice']['invoice_number'] }}</span></h2>
       {% if may(g.staff, 'bill') %}<a class="button secondary" href="{{ url_for('bills.print_bill', job_id=job['job_id']) }}">Print bill</a>{% endif %}
     </div>
+    <span class="tape-stamp stamp-paid{{ ' now' if stamped }}" aria-hidden="true">Paid</span>
     <p>Issued {{ bill['invoice']['issued_at'][:16] }} by {{ bill['invoice']['issued_by_name'] }}. Total {{ bill['total']|rupees }}, paid by {{ bill['payments']|map(attribute='payment_mode')|join(' and ') }}.</p>
     <p class="hint">An issued bill is never changed or deleted (BR16).</p>
   {% elif billable %}
@@ -73,4 +81,5 @@
   {% endif %}
   {{ field_error(errors, 'bill') }}
 </section>
+</div>
 {% endif %}
