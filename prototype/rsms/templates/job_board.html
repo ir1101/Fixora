@@ -40,11 +40,21 @@
   <button type="submit">Search</button>
   {% if filtered %}<a href="{{ url_for('jobs.board') }}">Clear</a>{% endif %}
 </form>
-<p class="quick-filters">
-  <a class="button {{ '' if args.when == 'late' else 'secondary' }}" href="{{ url_for('jobs.board', when='late') }}">Late ({{ counts.late }})</a>
-  <a class="button {{ '' if args.when == 'today' else 'secondary' }}" href="{{ url_for('jobs.board', when='today') }}">Due today ({{ counts.today }})</a>
-  <span class="muted">Sorted by promised date, earliest first.</span>
-</p>
+{# Quick filters as stickers with live counts. A sticker that is on links back to the full board,
+   so a second tap clears it. Statuses with no jobs are left out; Closed stays behind Show closed. #}
+<nav class="filter-stickers" aria-label="Quick filters">
+  {% set all_on = not (args.q or args.status or args.technician_id or args.when or show_closed) %}
+  <a class="sticker sticker-all{{ ' on' if all_on }}" href="{{ url_for('jobs.board') }}"{% if all_on %} aria-current="true"{% endif %}>All open ({{ status_counts['All open'] }})</a>
+  {% for key, label, n in [('late', 'Late', counts.late), ('today', 'Due today', counts.today)] %}
+  {% set on = args.when == key %}
+  <a class="sticker sticker-{{ key }}{{ ' on' if on }}{{ ' none' if not n }}" href="{{ url_for('jobs.board') if on else url_for('jobs.board', when=key) }}"{% if on %} aria-current="true"{% endif %}>{{ label }} ({{ n }})</a>
+  {% endfor %}
+  {% for s in statuses if s != 'Closed' and status_counts[s] %}
+  {% set on = args.status == s %}
+  <a class="sticker badge-{{ s|lower|replace(' ', '-') }}{{ ' on' if on }}" href="{{ url_for('jobs.board') if on else url_for('jobs.board', status=s) }}"{% if on %} aria-current="true"{% endif %}>{{ s }} ({{ status_counts[s] }})</a>
+  {% endfor %}
+</nav>
+<p class="muted small">Tap a sticker to filter and tap it again to clear. Sorted by promised date, earliest first.</p>
 {{ field_error(errors, 'when') }}
 
 {% if jobs %}

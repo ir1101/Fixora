@@ -12,6 +12,7 @@
   {% endif %}
 </div>
 <p class="hint">Free stock is the stock on the shelf less the parts reserved by sent quotes (BR11). A part is LOW when its free stock is at or below its reorder level.</p>
+<p class="bar-key" aria-hidden="true"><span class="key-free">Free</span> <span class="key-held">Reserved by quotes</span> <span class="key-reorder">Reorder level</span></p>
 {% if parts %}
 <div class="table-wrap">
 <table class="jobs parts">
@@ -19,7 +20,11 @@
   <tbody>
   {% for p in parts %}
     <tr{% if p['is_low'] %} class="low"{% endif %}>
-      <td data-label="Part">{% if may(g.staff, 'manage_parts') %}<a href="{{ url_for('parts.edit_part', part_id=p['part_id']) }}">{{ p['part_name'] }}</a>{% else %}{{ p['part_name'] }}{% endif %}{% if p['is_low'] %} <span class="badge badge-low">LOW</span>{% endif %}</td>
+      {# The bar shows the same numbers as the columns: free stock, stock reserved by quotes and a
+         line at the reorder level, on a scale of the stock or twice the reorder level. #}
+      {% set top = [p['stock_quantity'], p['reorder_level'] * 2, 1]|max %}
+      <td data-label="Part"><span>{% if may(g.staff, 'manage_parts') %}<a href="{{ url_for('parts.edit_part', part_id=p['part_id']) }}">{{ p['part_name'] }}</a>{% else %}{{ p['part_name'] }}{% endif %}{% if p['is_low'] %} <span class="badge badge-low">LOW</span>{% endif %}
+        <span class="stock-bar" aria-hidden="true" style="--free: {{ '%.1f'|format([p['free_quantity'], 0]|max * 100 / top) }}%; --held: {{ '%.1f'|format(p['reserved_quantity'] * 100 / top) }}%; --reorder: {{ '%.1f'|format([p['reorder_level'] * 100 / top, 100]|min) }}%"><i class="free"></i><i class="held"></i><u></u></span></span></td>
       <td data-label="Supplier">{{ p['supplier_name'] }}</td>
       <td data-label="HSN" class="code">{{ p['hsn_code'] }}</td>
       <td data-label="Price" class="num">{{ p['unit_price']|rupees }}</td>

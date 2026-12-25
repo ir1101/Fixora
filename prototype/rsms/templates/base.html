@@ -20,6 +20,7 @@
       {% if may(g.staff, 'manage_staff') %}<a href="{{ url_for('staff.staff_list') }}" {% if request.endpoint in ('staff.staff_list', 'staff.new_staff', 'staff.edit_staff') %}aria-current="page"{% endif %}>Staff</a>{% endif %}
       {% if may(g.staff, 'manage_settings') %}<a href="{{ url_for('staff.shop_settings') }}" {% if request.endpoint == 'staff.shop_settings' %}aria-current="page"{% endif %}>Settings</a>{% endif %}
     </nav>
+    <a class="finder-open" href="{{ url_for('jobs.board') }}#q" aria-keyshortcuts="/">Find job <kbd>/</kbd></a>
     <div class="who">{{ g.staff['name'] }} <span class="role">{{ g.staff['role'] }}</span>
       <a href="{{ url_for('auth.change_password') }}">Password</a>
       <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
@@ -36,5 +37,74 @@
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
+  {% if g.staff %}
+  {# Job finder: the / key (or Find job) opens it on every page; results come from jobs.find as
+     the user types. Without JavaScript, Find job goes to the board's search box instead. #}
+  <dialog class="finder no-print" id="finder" aria-labelledby="finder-label" data-url="{{ url_for('jobs.find') }}">
+    <div class="finder-inner">
+      <form class="finder-form" method="get" action="{{ url_for('jobs.board') }}" role="search">
+        <label id="finder-label" for="finder-q">Find a job</label>
+        <div class="finder-box">
+          <input id="finder-q" name="q" autocomplete="off" placeholder="Job number or phone" aria-describedby="finder-keys">
+          <button type="button" class="finder-close">Esc</button>
+        </div>
+      </form>
+      <div class="finder-results" id="finder-results" aria-live="polite"><p class="finder-note">Type part of a job number or phone number.</p></div>
+      <p class="finder-keys" id="finder-keys"><span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> move</span> <span><kbd>Enter</kbd> open job</span> <span><kbd>Esc</kbd> close</span></p>
+    </div>
+  </dialog>
+  <script>
+  (function () {
+    var dlg = document.getElementById('finder');
+    if (!dlg || !dlg.showModal || !window.fetch) return;
+    var input = document.getElementById('finder-q'), out = document.getElementById('finder-results');
+    var timer, asked = 0, active = -1;
+    function items() { return out.querySelectorAll('.finder-item'); }
+    function pick(i) {
+      var list = items();
+      active = list.length ? (i + list.length) % list.length : -1;
+      list.forEach(function (a, n) {
+        a.classList.toggle('active', n === active);
+        if (n === active) a.scrollIntoView({block: 'nearest'});
+      });
+    }
+    function search() {
+      var mine = ++asked;
+      fetch(dlg.dataset.url + '?q=' + encodeURIComponent(input.value), {credentials: 'same-origin'})
+        .then(function (r) { if (r.redirected) { location.reload(); throw new Error('logged out'); } return r.text(); })
+        .then(function (html) { if (mine === asked) { out.innerHTML = html; pick(0); } })
+        .catch(function () {});
+    }
+    function open() {
+      if (dlg.open) return;
+      dlg.showModal();
+      input.focus();
+      input.select();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || dlg.open) return;
+      var t = e.target;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      e.preventDefault();
+      open();
+    });
+    document.querySelectorAll('.finder-open').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    });
+    input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 150); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        pick(active + (e.key === 'ArrowDown' ? 1 : -1));
+      } else if (e.key === 'Enter' && active >= 0) {
+        e.preventDefault();
+        location.href = items()[active].href;
+      }
+    });
+    dlg.querySelector('.finder-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+  </script>
+  {% endif %}
 </body>
 </html>

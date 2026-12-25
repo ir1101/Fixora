@@ -15,6 +15,8 @@ SEARCH_LIMIT = 200   # most rows the job board shows at once
 DONE = ("Ready for pickup", "Returned unrepaired", "Closed")
 OPEN = tuple(s for s in STATUSES if s not in DONE)
 WHEN = ("", "late", "today")
+FIND_LIMIT = 8       # most jobs the job finder lists
+FIND_MIN = 3         # characters to type before the job finder searches
 
 
 def mark(job, today):
@@ -76,3 +78,33 @@ def due_counts():
     today = clock.today().isoformat()
     return {"late": job_card_dao.count_due(OPEN, promised_before=today),
             "today": job_card_dao.count_due(OPEN, promised_on=today)}
+
+
+def status_counts():
+    """Return the number of jobs in each status, every status listed, for the board's stickers.
+
+    "All open" counts every job that is not Closed, the same jobs the board shows by default.
+    """
+    found = job_card_dao.count_by_status()
+    counts = {s: found.get(s, 0) for s in STATUSES}
+    counts["All open"] = sum(n for s, n in counts.items() if s != "Closed")
+    return counts
+
+
+def quick_find(text):
+    """Return up to FIND_LIMIT jobs for the job finder, which searches as staff type (FR6).
+
+    The text is matched against any part of a job number (RS-2026-0007, 2026-00, 0007) and any
+    part of a customer's phone number, so a few characters are enough. Closed jobs are included,
+    after the open ones, so the front desk can find a returning customer's last job. Text shorter
+    than FIND_MIN characters, or with no digits, finds nothing.
+    """
+    text = (text or "").strip().upper()
+    if len(text) < FIND_MIN or not re.search(r"\d", text):
+        return []
+    number_part = text if re.fullmatch(r"[A-Z0-9-]+", text) else None
+    digits = re.sub(r"\D", "", normalise_phone(text))
+    phone_part = digits if len(digits) >= FIND_MIN else None
+    today = clock.today().isoformat()
+    rows = job_card_dao.find(number_part=number_part, phone_part=phone_part, limit=FIND_LIMIT)
+    return [mark(r, today) for r in rows]

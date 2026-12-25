@@ -28,8 +28,19 @@ def board():
                            statuses=status_service.STATUSES, errors=errors,
                            technicians=staff_service.list_technicians(),
                            counts=search_service.due_counts(),
+                           status_counts=search_service.status_counts(),
                            filtered=any(args.values()) or show_closed,
                            capped=len(jobs) >= search_service.SEARCH_LIMIT)
+
+
+@bp.route("/jobs/find")
+@login_required()
+def find():
+    """Job finder results, fetched by the box that opens with the / key on every page (FR6)."""
+    text = request.args.get("q", "")
+    return render_template("_finder_results.html", text=text.strip(),
+                           jobs=search_service.quick_find(text),
+                           min_length=search_service.FIND_MIN)
 
 
 @bp.route("/jobs/new", methods=("GET", "POST"))
